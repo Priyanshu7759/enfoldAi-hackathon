@@ -33,10 +33,10 @@ const REPORT_SECTIONS = [
 ];
 
 const QUICK_CASE_SEEDS = [
-  { label: 'Fake E-Challan', value: 'echallan-pay.example', type: 'domain' },
-  { label: 'Fake Bank KYC', value: 'fast-kyc.example', type: 'domain' },
-  { label: 'Fake Courier', value: 'india-parcel-reschedule.example', type: 'domain' },
-  { label: 'Challan UPI Handle', value: 'challan.pay@upi.example', type: 'upi_id' },
+  { label: 'Campaign A (E-Challan)', value: 'echallan-pay-01.example', type: 'domain' },
+  { label: 'Campaign B (Bank KYC)', value: 'fast-kyc-01.example', type: 'domain' },
+  { label: 'Campaign C (Courier)', value: 'parcel-track-01.example', type: 'domain' },
+  { label: 'Campaign A (UPI Handle)', value: 'trafficfine01@upi.example', type: 'upi_id' },
 ];
 
 export default function CaseFilePage({

@@ -142,6 +142,20 @@ export default function InvestigationPage({
             <span>{error}</span>
           </div>
         )}
+
+        {investigation.warnings && investigation.warnings.length > 0 && (
+          <div className="rounded-xl bg-amber-500/10 border border-amber-500/30 px-4 py-2.5 text-xs text-amber-200 space-y-1">
+            <div className="font-semibold text-amber-300 flex items-center gap-1.5">
+              <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
+              Pivot Boundary & Decoy Safeguards
+            </div>
+            <ul className="list-disc pl-4 space-y-0.5 text-amber-100/90">
+              {investigation.warnings.map((w, idx) => (
+                <li key={idx}>{w}</li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
 
       {/* Summary Stats */}

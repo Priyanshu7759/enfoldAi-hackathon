@@ -1,423 +1,5144 @@
 {
-  "dataset_version": "sample-v1",
+  "seed": 42,
   "relationships": [
     {
-      "id": "REL-001",
-      "source_id": "IND-001",
-      "target_id": "IND-007",
-      "relationship_type": "uses_certificate",
-      "confidence_score": 0.95,
-      "confidence_level": "High",
-      "is_weak_context": false,
-      "evidence": "echallan-pay.example serves SSL/TLS certificate fingerprint CERT-101.",
-      "observed_at": "2026-11-20"
+      "id": "REL-0001",
+      "source": "IND-0001",
+      "target": "IND-0021",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "echallan-pay-01.example uses certificate CERT-101",
+      "observed_at": "2026-11-20T23:39:00Z"
     },
     {
-      "id": "REL-002",
-      "source_id": "IND-002",
-      "target_id": "IND-007",
-      "relationship_type": "uses_certificate",
-      "confidence_score": 0.95,
-      "confidence_level": "High",
-      "is_weak_context": false,
-      "evidence": "traffic-fine-verify.example serves the exact same SSL/TLS certificate fingerprint CERT-101.",
-      "observed_at": "2026-11-22"
+      "id": "REL-0002",
+      "source": "IND-0001",
+      "target": "IND-0022",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "echallan-pay-01.example uses certificate CERT-102",
+      "observed_at": "2026-11-27T12:29:00Z"
     },
     {
-      "id": "REL-003",
-      "source_id": "IND-001",
-      "target_id": "IND-008",
-      "relationship_type": "uses_phishing_kit",
-      "confidence_score": 0.92,
-      "confidence_level": "High",
-      "is_weak_context": false,
-      "evidence": "echallan-pay.example matches phishing kit signature KIT-ALPHA (Challan-Pay-Template-v1).",
-      "observed_at": "2026-11-20"
+      "id": "REL-0003",
+      "source": "IND-0002",
+      "target": "IND-0022",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "echallan-pay-02.example uses certificate CERT-102",
+      "observed_at": "2026-11-27T09:13:00Z"
     },
     {
-      "id": "REL-004",
-      "source_id": "IND-002",
-      "target_id": "IND-008",
-      "relationship_type": "uses_phishing_kit",
-      "confidence_score": 0.92,
-      "confidence_level": "High",
-      "is_weak_context": false,
-      "evidence": "traffic-fine-verify.example contains identical DOM and asset hashes matching KIT-ALPHA.",
-      "observed_at": "2026-11-22"
+      "id": "REL-0004",
+      "source": "IND-0002",
+      "target": "IND-0023",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "echallan-pay-02.example uses certificate CERT-103",
+      "observed_at": "2026-11-28T04:15:00Z"
     },
     {
-      "id": "REL-005",
-      "source_id": "IND-003",
-      "target_id": "IND-008",
-      "relationship_type": "uses_phishing_kit",
-      "confidence_score": 0.92,
-      "confidence_level": "High",
-      "is_weak_context": false,
-      "evidence": "parivahan-settle.example deploys the exact KIT-ALPHA codebase.",
-      "observed_at": "2026-11-25"
+      "id": "REL-0005",
+      "source": "IND-0003",
+      "target": "IND-0023",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "echallan-pay-03.example uses certificate CERT-103",
+      "observed_at": "2026-11-26T00:19:00Z"
     },
     {
-      "id": "REL-006",
-      "source_id": "IND-002",
-      "target_id": "IND-009",
-      "relationship_type": "contains_tracking_id",
-      "confidence_score": 0.9,
-      "confidence_level": "High",
-      "is_weak_context": false,
-      "evidence": "traffic-fine-verify.example embeds analytics tracking tag TRACK-501.",
-      "observed_at": "2026-11-22"
+      "id": "REL-0006",
+      "source": "IND-0003",
+      "target": "IND-0025",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "echallan-pay-03.example contains tracking ID TRACK-101",
+      "observed_at": "2026-11-30T22:02:00Z"
     },
     {
-      "id": "REL-007",
-      "source_id": "IND-003",
-      "target_id": "IND-009",
-      "relationship_type": "contains_tracking_id",
-      "confidence_score": 0.9,
-      "confidence_level": "High",
-      "is_weak_context": false,
-      "evidence": "parivahan-settle.example embeds the exact same analytics tracking tag TRACK-501.",
-      "observed_at": "2026-11-25"
+      "id": "REL-0007",
+      "source": "IND-0004",
+      "target": "IND-0025",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "echallan-pay-04.example contains tracking ID TRACK-101",
+      "observed_at": "2026-11-30T04:47:00Z"
     },
     {
-      "id": "REL-008",
-      "source_id": "IND-001",
-      "target_id": "IND-004",
-      "relationship_type": "references_upi",
-      "confidence_score": 0.94,
-      "confidence_level": "High",
-      "is_weak_context": false,
-      "evidence": "echallan-pay.example payment workflow routes UPI intents to challan.pay@upi.example.",
-      "observed_at": "2026-11-21"
+      "id": "REL-0008",
+      "source": "IND-0004",
+      "target": "IND-0026",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "echallan-pay-04.example contains tracking ID TRACK-102",
+      "observed_at": "2026-11-30T05:59:00Z"
     },
     {
-      "id": "REL-009",
-      "source_id": "IND-002",
-      "target_id": "IND-004",
-      "relationship_type": "references_upi",
-      "confidence_score": 0.94,
-      "confidence_level": "High",
-      "is_weak_context": false,
-      "evidence": "traffic-fine-verify.example references the same payment identifier challan.pay@upi.example.",
-      "observed_at": "2026-11-22"
+      "id": "REL-0009",
+      "source": "IND-0005",
+      "target": "IND-0026",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "parivahan-fine-05.example contains tracking ID TRACK-102",
+      "observed_at": "2026-11-30T13:02:00Z"
     },
     {
-      "id": "REL-010",
-      "source_id": "IND-003",
-      "target_id": "IND-005",
-      "relationship_type": "references_upi",
-      "confidence_score": 0.91,
-      "confidence_level": "High",
-      "is_weak_context": false,
-      "evidence": "parivahan-settle.example payment config references fine.desk@upi.example.",
-      "observed_at": "2026-11-26"
+      "id": "REL-0010",
+      "source": "IND-0005",
+      "target": "IND-0027",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "parivahan-fine-05.example contains tracking ID TRACK-103",
+      "observed_at": "2026-11-22T14:38:00Z"
     },
     {
-      "id": "REL-011",
-      "source_id": "IND-001",
-      "target_id": "IND-006",
-      "relationship_type": "references_phone",
-      "confidence_score": 0.88,
-      "confidence_level": "High",
-      "is_weak_context": false,
-      "evidence": "echallan-pay.example lists +91-0000000101 as traffic support helpline.",
-      "observed_at": "2026-11-21"
+      "id": "REL-0011",
+      "source": "IND-0006",
+      "target": "IND-0027",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "parivahan-fine-06.example contains tracking ID TRACK-103",
+      "observed_at": "2026-11-29T08:33:00Z"
     },
     {
-      "id": "REL-012",
-      "source_id": "IND-003",
-      "target_id": "IND-006",
-      "relationship_type": "references_phone",
-      "confidence_score": 0.88,
-      "confidence_level": "High",
-      "is_weak_context": false,
-      "evidence": "parivahan-settle.example lists the same contact number +91-0000000101.",
-      "observed_at": "2026-11-25"
+      "id": "REL-0012",
+      "source": "IND-0006",
+      "target": "IND-0028",
+      "type": "references_upi",
+      "confidence": "high",
+      "evidence": "parivahan-fine-06.example references UPI ID trafficfine01@upi.example",
+      "observed_at": "2026-11-28T23:31:00Z"
     },
     {
-      "id": "REL-013",
-      "source_id": "IND-001",
-      "target_id": "IND-011",
-      "relationship_type": "references_email",
-      "confidence_score": 0.85,
-      "confidence_level": "High",
-      "is_weak_context": false,
-      "evidence": "echallan-pay.example displays support@echallan-pay.example in footer.",
-      "observed_at": "2026-11-23"
+      "id": "REL-0013",
+      "source": "IND-0007",
+      "target": "IND-0028",
+      "type": "references_upi",
+      "confidence": "high",
+      "evidence": "parivahan-fine-07.example references UPI ID trafficfine01@upi.example",
+      "observed_at": "2026-11-28T06:41:00Z"
     },
     {
-      "id": "REL-014",
-      "source_id": "IND-002",
-      "target_id": "IND-011",
-      "relationship_type": "references_email",
-      "confidence_score": 0.85,
-      "confidence_level": "High",
-      "is_weak_context": false,
-      "evidence": "traffic-fine-verify.example also displays support@echallan-pay.example in contact page.",
-      "observed_at": "2026-11-23"
+      "id": "REL-0014",
+      "source": "IND-0007",
+      "target": "IND-0029",
+      "type": "references_upi",
+      "confidence": "high",
+      "evidence": "parivahan-fine-07.example references UPI ID echallandesk02@upi.example",
+      "observed_at": "2026-11-24T01:55:00Z"
     },
     {
-      "id": "REL-015",
-      "source_id": "IND-001",
-      "target_id": "IND-010",
-      "relationship_type": "hosted_on_ip",
-      "confidence_score": 0.3,
-      "confidence_level": "Low",
-      "is_weak_context": true,
-      "evidence": "echallan-pay.example resolves to shared hosting IP 192.0.2.10 (contextual only; multi-tenant host).",
-      "observed_at": "2026-11-20"
+      "id": "REL-0015",
+      "source": "IND-0008",
+      "target": "IND-0029",
+      "type": "references_upi",
+      "confidence": "high",
+      "evidence": "parivahan-fine-08.example references UPI ID echallandesk02@upi.example",
+      "observed_at": "2026-11-29T02:12:00Z"
     },
     {
-      "id": "REL-016",
-      "source_id": "IND-028",
-      "target_id": "IND-010",
-      "relationship_type": "hosted_on_ip",
-      "confidence_score": 0.25,
-      "confidence_level": "Low",
-      "is_weak_context": true,
-      "evidence": "DECOY 1 (Shared Hosting): city-transport-info.example shares IP 192.0.2.10; shared hosting alone does not indicate campaign membership.",
-      "observed_at": "2026-11-18"
+      "id": "REL-0016",
+      "source": "IND-0008",
+      "target": "IND-0030",
+      "type": "references_upi",
+      "confidence": "high",
+      "evidence": "parivahan-fine-08.example references UPI ID parivahanpay03@upi.example",
+      "observed_at": "2026-11-28T22:58:00Z"
     },
     {
-      "id": "REL-017",
-      "source_id": "IND-001",
-      "target_id": "IND-029",
-      "relationship_type": "uses_hosting_provider",
-      "confidence_score": 0.15,
-      "confidence_level": "Very Low",
-      "is_weak_context": true,
-      "evidence": "echallan-pay.example is provisioned under commercial provider HOST-CLOUD-IN-01.",
-      "observed_at": "2026-11-20"
+      "id": "REL-0017",
+      "source": "IND-0009",
+      "target": "IND-0030",
+      "type": "references_upi",
+      "confidence": "high",
+      "evidence": "traffic-notice-09.example references UPI ID parivahanpay03@upi.example",
+      "observed_at": "2026-11-30T02:16:00Z"
     },
     {
-      "id": "REL-018",
-      "source_id": "IND-030",
-      "target_id": "IND-029",
-      "relationship_type": "uses_hosting_provider",
-      "confidence_score": 0.15,
-      "confidence_level": "Very Low",
-      "is_weak_context": true,
-      "evidence": "DECOY 3 (Shared Provider): daily-civic-portal.example uses the same commercial hosting provider HOST-CLOUD-IN-01.",
-      "observed_at": "2026-11-12"
+      "id": "REL-0018",
+      "source": "IND-0009",
+      "target": "IND-0032",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "traffic-notice-09.example references phone number +91-0000000101",
+      "observed_at": "2026-11-29T22:05:00Z"
     },
     {
-      "id": "REL-019",
-      "source_id": "IND-012",
-      "target_id": "IND-016",
-      "relationship_type": "uses_certificate",
-      "confidence_score": 0.95,
-      "confidence_level": "High",
-      "is_weak_context": false,
-      "evidence": "fast-kyc.example serves SSL/TLS certificate fingerprint CERT-202.",
-      "observed_at": "2026-11-19"
+      "id": "REL-0019",
+      "source": "IND-0010",
+      "target": "IND-0032",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "traffic-notice-10.example references phone number +91-0000000101",
+      "observed_at": "2026-11-30T09:19:00Z"
     },
     {
-      "id": "REL-020",
-      "source_id": "IND-013",
-      "target_id": "IND-016",
-      "relationship_type": "uses_certificate",
-      "confidence_score": 0.95,
-      "confidence_level": "High",
-      "is_weak_context": false,
-      "evidence": "bank-kyc-alert.example serves the exact same SSL/TLS certificate fingerprint CERT-202.",
-      "observed_at": "2026-11-23"
+      "id": "REL-0020",
+      "source": "IND-0010",
+      "target": "IND-0033",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "traffic-notice-10.example references phone number +91-0000000102",
+      "observed_at": "2026-11-30T08:03:00Z"
     },
     {
-      "id": "REL-021",
-      "source_id": "IND-012",
-      "target_id": "IND-017",
-      "relationship_type": "contains_tracking_id",
-      "confidence_score": 0.91,
-      "confidence_level": "High",
-      "is_weak_context": false,
-      "evidence": "fast-kyc.example contains tracking identifier TRACK-502.",
-      "observed_at": "2026-11-23"
+      "id": "REL-0021",
+      "source": "IND-0011",
+      "target": "IND-0033",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "traffic-notice-11.example references phone number +91-0000000102",
+      "observed_at": "2026-11-29T20:54:00Z"
     },
     {
-      "id": "REL-022",
-      "source_id": "IND-013",
-      "target_id": "IND-017",
-      "relationship_type": "contains_tracking_id",
-      "confidence_score": 0.91,
-      "confidence_level": "High",
-      "is_weak_context": false,
-      "evidence": "bank-kyc-alert.example embeds the same tracking identifier TRACK-502.",
-      "observed_at": "2026-11-23"
+      "id": "REL-0022",
+      "source": "IND-0011",
+      "target": "IND-0034",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "traffic-notice-11.example references phone number +91-0000000103",
+      "observed_at": "2026-11-30T20:10:00Z"
     },
     {
-      "id": "REL-023",
-      "source_id": "IND-012",
-      "target_id": "IND-014",
-      "relationship_type": "references_upi",
-      "confidence_score": 0.94,
-      "confidence_level": "High",
-      "is_weak_context": false,
-      "evidence": "fast-kyc.example requests verification payment to kyc.verify@upi.example.",
-      "observed_at": "2026-11-20"
+      "id": "REL-0023",
+      "source": "IND-0012",
+      "target": "IND-0034",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "traffic-notice-12.example references phone number +91-0000000103",
+      "observed_at": "2026-11-28T10:36:00Z"
     },
     {
-      "id": "REL-024",
-      "source_id": "IND-013",
-      "target_id": "IND-014",
-      "relationship_type": "references_upi",
-      "confidence_score": 0.94,
-      "confidence_level": "High",
-      "is_weak_context": false,
-      "evidence": "bank-kyc-alert.example routes payments to kyc.verify@upi.example.",
-      "observed_at": "2026-11-23"
+      "id": "REL-0024",
+      "source": "IND-0012",
+      "target": "IND-0036",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "traffic-notice-12.example references contact email help@challan-support.example",
+      "observed_at": "2026-11-29T04:29:00Z"
     },
     {
-      "id": "REL-025",
-      "source_id": "IND-012",
-      "target_id": "IND-015",
-      "relationship_type": "references_phone",
-      "confidence_score": 0.89,
-      "confidence_level": "High",
-      "is_weak_context": false,
-      "evidence": "fast-kyc.example displays +91-0000000202 as KYC support helpline.",
-      "observed_at": "2026-11-19"
+      "id": "REL-0025",
+      "source": "IND-0013",
+      "target": "IND-0036",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "challan-settle-13.example references contact email help@challan-support.example",
+      "observed_at": "2026-11-30T09:19:00Z"
     },
     {
-      "id": "REL-026",
-      "source_id": "IND-013",
-      "target_id": "IND-019",
-      "relationship_type": "references_email",
-      "confidence_score": 0.86,
-      "confidence_level": "High",
-      "is_weak_context": false,
-      "evidence": "bank-kyc-alert.example displays help@fast-kyc.example.",
-      "observed_at": "2026-11-24"
+      "id": "REL-0026",
+      "source": "IND-0013",
+      "target": "IND-0024",
+      "type": "uses_phishing_kit",
+      "confidence": "high",
+      "evidence": "challan-settle-13.example uses phishing kit KIT-ECHALLAN",
+      "observed_at": "2026-11-29T17:35:00Z"
     },
     {
-      "id": "REL-027",
-      "source_id": "IND-012",
-      "target_id": "IND-018",
-      "relationship_type": "hosted_on_ip",
-      "confidence_score": 0.3,
-      "confidence_level": "Low",
-      "is_weak_context": true,
-      "evidence": "fast-kyc.example resolves to shared server IP 198.51.100.20.",
-      "observed_at": "2026-11-19"
+      "id": "REL-0027",
+      "source": "IND-0014",
+      "target": "IND-0024",
+      "type": "uses_phishing_kit",
+      "confidence": "high",
+      "evidence": "challan-settle-14.example uses phishing kit KIT-ECHALLAN",
+      "observed_at": "2026-11-25T07:28:00Z"
     },
     {
-      "id": "REL-028",
-      "source_id": "IND-012",
-      "target_id": "IND-027",
-      "relationship_type": "uses_phishing_kit",
-      "confidence_score": 0.65,
-      "confidence_level": "Medium",
-      "is_weak_context": true,
-      "evidence": "DECOY 2 (Shared Public Kit): fast-kyc.example uses widely circulated form kit KIT-FORM-V2; kit reuse alone does not establish common ownership with other lure themes.",
-      "observed_at": "2026-11-19"
+      "id": "REL-0028",
+      "source": "IND-0014",
+      "target": "IND-0021",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "challan-settle-14.example uses certificate CERT-101",
+      "observed_at": "2026-11-28T22:58:00Z"
     },
     {
-      "id": "REL-029",
-      "source_id": "IND-020",
-      "target_id": "IND-027",
-      "relationship_type": "uses_phishing_kit",
-      "confidence_score": 0.65,
-      "confidence_level": "Medium",
-      "is_weak_context": true,
-      "evidence": "DECOY 2 (Shared Public Kit): india-parcel-reschedule.example also uses KIT-FORM-V2; indicates shared tooling without proving single-operator attribution.",
-      "observed_at": "2026-11-21"
+      "id": "REL-0029",
+      "source": "IND-0015",
+      "target": "IND-0021",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "challan-settle-15.example uses certificate CERT-101",
+      "observed_at": null
     },
     {
-      "id": "REL-030",
-      "source_id": "IND-020",
-      "target_id": "IND-024",
-      "relationship_type": "uses_certificate",
-      "confidence_score": 0.95,
-      "confidence_level": "High",
-      "is_weak_context": false,
-      "evidence": "india-parcel-reschedule.example serves SSL/TLS certificate CERT-303.",
-      "observed_at": "2026-11-21"
+      "id": "REL-0030",
+      "source": "IND-0015",
+      "target": "IND-0022",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "challan-settle-15.example uses certificate CERT-102",
+      "observed_at": "2026-11-28T16:48:00Z"
     },
     {
-      "id": "REL-031",
-      "source_id": "IND-021",
-      "target_id": "IND-024",
-      "relationship_type": "uses_certificate",
-      "confidence_score": 0.95,
-      "confidence_level": "High",
-      "is_weak_context": false,
-      "evidence": "swift-parcel-fee.example serves the exact same SSL/TLS certificate CERT-303.",
-      "observed_at": "2026-11-24"
+      "id": "REL-0031",
+      "source": "IND-0016",
+      "target": "IND-0022",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "challan-settle-16.example uses certificate CERT-102",
+      "observed_at": "2026-11-28T05:14:00Z"
     },
     {
-      "id": "REL-032",
-      "source_id": "IND-020",
-      "target_id": "IND-025",
-      "relationship_type": "contains_tracking_id",
-      "confidence_score": 0.91,
-      "confidence_level": "High",
-      "is_weak_context": false,
-      "evidence": "india-parcel-reschedule.example embeds tracking code TRACK-503.",
-      "observed_at": "2026-11-24"
+      "id": "REL-0032",
+      "source": "IND-0016",
+      "target": "IND-0023",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "challan-settle-16.example uses certificate CERT-103",
+      "observed_at": "2026-11-24T19:46:00Z"
     },
     {
-      "id": "REL-033",
-      "source_id": "IND-021",
-      "target_id": "IND-025",
-      "relationship_type": "contains_tracking_id",
-      "confidence_score": 0.91,
-      "confidence_level": "High",
-      "is_weak_context": false,
-      "evidence": "swift-parcel-fee.example embeds the same tracking code TRACK-503.",
-      "observed_at": "2026-11-24"
+      "id": "REL-0033",
+      "source": "IND-0001",
+      "target": "IND-0024",
+      "type": "uses_phishing_kit",
+      "confidence": "high",
+      "evidence": "echallan-pay-01.example uses phishing kit KIT-ECHALLAN",
+      "observed_at": "2026-11-29T10:13:00Z"
     },
     {
-      "id": "REL-034",
-      "source_id": "IND-020",
-      "target_id": "IND-022",
-      "relationship_type": "references_upi",
-      "confidence_score": 0.94,
-      "confidence_level": "High",
-      "is_weak_context": false,
-      "evidence": "india-parcel-reschedule.example routes redelivery fees to parcel.fee@upi.example.",
-      "observed_at": "2026-11-22"
+      "id": "REL-0034",
+      "source": "IND-0004",
+      "target": "IND-0036",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "echallan-pay-04.example references contact email help@challan-support.example",
+      "observed_at": "2026-11-30T08:52:00Z"
     },
     {
-      "id": "REL-035",
-      "source_id": "IND-021",
-      "target_id": "IND-022",
-      "relationship_type": "references_upi",
-      "confidence_score": 0.94,
-      "confidence_level": "High",
-      "is_weak_context": false,
-      "evidence": "swift-parcel-fee.example routes payments to parcel.fee@upi.example.",
-      "observed_at": "2026-11-24"
+      "id": "REL-0035",
+      "source": "IND-0006",
+      "target": "IND-0029",
+      "type": "references_upi",
+      "confidence": "high",
+      "evidence": "parivahan-fine-06.example references UPI ID echallandesk02@upi.example",
+      "observed_at": null
     },
     {
-      "id": "REL-036",
-      "source_id": "IND-020",
-      "target_id": "IND-023",
-      "relationship_type": "references_phone",
-      "confidence_score": 0.88,
-      "confidence_level": "High",
-      "is_weak_context": false,
-      "evidence": "india-parcel-reschedule.example lists +91-0000000303 as delivery desk phone.",
-      "observed_at": "2026-11-21"
+      "id": "REL-0036",
+      "source": "IND-0007",
+      "target": "IND-0024",
+      "type": "uses_phishing_kit",
+      "confidence": "high",
+      "evidence": "parivahan-fine-07.example uses phishing kit KIT-ECHALLAN",
+      "observed_at": "2026-11-20T10:46:00Z"
     },
     {
-      "id": "REL-037",
-      "source_id": "IND-020",
-      "target_id": "IND-026",
-      "relationship_type": "hosted_on_ip",
-      "confidence_score": 0.3,
-      "confidence_level": "Low",
-      "is_weak_context": true,
-      "evidence": "india-parcel-reschedule.example resolves to shared server IP 203.0.113.30.",
-      "observed_at": "2026-11-21"
+      "id": "REL-0037",
+      "source": "IND-0012",
+      "target": "IND-0024",
+      "type": "uses_phishing_kit",
+      "confidence": "high",
+      "evidence": "traffic-notice-12.example uses phishing kit KIT-ECHALLAN",
+      "observed_at": null
     },
     {
-      "id": "REL-038",
-      "source_id": "IND-012",
-      "target_id": "IND-029",
-      "relationship_type": "uses_hosting_provider",
-      "confidence_score": 0.15,
-      "confidence_level": "Very Low",
-      "is_weak_context": true,
-      "evidence": "fast-kyc.example uses commercial provider HOST-CLOUD-IN-01 (contextual only).",
-      "observed_at": "2026-11-19"
+      "id": "REL-0038",
+      "source": "IND-0015",
+      "target": "IND-0030",
+      "type": "references_upi",
+      "confidence": "high",
+      "evidence": "challan-settle-15.example references UPI ID parivahanpay03@upi.example",
+      "observed_at": "2026-11-28T17:54:00Z"
+    },
+    {
+      "id": "REL-0039",
+      "source": "IND-0016",
+      "target": "IND-0025",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "challan-settle-16.example contains tracking ID TRACK-101",
+      "observed_at": "2026-11-29T21:02:00Z"
+    },
+    {
+      "id": "REL-0040",
+      "source": "IND-0010",
+      "target": "IND-0037",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "traffic-notice-10.example references contact email notice@traffic-desk.example",
+      "observed_at": "2026-11-30T17:05:00Z"
+    },
+    {
+      "id": "REL-0041",
+      "source": "IND-0017",
+      "target": "IND-0021",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "motor-fine-desk-17.example uses certificate CERT-101",
+      "observed_at": "2026-11-28T13:08:00Z"
+    },
+    {
+      "id": "REL-0042",
+      "source": "IND-0017",
+      "target": "IND-0031",
+      "type": "references_upi",
+      "confidence": "high",
+      "evidence": "motor-fine-desk-17.example references UPI ID roadfine04@upi.example",
+      "observed_at": "2026-11-26T11:16:00Z"
+    },
+    {
+      "id": "REL-0043",
+      "source": "IND-0018",
+      "target": "IND-0022",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "motor-fine-desk-18.example uses certificate CERT-102",
+      "observed_at": "2026-11-29T03:00:00Z"
+    },
+    {
+      "id": "REL-0044",
+      "source": "IND-0018",
+      "target": "IND-0035",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "motor-fine-desk-18.example references phone number +91-0000000104",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0045",
+      "source": "IND-0019",
+      "target": "IND-0023",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "motor-fine-desk-19.example uses certificate CERT-103",
+      "observed_at": "2026-11-30T07:24:00Z"
+    },
+    {
+      "id": "REL-0046",
+      "source": "IND-0019",
+      "target": "IND-0030",
+      "type": "references_upi",
+      "confidence": "high",
+      "evidence": "motor-fine-desk-19.example references UPI ID parivahanpay03@upi.example",
+      "observed_at": "2026-11-21T02:31:00Z"
+    },
+    {
+      "id": "REL-0047",
+      "source": "IND-0020",
+      "target": "IND-0025",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "motor-fine-desk-20.example contains tracking ID TRACK-101",
+      "observed_at": "2026-11-29T11:20:00Z"
+    },
+    {
+      "id": "REL-0048",
+      "source": "IND-0020",
+      "target": "IND-0034",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "motor-fine-desk-20.example references phone number +91-0000000103",
+      "observed_at": "2026-11-28T19:50:00Z"
+    },
+    {
+      "id": "REL-0049",
+      "source": "IND-0001",
+      "target": "IND-0038",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "echallan-pay-01.example is hosted on IP 192.0.2.11",
+      "observed_at": "2026-11-20T07:55:00Z"
+    },
+    {
+      "id": "REL-0050",
+      "source": "IND-0002",
+      "target": "IND-0039",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "echallan-pay-02.example is hosted on IP 192.0.2.12",
+      "observed_at": "2026-11-24T07:27:00Z"
+    },
+    {
+      "id": "REL-0051",
+      "source": "IND-0003",
+      "target": "IND-0040",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "echallan-pay-03.example is hosted on IP 192.0.2.13",
+      "observed_at": "2026-11-30T04:08:00Z"
+    },
+    {
+      "id": "REL-0052",
+      "source": "IND-0004",
+      "target": "IND-0040",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "echallan-pay-04.example is hosted on IP 192.0.2.13",
+      "observed_at": "2026-11-30T21:47:00Z"
+    },
+    {
+      "id": "REL-0053",
+      "source": "IND-0005",
+      "target": "IND-0038",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "parivahan-fine-05.example is hosted on IP 192.0.2.11",
+      "observed_at": "2026-11-27T23:32:00Z"
+    },
+    {
+      "id": "REL-0054",
+      "source": "IND-0006",
+      "target": "IND-0038",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "parivahan-fine-06.example is hosted on IP 192.0.2.11",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0055",
+      "source": "IND-0007",
+      "target": "IND-0040",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "parivahan-fine-07.example is hosted on IP 192.0.2.13",
+      "observed_at": "2026-11-30T18:25:00Z"
+    },
+    {
+      "id": "REL-0056",
+      "source": "IND-0008",
+      "target": "IND-0039",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "parivahan-fine-08.example is hosted on IP 192.0.2.12",
+      "observed_at": "2026-11-30T18:32:00Z"
+    },
+    {
+      "id": "REL-0057",
+      "source": "IND-0009",
+      "target": "IND-0038",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "traffic-notice-09.example is hosted on IP 192.0.2.11",
+      "observed_at": "2026-11-20T22:58:00Z"
+    },
+    {
+      "id": "REL-0058",
+      "source": "IND-0010",
+      "target": "IND-0038",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "traffic-notice-10.example is hosted on IP 192.0.2.11",
+      "observed_at": "2026-11-30T06:29:00Z"
+    },
+    {
+      "id": "REL-0059",
+      "source": "IND-0011",
+      "target": "IND-0038",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "traffic-notice-11.example is hosted on IP 192.0.2.11",
+      "observed_at": "2026-11-26T17:02:00Z"
+    },
+    {
+      "id": "REL-0060",
+      "source": "IND-0012",
+      "target": "IND-0040",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "traffic-notice-12.example is hosted on IP 192.0.2.13",
+      "observed_at": "2026-11-30T18:19:00Z"
+    },
+    {
+      "id": "REL-0061",
+      "source": "IND-0013",
+      "target": "IND-0038",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "challan-settle-13.example is hosted on IP 192.0.2.11",
+      "observed_at": "2026-11-24T09:39:00Z"
+    },
+    {
+      "id": "REL-0062",
+      "source": "IND-0014",
+      "target": "IND-0038",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "challan-settle-14.example is hosted on IP 192.0.2.11",
+      "observed_at": "2026-11-20T22:42:00Z"
+    },
+    {
+      "id": "REL-0063",
+      "source": "IND-0015",
+      "target": "IND-0038",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "challan-settle-15.example is hosted on IP 192.0.2.11",
+      "observed_at": "2026-11-28T21:25:00Z"
+    },
+    {
+      "id": "REL-0064",
+      "source": "IND-0016",
+      "target": "IND-0038",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "challan-settle-16.example is hosted on IP 192.0.2.11",
+      "observed_at": "2026-11-30T10:32:00Z"
+    },
+    {
+      "id": "REL-0065",
+      "source": "IND-0017",
+      "target": "IND-0038",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "motor-fine-desk-17.example is hosted on IP 192.0.2.11",
+      "observed_at": "2026-11-28T04:25:00Z"
+    },
+    {
+      "id": "REL-0066",
+      "source": "IND-0018",
+      "target": "IND-0039",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "motor-fine-desk-18.example is hosted on IP 192.0.2.12",
+      "observed_at": "2026-11-28T04:59:00Z"
+    },
+    {
+      "id": "REL-0067",
+      "source": "IND-0019",
+      "target": "IND-0038",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "motor-fine-desk-19.example is hosted on IP 192.0.2.11",
+      "observed_at": "2026-11-18T18:24:00Z"
+    },
+    {
+      "id": "REL-0068",
+      "source": "IND-0020",
+      "target": "IND-0039",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "motor-fine-desk-20.example is hosted on IP 192.0.2.12",
+      "observed_at": "2026-11-30T23:13:00Z"
+    },
+    {
+      "id": "REL-0069",
+      "source": "IND-0041",
+      "target": "IND-0061",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "fast-kyc-01.example uses certificate CERT-201",
+      "observed_at": "2026-11-22T17:00:00Z"
+    },
+    {
+      "id": "REL-0070",
+      "source": "IND-0041",
+      "target": "IND-0062",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "fast-kyc-01.example uses certificate CERT-202",
+      "observed_at": "2026-11-23T22:01:00Z"
+    },
+    {
+      "id": "REL-0071",
+      "source": "IND-0042",
+      "target": "IND-0062",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "fast-kyc-02.example uses certificate CERT-202",
+      "observed_at": "2026-11-28T20:16:00Z"
+    },
+    {
+      "id": "REL-0072",
+      "source": "IND-0042",
+      "target": "IND-0063",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "fast-kyc-02.example uses certificate CERT-203",
+      "observed_at": "2026-11-28T19:18:00Z"
+    },
+    {
+      "id": "REL-0073",
+      "source": "IND-0043",
+      "target": "IND-0063",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "fast-kyc-03.example uses certificate CERT-203",
+      "observed_at": "2026-11-30T22:14:00Z"
+    },
+    {
+      "id": "REL-0074",
+      "source": "IND-0043",
+      "target": "IND-0065",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "fast-kyc-03.example contains tracking ID TRACK-201",
+      "observed_at": "2026-11-28T20:29:00Z"
+    },
+    {
+      "id": "REL-0075",
+      "source": "IND-0044",
+      "target": "IND-0065",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "fast-kyc-04.example contains tracking ID TRACK-201",
+      "observed_at": "2026-11-22T18:32:00Z"
+    },
+    {
+      "id": "REL-0076",
+      "source": "IND-0044",
+      "target": "IND-0066",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "fast-kyc-04.example contains tracking ID TRACK-202",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0077",
+      "source": "IND-0045",
+      "target": "IND-0066",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "bank-kyc-update-05.example contains tracking ID TRACK-202",
+      "observed_at": "2026-11-22T22:43:00Z"
+    },
+    {
+      "id": "REL-0078",
+      "source": "IND-0045",
+      "target": "IND-0067",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "bank-kyc-update-05.example contains tracking ID TRACK-203",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0079",
+      "source": "IND-0046",
+      "target": "IND-0067",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "bank-kyc-update-06.example contains tracking ID TRACK-203",
+      "observed_at": "2026-11-28T01:57:00Z"
+    },
+    {
+      "id": "REL-0080",
+      "source": "IND-0046",
+      "target": "IND-0068",
+      "type": "references_upi",
+      "confidence": "high",
+      "evidence": "bank-kyc-update-06.example references UPI ID kycverify01@upi.example",
+      "observed_at": "2026-11-29T07:13:00Z"
+    },
+    {
+      "id": "REL-0081",
+      "source": "IND-0047",
+      "target": "IND-0068",
+      "type": "references_upi",
+      "confidence": "high",
+      "evidence": "bank-kyc-update-07.example references UPI ID kycverify01@upi.example",
+      "observed_at": "2026-11-30T07:47:00Z"
+    },
+    {
+      "id": "REL-0082",
+      "source": "IND-0047",
+      "target": "IND-0069",
+      "type": "references_upi",
+      "confidence": "high",
+      "evidence": "bank-kyc-update-07.example references UPI ID rekycportal02@upi.example",
+      "observed_at": "2026-11-26T09:34:00Z"
+    },
+    {
+      "id": "REL-0083",
+      "source": "IND-0048",
+      "target": "IND-0069",
+      "type": "references_upi",
+      "confidence": "high",
+      "evidence": "bank-kyc-update-08.example references UPI ID rekycportal02@upi.example",
+      "observed_at": "2026-11-19T05:05:00Z"
+    },
+    {
+      "id": "REL-0084",
+      "source": "IND-0048",
+      "target": "IND-0070",
+      "type": "references_upi",
+      "confidence": "high",
+      "evidence": "bank-kyc-update-08.example references UPI ID bankkyc03@upi.example",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0085",
+      "source": "IND-0049",
+      "target": "IND-0070",
+      "type": "references_upi",
+      "confidence": "high",
+      "evidence": "account-reverify-09.example references UPI ID bankkyc03@upi.example",
+      "observed_at": "2026-11-27T08:37:00Z"
+    },
+    {
+      "id": "REL-0086",
+      "source": "IND-0049",
+      "target": "IND-0072",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "account-reverify-09.example references phone number +91-0000000201",
+      "observed_at": "2026-11-28T13:01:00Z"
+    },
+    {
+      "id": "REL-0087",
+      "source": "IND-0050",
+      "target": "IND-0072",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "account-reverify-10.example references phone number +91-0000000201",
+      "observed_at": "2026-11-27T22:16:00Z"
+    },
+    {
+      "id": "REL-0088",
+      "source": "IND-0050",
+      "target": "IND-0073",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "account-reverify-10.example references phone number +91-0000000202",
+      "observed_at": "2026-11-27T07:45:00Z"
+    },
+    {
+      "id": "REL-0089",
+      "source": "IND-0051",
+      "target": "IND-0073",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "account-reverify-11.example references phone number +91-0000000202",
+      "observed_at": "2026-11-26T18:46:00Z"
+    },
+    {
+      "id": "REL-0090",
+      "source": "IND-0051",
+      "target": "IND-0074",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "account-reverify-11.example references phone number +91-0000000203",
+      "observed_at": "2026-11-28T13:20:00Z"
+    },
+    {
+      "id": "REL-0091",
+      "source": "IND-0052",
+      "target": "IND-0074",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "account-reverify-12.example references phone number +91-0000000203",
+      "observed_at": "2026-11-27T22:42:00Z"
+    },
+    {
+      "id": "REL-0092",
+      "source": "IND-0052",
+      "target": "IND-0076",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "account-reverify-12.example references contact email support@kyc-portal.example",
+      "observed_at": "2026-11-30T16:15:00Z"
+    },
+    {
+      "id": "REL-0093",
+      "source": "IND-0053",
+      "target": "IND-0076",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "netbank-kyc-13.example references contact email support@kyc-portal.example",
+      "observed_at": "2026-11-30T11:01:00Z"
+    },
+    {
+      "id": "REL-0094",
+      "source": "IND-0053",
+      "target": "IND-0064",
+      "type": "uses_phishing_kit",
+      "confidence": "high",
+      "evidence": "netbank-kyc-13.example uses phishing kit KIT-BANKKYC",
+      "observed_at": "2026-11-30T18:05:00Z"
+    },
+    {
+      "id": "REL-0095",
+      "source": "IND-0054",
+      "target": "IND-0064",
+      "type": "uses_phishing_kit",
+      "confidence": "high",
+      "evidence": "netbank-kyc-14.example uses phishing kit KIT-BANKKYC",
+      "observed_at": "2026-11-30T00:35:00Z"
+    },
+    {
+      "id": "REL-0096",
+      "source": "IND-0054",
+      "target": "IND-0061",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "netbank-kyc-14.example uses certificate CERT-201",
+      "observed_at": "2026-11-30T00:49:00Z"
+    },
+    {
+      "id": "REL-0097",
+      "source": "IND-0055",
+      "target": "IND-0061",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "netbank-kyc-15.example uses certificate CERT-201",
+      "observed_at": "2026-11-28T21:05:00Z"
+    },
+    {
+      "id": "REL-0098",
+      "source": "IND-0055",
+      "target": "IND-0062",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "netbank-kyc-15.example uses certificate CERT-202",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0099",
+      "source": "IND-0056",
+      "target": "IND-0062",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "netbank-kyc-16.example uses certificate CERT-202",
+      "observed_at": "2026-11-29T20:28:00Z"
+    },
+    {
+      "id": "REL-0100",
+      "source": "IND-0056",
+      "target": "IND-0063",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "netbank-kyc-16.example uses certificate CERT-203",
+      "observed_at": "2026-11-30T07:19:00Z"
+    },
+    {
+      "id": "REL-0101",
+      "source": "IND-0042",
+      "target": "IND-0076",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "fast-kyc-02.example references contact email support@kyc-portal.example",
+      "observed_at": "2026-11-30T10:12:00Z"
+    },
+    {
+      "id": "REL-0102",
+      "source": "IND-0044",
+      "target": "IND-0064",
+      "type": "uses_phishing_kit",
+      "confidence": "high",
+      "evidence": "fast-kyc-04.example uses phishing kit KIT-BANKKYC",
+      "observed_at": "2026-11-30T04:27:00Z"
+    },
+    {
+      "id": "REL-0103",
+      "source": "IND-0045",
+      "target": "IND-0064",
+      "type": "uses_phishing_kit",
+      "confidence": "high",
+      "evidence": "bank-kyc-update-05.example uses phishing kit KIT-BANKKYC",
+      "observed_at": "2026-11-30T00:17:00Z"
+    },
+    {
+      "id": "REL-0104",
+      "source": "IND-0049",
+      "target": "IND-0067",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "account-reverify-09.example contains tracking ID TRACK-203",
+      "observed_at": "2026-11-26T20:05:00Z"
+    },
+    {
+      "id": "REL-0105",
+      "source": "IND-0050",
+      "target": "IND-0067",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "account-reverify-10.example contains tracking ID TRACK-203",
+      "observed_at": "2026-11-29T08:37:00Z"
+    },
+    {
+      "id": "REL-0106",
+      "source": "IND-0051",
+      "target": "IND-0061",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "account-reverify-11.example uses certificate CERT-201",
+      "observed_at": "2026-11-28T00:59:00Z"
+    },
+    {
+      "id": "REL-0107",
+      "source": "IND-0053",
+      "target": "IND-0061",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "netbank-kyc-13.example uses certificate CERT-201",
+      "observed_at": "2026-11-29T18:37:00Z"
+    },
+    {
+      "id": "REL-0108",
+      "source": "IND-0054",
+      "target": "IND-0074",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "netbank-kyc-14.example references phone number +91-0000000203",
+      "observed_at": "2026-11-29T20:14:00Z"
+    },
+    {
+      "id": "REL-0109",
+      "source": "IND-0056",
+      "target": "IND-0072",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "netbank-kyc-16.example references phone number +91-0000000201",
+      "observed_at": "2026-11-28T05:10:00Z"
+    },
+    {
+      "id": "REL-0110",
+      "source": "IND-0041",
+      "target": "IND-0077",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "fast-kyc-01.example references contact email alerts@bank-verify.example",
+      "observed_at": "2026-11-30T23:06:00Z"
+    },
+    {
+      "id": "REL-0111",
+      "source": "IND-0057",
+      "target": "IND-0061",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "kyc-alert-desk-17.example uses certificate CERT-201",
+      "observed_at": "2026-11-30T15:20:00Z"
+    },
+    {
+      "id": "REL-0112",
+      "source": "IND-0057",
+      "target": "IND-0071",
+      "type": "references_upi",
+      "confidence": "high",
+      "evidence": "kyc-alert-desk-17.example references UPI ID verifyfee04@upi.example",
+      "observed_at": "2026-11-29T02:08:00Z"
+    },
+    {
+      "id": "REL-0113",
+      "source": "IND-0058",
+      "target": "IND-0062",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "kyc-alert-desk-18.example uses certificate CERT-202",
+      "observed_at": "2026-11-22T22:41:00Z"
+    },
+    {
+      "id": "REL-0114",
+      "source": "IND-0058",
+      "target": "IND-0075",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "kyc-alert-desk-18.example references phone number +91-0000000204",
+      "observed_at": "2026-11-29T20:35:00Z"
+    },
+    {
+      "id": "REL-0115",
+      "source": "IND-0059",
+      "target": "IND-0063",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "kyc-alert-desk-19.example uses certificate CERT-203",
+      "observed_at": "2026-11-25T10:10:00Z"
+    },
+    {
+      "id": "REL-0116",
+      "source": "IND-0059",
+      "target": "IND-0070",
+      "type": "references_upi",
+      "confidence": "high",
+      "evidence": "kyc-alert-desk-19.example references UPI ID bankkyc03@upi.example",
+      "observed_at": "2026-11-28T05:16:00Z"
+    },
+    {
+      "id": "REL-0117",
+      "source": "IND-0060",
+      "target": "IND-0065",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "kyc-alert-desk-20.example contains tracking ID TRACK-201",
+      "observed_at": "2026-11-30T04:26:00Z"
+    },
+    {
+      "id": "REL-0118",
+      "source": "IND-0060",
+      "target": "IND-0074",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "kyc-alert-desk-20.example references phone number +91-0000000203",
+      "observed_at": "2026-11-29T13:03:00Z"
+    },
+    {
+      "id": "REL-0119",
+      "source": "IND-0041",
+      "target": "IND-0078",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "fast-kyc-01.example is hosted on IP 198.51.100.21",
+      "observed_at": "2026-11-23T23:53:00Z"
+    },
+    {
+      "id": "REL-0120",
+      "source": "IND-0042",
+      "target": "IND-0079",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "fast-kyc-02.example is hosted on IP 198.51.100.22",
+      "observed_at": "2026-11-29T19:16:00Z"
+    },
+    {
+      "id": "REL-0121",
+      "source": "IND-0043",
+      "target": "IND-0080",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "fast-kyc-03.example is hosted on IP 198.51.100.23",
+      "observed_at": "2026-11-27T01:32:00Z"
+    },
+    {
+      "id": "REL-0122",
+      "source": "IND-0044",
+      "target": "IND-0080",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "fast-kyc-04.example is hosted on IP 198.51.100.23",
+      "observed_at": "2026-11-26T08:55:00Z"
+    },
+    {
+      "id": "REL-0123",
+      "source": "IND-0045",
+      "target": "IND-0080",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "bank-kyc-update-05.example is hosted on IP 198.51.100.23",
+      "observed_at": "2026-11-24T23:17:00Z"
+    },
+    {
+      "id": "REL-0124",
+      "source": "IND-0046",
+      "target": "IND-0079",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "bank-kyc-update-06.example is hosted on IP 198.51.100.22",
+      "observed_at": "2026-11-30T15:17:00Z"
+    },
+    {
+      "id": "REL-0125",
+      "source": "IND-0047",
+      "target": "IND-0080",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "bank-kyc-update-07.example is hosted on IP 198.51.100.23",
+      "observed_at": "2026-11-28T15:16:00Z"
+    },
+    {
+      "id": "REL-0126",
+      "source": "IND-0048",
+      "target": "IND-0079",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "bank-kyc-update-08.example is hosted on IP 198.51.100.22",
+      "observed_at": "2026-11-22T05:16:00Z"
+    },
+    {
+      "id": "REL-0127",
+      "source": "IND-0049",
+      "target": "IND-0080",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "account-reverify-09.example is hosted on IP 198.51.100.23",
+      "observed_at": "2026-11-30T23:18:00Z"
+    },
+    {
+      "id": "REL-0128",
+      "source": "IND-0050",
+      "target": "IND-0080",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "account-reverify-10.example is hosted on IP 198.51.100.23",
+      "observed_at": "2026-11-27T13:37:00Z"
+    },
+    {
+      "id": "REL-0129",
+      "source": "IND-0051",
+      "target": "IND-0079",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "account-reverify-11.example is hosted on IP 198.51.100.22",
+      "observed_at": "2026-11-30T03:45:00Z"
+    },
+    {
+      "id": "REL-0130",
+      "source": "IND-0052",
+      "target": "IND-0080",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "account-reverify-12.example is hosted on IP 198.51.100.23",
+      "observed_at": "2026-11-23T09:36:00Z"
+    },
+    {
+      "id": "REL-0131",
+      "source": "IND-0053",
+      "target": "IND-0080",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "netbank-kyc-13.example is hosted on IP 198.51.100.23",
+      "observed_at": "2026-11-30T20:01:00Z"
+    },
+    {
+      "id": "REL-0132",
+      "source": "IND-0054",
+      "target": "IND-0078",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "netbank-kyc-14.example is hosted on IP 198.51.100.21",
+      "observed_at": "2026-11-22T08:07:00Z"
+    },
+    {
+      "id": "REL-0133",
+      "source": "IND-0055",
+      "target": "IND-0078",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "netbank-kyc-15.example is hosted on IP 198.51.100.21",
+      "observed_at": "2026-11-25T00:23:00Z"
+    },
+    {
+      "id": "REL-0134",
+      "source": "IND-0056",
+      "target": "IND-0079",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "netbank-kyc-16.example is hosted on IP 198.51.100.22",
+      "observed_at": "2026-11-29T01:39:00Z"
+    },
+    {
+      "id": "REL-0135",
+      "source": "IND-0057",
+      "target": "IND-0080",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "kyc-alert-desk-17.example is hosted on IP 198.51.100.23",
+      "observed_at": "2026-11-29T22:25:00Z"
+    },
+    {
+      "id": "REL-0136",
+      "source": "IND-0058",
+      "target": "IND-0079",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "kyc-alert-desk-18.example is hosted on IP 198.51.100.22",
+      "observed_at": "2026-11-17T11:35:00Z"
+    },
+    {
+      "id": "REL-0137",
+      "source": "IND-0059",
+      "target": "IND-0078",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "kyc-alert-desk-19.example is hosted on IP 198.51.100.21",
+      "observed_at": "2026-11-24T07:15:00Z"
+    },
+    {
+      "id": "REL-0138",
+      "source": "IND-0060",
+      "target": "IND-0078",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "kyc-alert-desk-20.example is hosted on IP 198.51.100.21",
+      "observed_at": "2026-11-30T19:24:00Z"
+    },
+    {
+      "id": "REL-0139",
+      "source": "IND-0081",
+      "target": "IND-0101",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "parcel-track-01.example uses certificate CERT-301",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0140",
+      "source": "IND-0081",
+      "target": "IND-0102",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "parcel-track-01.example uses certificate CERT-302",
+      "observed_at": "2026-11-28T10:56:00Z"
+    },
+    {
+      "id": "REL-0141",
+      "source": "IND-0082",
+      "target": "IND-0102",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "parcel-track-02.example uses certificate CERT-302",
+      "observed_at": "2026-11-26T12:41:00Z"
+    },
+    {
+      "id": "REL-0142",
+      "source": "IND-0082",
+      "target": "IND-0103",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "parcel-track-02.example uses certificate CERT-303",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0143",
+      "source": "IND-0083",
+      "target": "IND-0103",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "parcel-track-03.example uses certificate CERT-303",
+      "observed_at": "2026-11-26T18:38:00Z"
+    },
+    {
+      "id": "REL-0144",
+      "source": "IND-0083",
+      "target": "IND-0105",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "parcel-track-03.example contains tracking ID TRACK-301",
+      "observed_at": "2026-11-29T06:01:00Z"
+    },
+    {
+      "id": "REL-0145",
+      "source": "IND-0084",
+      "target": "IND-0105",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "parcel-track-04.example contains tracking ID TRACK-301",
+      "observed_at": "2026-11-29T08:51:00Z"
+    },
+    {
+      "id": "REL-0146",
+      "source": "IND-0084",
+      "target": "IND-0106",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "parcel-track-04.example contains tracking ID TRACK-302",
+      "observed_at": "2026-11-30T02:47:00Z"
+    },
+    {
+      "id": "REL-0147",
+      "source": "IND-0085",
+      "target": "IND-0106",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "courier-reschedule-05.example contains tracking ID TRACK-302",
+      "observed_at": "2026-11-26T00:03:00Z"
+    },
+    {
+      "id": "REL-0148",
+      "source": "IND-0085",
+      "target": "IND-0107",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "courier-reschedule-05.example contains tracking ID TRACK-303",
+      "observed_at": "2026-11-28T09:30:00Z"
+    },
+    {
+      "id": "REL-0149",
+      "source": "IND-0086",
+      "target": "IND-0107",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "courier-reschedule-06.example contains tracking ID TRACK-303",
+      "observed_at": "2026-11-30T02:10:00Z"
+    },
+    {
+      "id": "REL-0150",
+      "source": "IND-0086",
+      "target": "IND-0108",
+      "type": "references_upi",
+      "confidence": "high",
+      "evidence": "courier-reschedule-06.example references UPI ID parcelpay01@upi.example",
+      "observed_at": "2026-11-26T21:02:00Z"
+    },
+    {
+      "id": "REL-0151",
+      "source": "IND-0087",
+      "target": "IND-0108",
+      "type": "references_upi",
+      "confidence": "high",
+      "evidence": "courier-reschedule-07.example references UPI ID parcelpay01@upi.example",
+      "observed_at": "2026-11-27T16:41:00Z"
+    },
+    {
+      "id": "REL-0152",
+      "source": "IND-0087",
+      "target": "IND-0109",
+      "type": "references_upi",
+      "confidence": "high",
+      "evidence": "courier-reschedule-07.example references UPI ID redelivery02@upi.example",
+      "observed_at": "2026-11-28T20:57:00Z"
+    },
+    {
+      "id": "REL-0153",
+      "source": "IND-0088",
+      "target": "IND-0109",
+      "type": "references_upi",
+      "confidence": "high",
+      "evidence": "courier-reschedule-08.example references UPI ID redelivery02@upi.example",
+      "observed_at": "2026-11-22T00:37:00Z"
+    },
+    {
+      "id": "REL-0154",
+      "source": "IND-0088",
+      "target": "IND-0110",
+      "type": "references_upi",
+      "confidence": "high",
+      "evidence": "courier-reschedule-08.example references UPI ID courierfee03@upi.example",
+      "observed_at": "2026-11-27T05:58:00Z"
+    },
+    {
+      "id": "REL-0155",
+      "source": "IND-0089",
+      "target": "IND-0110",
+      "type": "references_upi",
+      "confidence": "high",
+      "evidence": "delivery-fee-09.example references UPI ID courierfee03@upi.example",
+      "observed_at": "2026-11-29T14:38:00Z"
+    },
+    {
+      "id": "REL-0156",
+      "source": "IND-0089",
+      "target": "IND-0112",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "delivery-fee-09.example references phone number +91-0000000301",
+      "observed_at": "2026-11-27T00:59:00Z"
+    },
+    {
+      "id": "REL-0157",
+      "source": "IND-0090",
+      "target": "IND-0112",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "delivery-fee-10.example references phone number +91-0000000301",
+      "observed_at": "2026-11-23T12:59:00Z"
+    },
+    {
+      "id": "REL-0158",
+      "source": "IND-0090",
+      "target": "IND-0113",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "delivery-fee-10.example references phone number +91-0000000302",
+      "observed_at": "2026-11-23T02:52:00Z"
+    },
+    {
+      "id": "REL-0159",
+      "source": "IND-0091",
+      "target": "IND-0113",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "delivery-fee-11.example references phone number +91-0000000302",
+      "observed_at": "2026-11-29T19:40:00Z"
+    },
+    {
+      "id": "REL-0160",
+      "source": "IND-0091",
+      "target": "IND-0114",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "delivery-fee-11.example references phone number +91-0000000303",
+      "observed_at": "2026-11-30T03:49:00Z"
+    },
+    {
+      "id": "REL-0161",
+      "source": "IND-0092",
+      "target": "IND-0114",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "delivery-fee-12.example references phone number +91-0000000303",
+      "observed_at": "2026-11-28T15:09:00Z"
+    },
+    {
+      "id": "REL-0162",
+      "source": "IND-0092",
+      "target": "IND-0116",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "delivery-fee-12.example references contact email dispatch@parcel-desk.example",
+      "observed_at": "2026-11-27T00:11:00Z"
+    },
+    {
+      "id": "REL-0163",
+      "source": "IND-0093",
+      "target": "IND-0116",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "express-dispatch-13.example references contact email dispatch@parcel-desk.example",
+      "observed_at": "2026-11-30T18:01:00Z"
+    },
+    {
+      "id": "REL-0164",
+      "source": "IND-0093",
+      "target": "IND-0104",
+      "type": "uses_phishing_kit",
+      "confidence": "high",
+      "evidence": "express-dispatch-13.example uses phishing kit KIT-COURIER",
+      "observed_at": "2026-11-28T03:11:00Z"
+    },
+    {
+      "id": "REL-0165",
+      "source": "IND-0094",
+      "target": "IND-0104",
+      "type": "uses_phishing_kit",
+      "confidence": "high",
+      "evidence": "express-dispatch-14.example uses phishing kit KIT-COURIER",
+      "observed_at": "2026-11-26T02:51:00Z"
+    },
+    {
+      "id": "REL-0166",
+      "source": "IND-0094",
+      "target": "IND-0101",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "express-dispatch-14.example uses certificate CERT-301",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0167",
+      "source": "IND-0095",
+      "target": "IND-0101",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "express-dispatch-15.example uses certificate CERT-301",
+      "observed_at": "2026-11-29T15:58:00Z"
+    },
+    {
+      "id": "REL-0168",
+      "source": "IND-0095",
+      "target": "IND-0102",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "express-dispatch-15.example uses certificate CERT-302",
+      "observed_at": "2026-11-27T21:25:00Z"
+    },
+    {
+      "id": "REL-0169",
+      "source": "IND-0096",
+      "target": "IND-0102",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "express-dispatch-16.example uses certificate CERT-302",
+      "observed_at": "2026-11-25T20:07:00Z"
+    },
+    {
+      "id": "REL-0170",
+      "source": "IND-0096",
+      "target": "IND-0103",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "express-dispatch-16.example uses certificate CERT-303",
+      "observed_at": "2026-11-28T17:08:00Z"
+    },
+    {
+      "id": "REL-0171",
+      "source": "IND-0082",
+      "target": "IND-0110",
+      "type": "references_upi",
+      "confidence": "high",
+      "evidence": "parcel-track-02.example references UPI ID courierfee03@upi.example",
+      "observed_at": "2026-11-28T18:01:00Z"
+    },
+    {
+      "id": "REL-0172",
+      "source": "IND-0084",
+      "target": "IND-0101",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "parcel-track-04.example uses certificate CERT-301",
+      "observed_at": "2026-11-30T12:09:00Z"
+    },
+    {
+      "id": "REL-0173",
+      "source": "IND-0086",
+      "target": "IND-0113",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "courier-reschedule-06.example references phone number +91-0000000302",
+      "observed_at": "2026-11-29T02:26:00Z"
+    },
+    {
+      "id": "REL-0174",
+      "source": "IND-0088",
+      "target": "IND-0103",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "courier-reschedule-08.example uses certificate CERT-303",
+      "observed_at": "2026-11-24T18:25:00Z"
+    },
+    {
+      "id": "REL-0175",
+      "source": "IND-0089",
+      "target": "IND-0109",
+      "type": "references_upi",
+      "confidence": "high",
+      "evidence": "delivery-fee-09.example references UPI ID redelivery02@upi.example",
+      "observed_at": "2026-11-29T23:02:00Z"
+    },
+    {
+      "id": "REL-0176",
+      "source": "IND-0090",
+      "target": "IND-0107",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "delivery-fee-10.example contains tracking ID TRACK-303",
+      "observed_at": "2026-11-28T14:13:00Z"
+    },
+    {
+      "id": "REL-0177",
+      "source": "IND-0091",
+      "target": "IND-0109",
+      "type": "references_upi",
+      "confidence": "high",
+      "evidence": "delivery-fee-11.example references UPI ID redelivery02@upi.example",
+      "observed_at": "2026-11-27T01:57:00Z"
+    },
+    {
+      "id": "REL-0178",
+      "source": "IND-0092",
+      "target": "IND-0107",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "delivery-fee-12.example contains tracking ID TRACK-303",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0179",
+      "source": "IND-0093",
+      "target": "IND-0103",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "express-dispatch-13.example uses certificate CERT-303",
+      "observed_at": "2026-11-24T11:32:00Z"
+    },
+    {
+      "id": "REL-0180",
+      "source": "IND-0094",
+      "target": "IND-0107",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "express-dispatch-14.example contains tracking ID TRACK-303",
+      "observed_at": "2026-11-29T16:07:00Z"
+    },
+    {
+      "id": "REL-0181",
+      "source": "IND-0083",
+      "target": "IND-0117",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "parcel-track-03.example references contact email alerts@courier-help.example",
+      "observed_at": "2026-11-28T09:57:00Z"
+    },
+    {
+      "id": "REL-0182",
+      "source": "IND-0097",
+      "target": "IND-0101",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "speedpost-confirm-17.example uses certificate CERT-301",
+      "observed_at": "2026-11-25T06:19:00Z"
+    },
+    {
+      "id": "REL-0183",
+      "source": "IND-0097",
+      "target": "IND-0111",
+      "type": "references_upi",
+      "confidence": "high",
+      "evidence": "speedpost-confirm-17.example references UPI ID dispatchdesk04@upi.example",
+      "observed_at": "2026-11-30T05:15:00Z"
+    },
+    {
+      "id": "REL-0184",
+      "source": "IND-0098",
+      "target": "IND-0102",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "speedpost-confirm-18.example uses certificate CERT-302",
+      "observed_at": "2026-11-24T15:46:00Z"
+    },
+    {
+      "id": "REL-0185",
+      "source": "IND-0098",
+      "target": "IND-0115",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "speedpost-confirm-18.example references phone number +91-0000000304",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0186",
+      "source": "IND-0099",
+      "target": "IND-0103",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "speedpost-confirm-19.example uses certificate CERT-303",
+      "observed_at": "2026-11-24T00:19:00Z"
+    },
+    {
+      "id": "REL-0187",
+      "source": "IND-0099",
+      "target": "IND-0110",
+      "type": "references_upi",
+      "confidence": "high",
+      "evidence": "speedpost-confirm-19.example references UPI ID courierfee03@upi.example",
+      "observed_at": "2026-11-28T17:36:00Z"
+    },
+    {
+      "id": "REL-0188",
+      "source": "IND-0100",
+      "target": "IND-0105",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "speedpost-confirm-20.example contains tracking ID TRACK-301",
+      "observed_at": "2026-11-29T19:13:00Z"
+    },
+    {
+      "id": "REL-0189",
+      "source": "IND-0100",
+      "target": "IND-0114",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "speedpost-confirm-20.example references phone number +91-0000000303",
+      "observed_at": "2026-11-28T23:39:00Z"
+    },
+    {
+      "id": "REL-0190",
+      "source": "IND-0081",
+      "target": "IND-0118",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "parcel-track-01.example is hosted on IP 203.0.113.31",
+      "observed_at": "2026-11-30T10:48:00Z"
+    },
+    {
+      "id": "REL-0191",
+      "source": "IND-0082",
+      "target": "IND-0119",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "parcel-track-02.example is hosted on IP 203.0.113.32",
+      "observed_at": "2026-11-26T19:49:00Z"
+    },
+    {
+      "id": "REL-0192",
+      "source": "IND-0083",
+      "target": "IND-0120",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "parcel-track-03.example is hosted on IP 203.0.113.33",
+      "observed_at": "2026-11-30T08:39:00Z"
+    },
+    {
+      "id": "REL-0193",
+      "source": "IND-0084",
+      "target": "IND-0119",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "parcel-track-04.example is hosted on IP 203.0.113.32",
+      "observed_at": "2026-11-30T18:23:00Z"
+    },
+    {
+      "id": "REL-0194",
+      "source": "IND-0085",
+      "target": "IND-0120",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "courier-reschedule-05.example is hosted on IP 203.0.113.33",
+      "observed_at": "2026-11-30T09:28:00Z"
+    },
+    {
+      "id": "REL-0195",
+      "source": "IND-0086",
+      "target": "IND-0120",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "courier-reschedule-06.example is hosted on IP 203.0.113.33",
+      "observed_at": "2026-11-30T22:12:00Z"
+    },
+    {
+      "id": "REL-0196",
+      "source": "IND-0087",
+      "target": "IND-0120",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "courier-reschedule-07.example is hosted on IP 203.0.113.33",
+      "observed_at": "2026-11-30T05:30:00Z"
+    },
+    {
+      "id": "REL-0197",
+      "source": "IND-0088",
+      "target": "IND-0118",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "courier-reschedule-08.example is hosted on IP 203.0.113.31",
+      "observed_at": "2026-11-30T04:28:00Z"
+    },
+    {
+      "id": "REL-0198",
+      "source": "IND-0089",
+      "target": "IND-0118",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "delivery-fee-09.example is hosted on IP 203.0.113.31",
+      "observed_at": "2026-11-30T16:17:00Z"
+    },
+    {
+      "id": "REL-0199",
+      "source": "IND-0090",
+      "target": "IND-0118",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "delivery-fee-10.example is hosted on IP 203.0.113.31",
+      "observed_at": "2026-11-29T07:33:00Z"
+    },
+    {
+      "id": "REL-0200",
+      "source": "IND-0091",
+      "target": "IND-0120",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "delivery-fee-11.example is hosted on IP 203.0.113.33",
+      "observed_at": "2026-11-30T06:23:00Z"
+    },
+    {
+      "id": "REL-0201",
+      "source": "IND-0092",
+      "target": "IND-0120",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "delivery-fee-12.example is hosted on IP 203.0.113.33",
+      "observed_at": "2026-11-30T18:50:00Z"
+    },
+    {
+      "id": "REL-0202",
+      "source": "IND-0093",
+      "target": "IND-0118",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "express-dispatch-13.example is hosted on IP 203.0.113.31",
+      "observed_at": "2026-11-30T19:01:00Z"
+    },
+    {
+      "id": "REL-0203",
+      "source": "IND-0094",
+      "target": "IND-0119",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "express-dispatch-14.example is hosted on IP 203.0.113.32",
+      "observed_at": "2026-11-28T23:27:00Z"
+    },
+    {
+      "id": "REL-0204",
+      "source": "IND-0095",
+      "target": "IND-0119",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "express-dispatch-15.example is hosted on IP 203.0.113.32",
+      "observed_at": "2026-11-24T13:12:00Z"
+    },
+    {
+      "id": "REL-0205",
+      "source": "IND-0096",
+      "target": "IND-0119",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "express-dispatch-16.example is hosted on IP 203.0.113.32",
+      "observed_at": "2026-11-29T09:38:00Z"
+    },
+    {
+      "id": "REL-0206",
+      "source": "IND-0097",
+      "target": "IND-0118",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "speedpost-confirm-17.example is hosted on IP 203.0.113.31",
+      "observed_at": "2026-11-30T07:11:00Z"
+    },
+    {
+      "id": "REL-0207",
+      "source": "IND-0098",
+      "target": "IND-0119",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "speedpost-confirm-18.example is hosted on IP 203.0.113.32",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0208",
+      "source": "IND-0099",
+      "target": "IND-0120",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "speedpost-confirm-19.example is hosted on IP 203.0.113.33",
+      "observed_at": "2026-11-30T07:15:00Z"
+    },
+    {
+      "id": "REL-0209",
+      "source": "IND-0100",
+      "target": "IND-0118",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "speedpost-confirm-20.example is hosted on IP 203.0.113.31",
+      "observed_at": "2026-11-30T00:34:00Z"
+    },
+    {
+      "id": "REL-0210",
+      "source": "IND-0124",
+      "target": "IND-0125",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "kiranamart-01.example is hosted on IP 192.0.2.100",
+      "observed_at": "2026-11-30T17:54:00Z"
+    },
+    {
+      "id": "REL-0211",
+      "source": "IND-0124",
+      "target": "IND-0126",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "kiranamart-01.example uses certificate CERT-501",
+      "observed_at": "2026-11-29T22:34:00Z"
+    },
+    {
+      "id": "REL-0212",
+      "source": "IND-0124",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "kiranamart-01.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": "2026-11-29T05:50:00Z"
+    },
+    {
+      "id": "REL-0213",
+      "source": "IND-0124",
+      "target": "IND-0127",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "kiranamart-01.example references contact email contact@kiranamart-01.example",
+      "observed_at": "2026-11-29T15:55:00Z"
+    },
+    {
+      "id": "REL-0214",
+      "source": "IND-0124",
+      "target": "IND-0128",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "kiranamart-01.example references phone number +91-0000000600",
+      "observed_at": "2026-11-29T12:27:00Z"
+    },
+    {
+      "id": "REL-0215",
+      "source": "IND-0129",
+      "target": "IND-0130",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "citydental-02.example is hosted on IP 192.0.2.101",
+      "observed_at": "2026-11-30T22:31:00Z"
+    },
+    {
+      "id": "REL-0216",
+      "source": "IND-0129",
+      "target": "IND-0131",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "citydental-02.example uses certificate CERT-502",
+      "observed_at": "2026-11-27T17:54:00Z"
+    },
+    {
+      "id": "REL-0217",
+      "source": "IND-0129",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "citydental-02.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": "2026-11-29T04:03:00Z"
+    },
+    {
+      "id": "REL-0218",
+      "source": "IND-0129",
+      "target": "IND-0132",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "citydental-02.example references contact email contact@citydental-02.example",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0219",
+      "source": "IND-0129",
+      "target": "IND-0133",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "citydental-02.example references phone number +91-0000000601",
+      "observed_at": "2026-11-30T21:58:00Z"
+    },
+    {
+      "id": "REL-0220",
+      "source": "IND-0134",
+      "target": "IND-0135",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "oakwoodschool-03.example is hosted on IP 192.0.2.102",
+      "observed_at": "2026-11-28T04:49:00Z"
+    },
+    {
+      "id": "REL-0221",
+      "source": "IND-0134",
+      "target": "IND-0136",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "oakwoodschool-03.example uses certificate CERT-503",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0222",
+      "source": "IND-0134",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "oakwoodschool-03.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": "2026-11-26T12:01:00Z"
+    },
+    {
+      "id": "REL-0223",
+      "source": "IND-0134",
+      "target": "IND-0137",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "oakwoodschool-03.example references contact email contact@oakwoodschool-03.example",
+      "observed_at": "2026-11-30T10:48:00Z"
+    },
+    {
+      "id": "REL-0224",
+      "source": "IND-0134",
+      "target": "IND-0138",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "oakwoodschool-03.example references phone number +91-0000000602",
+      "observed_at": "2026-11-30T19:32:00Z"
+    },
+    {
+      "id": "REL-0225",
+      "source": "IND-0139",
+      "target": "IND-0140",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "metrohardware-04.example is hosted on IP 192.0.2.103",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0226",
+      "source": "IND-0139",
+      "target": "IND-0141",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "metrohardware-04.example uses certificate CERT-504",
+      "observed_at": "2026-11-28T05:19:00Z"
+    },
+    {
+      "id": "REL-0227",
+      "source": "IND-0139",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "metrohardware-04.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": "2026-11-26T12:50:00Z"
+    },
+    {
+      "id": "REL-0228",
+      "source": "IND-0139",
+      "target": "IND-0142",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "metrohardware-04.example references contact email contact@metrohardware-04.example",
+      "observed_at": "2026-11-29T15:51:00Z"
+    },
+    {
+      "id": "REL-0229",
+      "source": "IND-0139",
+      "target": "IND-0143",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "metrohardware-04.example references phone number +91-0000000603",
+      "observed_at": "2026-11-30T05:06:00Z"
+    },
+    {
+      "id": "REL-0230",
+      "source": "IND-0144",
+      "target": "IND-0145",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "sharmaelectronics-05.example is hosted on IP 192.0.2.104",
+      "observed_at": "2026-11-30T15:04:00Z"
+    },
+    {
+      "id": "REL-0231",
+      "source": "IND-0144",
+      "target": "IND-0146",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "sharmaelectronics-05.example uses certificate CERT-505",
+      "observed_at": "2026-11-29T03:28:00Z"
+    },
+    {
+      "id": "REL-0232",
+      "source": "IND-0144",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "sharmaelectronics-05.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": "2026-11-30T14:12:00Z"
+    },
+    {
+      "id": "REL-0233",
+      "source": "IND-0144",
+      "target": "IND-0147",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "sharmaelectronics-05.example references contact email contact@sharmaelectronics-05.example",
+      "observed_at": "2026-11-30T18:52:00Z"
+    },
+    {
+      "id": "REL-0234",
+      "source": "IND-0144",
+      "target": "IND-0148",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "sharmaelectronics-05.example references phone number +91-0000000604",
+      "observed_at": "2026-11-28T16:58:00Z"
+    },
+    {
+      "id": "REL-0235",
+      "source": "IND-0149",
+      "target": "IND-0150",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "freshfarmproduce-06.example is hosted on IP 192.0.2.105",
+      "observed_at": "2026-11-29T09:41:00Z"
+    },
+    {
+      "id": "REL-0236",
+      "source": "IND-0149",
+      "target": "IND-0151",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "freshfarmproduce-06.example uses certificate CERT-506",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0237",
+      "source": "IND-0149",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "freshfarmproduce-06.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0238",
+      "source": "IND-0149",
+      "target": "IND-0152",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "freshfarmproduce-06.example references contact email contact@freshfarmproduce-06.example",
+      "observed_at": "2026-11-27T02:29:00Z"
+    },
+    {
+      "id": "REL-0239",
+      "source": "IND-0149",
+      "target": "IND-0153",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "freshfarmproduce-06.example references phone number +91-0000000605",
+      "observed_at": "2026-11-28T16:16:00Z"
+    },
+    {
+      "id": "REL-0240",
+      "source": "IND-0154",
+      "target": "IND-0155",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "lotuspharmacy-07.example is hosted on IP 192.0.2.106",
+      "observed_at": "2026-11-23T19:39:00Z"
+    },
+    {
+      "id": "REL-0241",
+      "source": "IND-0154",
+      "target": "IND-0156",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "lotuspharmacy-07.example uses certificate CERT-507",
+      "observed_at": "2026-11-29T11:13:00Z"
+    },
+    {
+      "id": "REL-0242",
+      "source": "IND-0154",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "lotuspharmacy-07.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": "2026-11-22T18:54:00Z"
+    },
+    {
+      "id": "REL-0243",
+      "source": "IND-0154",
+      "target": "IND-0157",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "lotuspharmacy-07.example references contact email contact@lotuspharmacy-07.example",
+      "observed_at": "2026-11-30T21:27:00Z"
+    },
+    {
+      "id": "REL-0244",
+      "source": "IND-0154",
+      "target": "IND-0158",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "lotuspharmacy-07.example references phone number +91-0000000606",
+      "observed_at": "2026-11-30T20:58:00Z"
+    },
+    {
+      "id": "REL-0245",
+      "source": "IND-0159",
+      "target": "IND-0160",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "heritagebooks-08.example is hosted on IP 192.0.2.107",
+      "observed_at": "2026-11-28T04:18:00Z"
+    },
+    {
+      "id": "REL-0246",
+      "source": "IND-0159",
+      "target": "IND-0161",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "heritagebooks-08.example uses certificate CERT-508",
+      "observed_at": "2026-11-28T04:51:00Z"
+    },
+    {
+      "id": "REL-0247",
+      "source": "IND-0159",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "heritagebooks-08.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": "2026-11-28T09:50:00Z"
+    },
+    {
+      "id": "REL-0248",
+      "source": "IND-0159",
+      "target": "IND-0162",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "heritagebooks-08.example references contact email contact@heritagebooks-08.example",
+      "observed_at": "2026-11-29T02:08:00Z"
+    },
+    {
+      "id": "REL-0249",
+      "source": "IND-0159",
+      "target": "IND-0163",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "heritagebooks-08.example references phone number +91-0000000607",
+      "observed_at": "2026-11-28T22:05:00Z"
+    },
+    {
+      "id": "REL-0250",
+      "source": "IND-0164",
+      "target": "IND-0165",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "kiranamart-09.example is hosted on IP 192.0.2.108",
+      "observed_at": "2026-11-29T10:11:00Z"
+    },
+    {
+      "id": "REL-0251",
+      "source": "IND-0164",
+      "target": "IND-0166",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "kiranamart-09.example uses certificate CERT-509",
+      "observed_at": "2026-11-27T17:35:00Z"
+    },
+    {
+      "id": "REL-0252",
+      "source": "IND-0164",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "kiranamart-09.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": "2026-11-29T20:16:00Z"
+    },
+    {
+      "id": "REL-0253",
+      "source": "IND-0164",
+      "target": "IND-0167",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "kiranamart-09.example references contact email contact@kiranamart-09.example",
+      "observed_at": "2026-11-25T02:02:00Z"
+    },
+    {
+      "id": "REL-0254",
+      "source": "IND-0164",
+      "target": "IND-0168",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "kiranamart-09.example references phone number +91-0000000608",
+      "observed_at": "2026-11-29T14:07:00Z"
+    },
+    {
+      "id": "REL-0255",
+      "source": "IND-0169",
+      "target": "IND-0170",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "citydental-10.example is hosted on IP 192.0.2.109",
+      "observed_at": "2026-11-28T19:44:00Z"
+    },
+    {
+      "id": "REL-0256",
+      "source": "IND-0169",
+      "target": "IND-0171",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "citydental-10.example uses certificate CERT-510",
+      "observed_at": "2026-11-28T17:23:00Z"
+    },
+    {
+      "id": "REL-0257",
+      "source": "IND-0169",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "citydental-10.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": "2026-11-27T19:38:00Z"
+    },
+    {
+      "id": "REL-0258",
+      "source": "IND-0169",
+      "target": "IND-0172",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "citydental-10.example references contact email contact@citydental-10.example",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0259",
+      "source": "IND-0169",
+      "target": "IND-0173",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "citydental-10.example references phone number +91-0000000609",
+      "observed_at": "2026-11-26T21:24:00Z"
+    },
+    {
+      "id": "REL-0260",
+      "source": "IND-0174",
+      "target": "IND-0175",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "oakwoodschool-11.example is hosted on IP 192.0.2.110",
+      "observed_at": "2026-11-29T16:22:00Z"
+    },
+    {
+      "id": "REL-0261",
+      "source": "IND-0174",
+      "target": "IND-0176",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "oakwoodschool-11.example uses certificate CERT-511",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0262",
+      "source": "IND-0174",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "oakwoodschool-11.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": "2026-11-16T04:35:00Z"
+    },
+    {
+      "id": "REL-0263",
+      "source": "IND-0174",
+      "target": "IND-0177",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "oakwoodschool-11.example references contact email contact@oakwoodschool-11.example",
+      "observed_at": "2026-11-26T02:03:00Z"
+    },
+    {
+      "id": "REL-0264",
+      "source": "IND-0174",
+      "target": "IND-0178",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "oakwoodschool-11.example references phone number +91-0000000610",
+      "observed_at": "2026-11-21T20:57:00Z"
+    },
+    {
+      "id": "REL-0265",
+      "source": "IND-0179",
+      "target": "IND-0180",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "metrohardware-12.example is hosted on IP 192.0.2.111",
+      "observed_at": "2026-11-30T21:32:00Z"
+    },
+    {
+      "id": "REL-0266",
+      "source": "IND-0179",
+      "target": "IND-0181",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "metrohardware-12.example uses certificate CERT-512",
+      "observed_at": "2026-11-30T23:38:00Z"
+    },
+    {
+      "id": "REL-0267",
+      "source": "IND-0179",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "metrohardware-12.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": "2026-11-30T22:27:00Z"
+    },
+    {
+      "id": "REL-0268",
+      "source": "IND-0179",
+      "target": "IND-0182",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "metrohardware-12.example references contact email contact@metrohardware-12.example",
+      "observed_at": "2026-11-30T20:18:00Z"
+    },
+    {
+      "id": "REL-0269",
+      "source": "IND-0179",
+      "target": "IND-0183",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "metrohardware-12.example references phone number +91-0000000611",
+      "observed_at": "2026-11-30T19:04:00Z"
+    },
+    {
+      "id": "REL-0270",
+      "source": "IND-0184",
+      "target": "IND-0185",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "sharmaelectronics-13.example is hosted on IP 192.0.2.112",
+      "observed_at": "2026-11-17T22:41:00Z"
+    },
+    {
+      "id": "REL-0271",
+      "source": "IND-0184",
+      "target": "IND-0186",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "sharmaelectronics-13.example uses certificate CERT-513",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0272",
+      "source": "IND-0184",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "sharmaelectronics-13.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": "2026-11-23T21:58:00Z"
+    },
+    {
+      "id": "REL-0273",
+      "source": "IND-0184",
+      "target": "IND-0187",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "sharmaelectronics-13.example references contact email contact@sharmaelectronics-13.example",
+      "observed_at": "2026-11-30T20:14:00Z"
+    },
+    {
+      "id": "REL-0274",
+      "source": "IND-0184",
+      "target": "IND-0188",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "sharmaelectronics-13.example references phone number +91-0000000612",
+      "observed_at": "2026-11-30T15:15:00Z"
+    },
+    {
+      "id": "REL-0275",
+      "source": "IND-0189",
+      "target": "IND-0190",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "freshfarmproduce-14.example is hosted on IP 192.0.2.113",
+      "observed_at": "2026-11-29T12:12:00Z"
+    },
+    {
+      "id": "REL-0276",
+      "source": "IND-0189",
+      "target": "IND-0191",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "freshfarmproduce-14.example uses certificate CERT-514",
+      "observed_at": "2026-11-30T16:23:00Z"
+    },
+    {
+      "id": "REL-0277",
+      "source": "IND-0189",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "freshfarmproduce-14.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": "2026-11-29T14:16:00Z"
+    },
+    {
+      "id": "REL-0278",
+      "source": "IND-0189",
+      "target": "IND-0192",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "freshfarmproduce-14.example references contact email contact@freshfarmproduce-14.example",
+      "observed_at": "2026-11-30T19:06:00Z"
+    },
+    {
+      "id": "REL-0279",
+      "source": "IND-0189",
+      "target": "IND-0193",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "freshfarmproduce-14.example references phone number +91-0000000613",
+      "observed_at": "2026-11-29T20:26:00Z"
+    },
+    {
+      "id": "REL-0280",
+      "source": "IND-0194",
+      "target": "IND-0195",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "lotuspharmacy-15.example is hosted on IP 192.0.2.114",
+      "observed_at": "2026-11-26T22:06:00Z"
+    },
+    {
+      "id": "REL-0281",
+      "source": "IND-0194",
+      "target": "IND-0196",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "lotuspharmacy-15.example uses certificate CERT-515",
+      "observed_at": "2026-11-30T05:59:00Z"
+    },
+    {
+      "id": "REL-0282",
+      "source": "IND-0194",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "lotuspharmacy-15.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": "2026-11-24T12:08:00Z"
+    },
+    {
+      "id": "REL-0283",
+      "source": "IND-0194",
+      "target": "IND-0197",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "lotuspharmacy-15.example references contact email contact@lotuspharmacy-15.example",
+      "observed_at": "2026-11-26T12:39:00Z"
+    },
+    {
+      "id": "REL-0284",
+      "source": "IND-0194",
+      "target": "IND-0198",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "lotuspharmacy-15.example references phone number +91-0000000614",
+      "observed_at": "2026-11-26T07:26:00Z"
+    },
+    {
+      "id": "REL-0285",
+      "source": "IND-0199",
+      "target": "IND-0200",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "heritagebooks-16.example is hosted on IP 192.0.2.115",
+      "observed_at": "2026-11-29T12:08:00Z"
+    },
+    {
+      "id": "REL-0286",
+      "source": "IND-0199",
+      "target": "IND-0201",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "heritagebooks-16.example uses certificate CERT-516",
+      "observed_at": "2026-11-29T04:29:00Z"
+    },
+    {
+      "id": "REL-0287",
+      "source": "IND-0199",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "heritagebooks-16.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": "2026-11-29T21:10:00Z"
+    },
+    {
+      "id": "REL-0288",
+      "source": "IND-0199",
+      "target": "IND-0202",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "heritagebooks-16.example references contact email contact@heritagebooks-16.example",
+      "observed_at": "2026-11-28T15:44:00Z"
+    },
+    {
+      "id": "REL-0289",
+      "source": "IND-0199",
+      "target": "IND-0203",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "heritagebooks-16.example references phone number +91-0000000615",
+      "observed_at": "2026-11-30T03:45:00Z"
+    },
+    {
+      "id": "REL-0290",
+      "source": "IND-0204",
+      "target": "IND-0205",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "kiranamart-17.example is hosted on IP 192.0.2.116",
+      "observed_at": "2026-11-27T10:41:00Z"
+    },
+    {
+      "id": "REL-0291",
+      "source": "IND-0204",
+      "target": "IND-0206",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "kiranamart-17.example uses certificate CERT-517",
+      "observed_at": "2026-11-18T18:23:00Z"
+    },
+    {
+      "id": "REL-0292",
+      "source": "IND-0204",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "kiranamart-17.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": "2026-11-24T02:01:00Z"
+    },
+    {
+      "id": "REL-0293",
+      "source": "IND-0204",
+      "target": "IND-0207",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "kiranamart-17.example references contact email contact@kiranamart-17.example",
+      "observed_at": "2026-11-24T03:00:00Z"
+    },
+    {
+      "id": "REL-0294",
+      "source": "IND-0204",
+      "target": "IND-0208",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "kiranamart-17.example references phone number +91-0000000616",
+      "observed_at": "2026-11-27T15:26:00Z"
+    },
+    {
+      "id": "REL-0295",
+      "source": "IND-0209",
+      "target": "IND-0210",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "citydental-18.example is hosted on IP 192.0.2.117",
+      "observed_at": "2026-11-26T22:34:00Z"
+    },
+    {
+      "id": "REL-0296",
+      "source": "IND-0209",
+      "target": "IND-0211",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "citydental-18.example uses certificate CERT-518",
+      "observed_at": "2026-11-30T22:44:00Z"
+    },
+    {
+      "id": "REL-0297",
+      "source": "IND-0209",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "citydental-18.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": "2026-11-27T05:30:00Z"
+    },
+    {
+      "id": "REL-0298",
+      "source": "IND-0209",
+      "target": "IND-0212",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "citydental-18.example references contact email contact@citydental-18.example",
+      "observed_at": "2026-11-29T22:14:00Z"
+    },
+    {
+      "id": "REL-0299",
+      "source": "IND-0209",
+      "target": "IND-0213",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "citydental-18.example references phone number +91-0000000617",
+      "observed_at": "2026-11-27T21:10:00Z"
+    },
+    {
+      "id": "REL-0300",
+      "source": "IND-0214",
+      "target": "IND-0215",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "oakwoodschool-19.example is hosted on IP 192.0.2.118",
+      "observed_at": "2026-11-30T11:10:00Z"
+    },
+    {
+      "id": "REL-0301",
+      "source": "IND-0214",
+      "target": "IND-0216",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "oakwoodschool-19.example uses certificate CERT-519",
+      "observed_at": "2026-11-30T17:45:00Z"
+    },
+    {
+      "id": "REL-0302",
+      "source": "IND-0214",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "oakwoodschool-19.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": "2026-11-30T16:45:00Z"
+    },
+    {
+      "id": "REL-0303",
+      "source": "IND-0214",
+      "target": "IND-0217",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "oakwoodschool-19.example references contact email contact@oakwoodschool-19.example",
+      "observed_at": "2026-11-30T08:15:00Z"
+    },
+    {
+      "id": "REL-0304",
+      "source": "IND-0214",
+      "target": "IND-0218",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "oakwoodschool-19.example references phone number +91-0000000618",
+      "observed_at": "2026-11-30T12:20:00Z"
+    },
+    {
+      "id": "REL-0305",
+      "source": "IND-0219",
+      "target": "IND-0220",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "metrohardware-20.example is hosted on IP 192.0.2.119",
+      "observed_at": "2026-11-22T23:56:00Z"
+    },
+    {
+      "id": "REL-0306",
+      "source": "IND-0219",
+      "target": "IND-0221",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "metrohardware-20.example uses certificate CERT-520",
+      "observed_at": "2026-11-26T23:33:00Z"
+    },
+    {
+      "id": "REL-0307",
+      "source": "IND-0219",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "metrohardware-20.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": "2026-11-26T02:20:00Z"
+    },
+    {
+      "id": "REL-0308",
+      "source": "IND-0219",
+      "target": "IND-0222",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "metrohardware-20.example references contact email contact@metrohardware-20.example",
+      "observed_at": "2026-11-30T22:09:00Z"
+    },
+    {
+      "id": "REL-0309",
+      "source": "IND-0219",
+      "target": "IND-0223",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "metrohardware-20.example references phone number +91-0000000619",
+      "observed_at": "2026-11-20T18:27:00Z"
+    },
+    {
+      "id": "REL-0310",
+      "source": "IND-0224",
+      "target": "IND-0225",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "sharmaelectronics-21.example is hosted on IP 192.0.2.120",
+      "observed_at": "2026-11-30T06:29:00Z"
+    },
+    {
+      "id": "REL-0311",
+      "source": "IND-0224",
+      "target": "IND-0226",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "sharmaelectronics-21.example uses certificate CERT-521",
+      "observed_at": "2026-11-29T16:20:00Z"
+    },
+    {
+      "id": "REL-0312",
+      "source": "IND-0224",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "sharmaelectronics-21.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": "2026-11-29T06:59:00Z"
+    },
+    {
+      "id": "REL-0313",
+      "source": "IND-0224",
+      "target": "IND-0227",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "sharmaelectronics-21.example references contact email contact@sharmaelectronics-21.example",
+      "observed_at": "2026-11-30T20:14:00Z"
+    },
+    {
+      "id": "REL-0314",
+      "source": "IND-0224",
+      "target": "IND-0228",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "sharmaelectronics-21.example references phone number +91-0000000620",
+      "observed_at": "2026-11-29T08:33:00Z"
+    },
+    {
+      "id": "REL-0315",
+      "source": "IND-0229",
+      "target": "IND-0230",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "freshfarmproduce-22.example is hosted on IP 192.0.2.121",
+      "observed_at": "2026-11-25T11:14:00Z"
+    },
+    {
+      "id": "REL-0316",
+      "source": "IND-0229",
+      "target": "IND-0231",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "freshfarmproduce-22.example uses certificate CERT-522",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0317",
+      "source": "IND-0229",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "freshfarmproduce-22.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": "2026-11-30T23:20:00Z"
+    },
+    {
+      "id": "REL-0318",
+      "source": "IND-0229",
+      "target": "IND-0232",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "freshfarmproduce-22.example references contact email contact@freshfarmproduce-22.example",
+      "observed_at": "2026-11-29T00:37:00Z"
+    },
+    {
+      "id": "REL-0319",
+      "source": "IND-0229",
+      "target": "IND-0233",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "freshfarmproduce-22.example references phone number +91-0000000621",
+      "observed_at": "2026-11-26T04:28:00Z"
+    },
+    {
+      "id": "REL-0320",
+      "source": "IND-0234",
+      "target": "IND-0235",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "lotuspharmacy-23.example is hosted on IP 192.0.2.122",
+      "observed_at": "2026-11-30T02:21:00Z"
+    },
+    {
+      "id": "REL-0321",
+      "source": "IND-0234",
+      "target": "IND-0236",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "lotuspharmacy-23.example uses certificate CERT-523",
+      "observed_at": "2026-11-29T01:23:00Z"
+    },
+    {
+      "id": "REL-0322",
+      "source": "IND-0234",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "lotuspharmacy-23.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": "2026-11-28T15:14:00Z"
+    },
+    {
+      "id": "REL-0323",
+      "source": "IND-0234",
+      "target": "IND-0237",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "lotuspharmacy-23.example references contact email contact@lotuspharmacy-23.example",
+      "observed_at": "2026-11-29T05:43:00Z"
+    },
+    {
+      "id": "REL-0324",
+      "source": "IND-0234",
+      "target": "IND-0238",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "lotuspharmacy-23.example references phone number +91-0000000622",
+      "observed_at": "2026-11-28T17:03:00Z"
+    },
+    {
+      "id": "REL-0325",
+      "source": "IND-0239",
+      "target": "IND-0240",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "heritagebooks-24.example is hosted on IP 192.0.2.123",
+      "observed_at": "2026-11-25T19:40:00Z"
+    },
+    {
+      "id": "REL-0326",
+      "source": "IND-0239",
+      "target": "IND-0241",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "heritagebooks-24.example uses certificate CERT-524",
+      "observed_at": "2026-11-27T02:23:00Z"
+    },
+    {
+      "id": "REL-0327",
+      "source": "IND-0239",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "heritagebooks-24.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": "2026-11-25T01:44:00Z"
+    },
+    {
+      "id": "REL-0328",
+      "source": "IND-0239",
+      "target": "IND-0242",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "heritagebooks-24.example references contact email contact@heritagebooks-24.example",
+      "observed_at": "2026-11-30T15:28:00Z"
+    },
+    {
+      "id": "REL-0329",
+      "source": "IND-0239",
+      "target": "IND-0243",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "heritagebooks-24.example references phone number +91-0000000623",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0330",
+      "source": "IND-0244",
+      "target": "IND-0245",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "kiranamart-25.example is hosted on IP 192.0.2.124",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0331",
+      "source": "IND-0244",
+      "target": "IND-0246",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "kiranamart-25.example uses certificate CERT-525",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0332",
+      "source": "IND-0244",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "kiranamart-25.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": "2026-11-24T21:16:00Z"
+    },
+    {
+      "id": "REL-0333",
+      "source": "IND-0244",
+      "target": "IND-0247",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "kiranamart-25.example references contact email contact@kiranamart-25.example",
+      "observed_at": "2026-11-30T18:23:00Z"
+    },
+    {
+      "id": "REL-0334",
+      "source": "IND-0244",
+      "target": "IND-0248",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "kiranamart-25.example references phone number +91-0000000624",
+      "observed_at": "2026-11-30T04:12:00Z"
+    },
+    {
+      "id": "REL-0335",
+      "source": "IND-0249",
+      "target": "IND-0250",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "citydental-26.example is hosted on IP 192.0.2.125",
+      "observed_at": "2026-11-30T04:57:00Z"
+    },
+    {
+      "id": "REL-0336",
+      "source": "IND-0249",
+      "target": "IND-0251",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "citydental-26.example uses certificate CERT-526",
+      "observed_at": "2026-11-29T15:21:00Z"
+    },
+    {
+      "id": "REL-0337",
+      "source": "IND-0249",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "citydental-26.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": "2026-11-27T17:26:00Z"
+    },
+    {
+      "id": "REL-0338",
+      "source": "IND-0249",
+      "target": "IND-0252",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "citydental-26.example references contact email contact@citydental-26.example",
+      "observed_at": "2026-11-29T02:00:00Z"
+    },
+    {
+      "id": "REL-0339",
+      "source": "IND-0253",
+      "target": "IND-0254",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "oakwoodschool-27.example is hosted on IP 192.0.2.126",
+      "observed_at": "2026-11-29T22:12:00Z"
+    },
+    {
+      "id": "REL-0340",
+      "source": "IND-0253",
+      "target": "IND-0255",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "oakwoodschool-27.example uses certificate CERT-527",
+      "observed_at": "2026-11-24T06:44:00Z"
+    },
+    {
+      "id": "REL-0341",
+      "source": "IND-0253",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "oakwoodschool-27.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0342",
+      "source": "IND-0253",
+      "target": "IND-0256",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "oakwoodschool-27.example references contact email contact@oakwoodschool-27.example",
+      "observed_at": "2026-11-25T15:25:00Z"
+    },
+    {
+      "id": "REL-0343",
+      "source": "IND-0257",
+      "target": "IND-0258",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "metrohardware-28.example is hosted on IP 192.0.2.127",
+      "observed_at": "2026-11-28T08:32:00Z"
+    },
+    {
+      "id": "REL-0344",
+      "source": "IND-0257",
+      "target": "IND-0259",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "metrohardware-28.example uses certificate CERT-528",
+      "observed_at": "2026-11-30T04:29:00Z"
+    },
+    {
+      "id": "REL-0345",
+      "source": "IND-0257",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "metrohardware-28.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": "2026-11-27T22:52:00Z"
+    },
+    {
+      "id": "REL-0346",
+      "source": "IND-0257",
+      "target": "IND-0260",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "metrohardware-28.example references contact email contact@metrohardware-28.example",
+      "observed_at": "2026-11-28T22:58:00Z"
+    },
+    {
+      "id": "REL-0347",
+      "source": "IND-0261",
+      "target": "IND-0262",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "sharmaelectronics-29.example is hosted on IP 192.0.2.128",
+      "observed_at": "2026-11-29T03:16:00Z"
+    },
+    {
+      "id": "REL-0348",
+      "source": "IND-0261",
+      "target": "IND-0263",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "sharmaelectronics-29.example uses certificate CERT-529",
+      "observed_at": "2026-11-28T12:25:00Z"
+    },
+    {
+      "id": "REL-0349",
+      "source": "IND-0261",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "sharmaelectronics-29.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": "2026-11-22T09:56:00Z"
+    },
+    {
+      "id": "REL-0350",
+      "source": "IND-0261",
+      "target": "IND-0264",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "sharmaelectronics-29.example references contact email contact@sharmaelectronics-29.example",
+      "observed_at": "2026-11-30T22:21:00Z"
+    },
+    {
+      "id": "REL-0351",
+      "source": "IND-0265",
+      "target": "IND-0266",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "freshfarmproduce-30.example is hosted on IP 192.0.2.129",
+      "observed_at": "2026-11-30T21:21:00Z"
+    },
+    {
+      "id": "REL-0352",
+      "source": "IND-0265",
+      "target": "IND-0267",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "freshfarmproduce-30.example uses certificate CERT-530",
+      "observed_at": "2026-11-27T02:13:00Z"
+    },
+    {
+      "id": "REL-0353",
+      "source": "IND-0265",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "freshfarmproduce-30.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0354",
+      "source": "IND-0265",
+      "target": "IND-0268",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "freshfarmproduce-30.example references contact email contact@freshfarmproduce-30.example",
+      "observed_at": "2026-11-28T06:47:00Z"
+    },
+    {
+      "id": "REL-0355",
+      "source": "IND-0269",
+      "target": "IND-0270",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "lotuspharmacy-31.example is hosted on IP 192.0.2.130",
+      "observed_at": "2026-11-30T16:45:00Z"
+    },
+    {
+      "id": "REL-0356",
+      "source": "IND-0269",
+      "target": "IND-0271",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "lotuspharmacy-31.example uses certificate CERT-531",
+      "observed_at": "2026-11-30T11:02:00Z"
+    },
+    {
+      "id": "REL-0357",
+      "source": "IND-0269",
+      "target": "IND-0122",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "lotuspharmacy-31.example is hosted by provider PROV-NETCORE",
+      "observed_at": "2026-11-30T07:55:00Z"
+    },
+    {
+      "id": "REL-0358",
+      "source": "IND-0269",
+      "target": "IND-0272",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "lotuspharmacy-31.example references contact email contact@lotuspharmacy-31.example",
+      "observed_at": "2026-11-29T13:22:00Z"
+    },
+    {
+      "id": "REL-0359",
+      "source": "IND-0273",
+      "target": "IND-0274",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "heritagebooks-32.example is hosted on IP 192.0.2.131",
+      "observed_at": "2026-11-30T06:21:00Z"
+    },
+    {
+      "id": "REL-0360",
+      "source": "IND-0273",
+      "target": "IND-0275",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "heritagebooks-32.example uses certificate CERT-532",
+      "observed_at": "2026-11-30T07:35:00Z"
+    },
+    {
+      "id": "REL-0361",
+      "source": "IND-0273",
+      "target": "IND-0123",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "heritagebooks-32.example is hosted by provider PROV-INDIACLOUD",
+      "observed_at": "2026-11-29T16:07:00Z"
+    },
+    {
+      "id": "REL-0362",
+      "source": "IND-0273",
+      "target": "IND-0276",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "heritagebooks-32.example references contact email contact@heritagebooks-32.example",
+      "observed_at": "2026-11-29T08:59:00Z"
+    },
+    {
+      "id": "REL-0363",
+      "source": "IND-0277",
+      "target": "IND-0278",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "kiranamart-33.example is hosted on IP 192.0.2.132",
+      "observed_at": "2026-11-30T20:45:00Z"
+    },
+    {
+      "id": "REL-0364",
+      "source": "IND-0277",
+      "target": "IND-0279",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "kiranamart-33.example uses certificate CERT-533",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0365",
+      "source": "IND-0277",
+      "target": "IND-0122",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "kiranamart-33.example is hosted by provider PROV-NETCORE",
+      "observed_at": "2026-11-30T14:08:00Z"
+    },
+    {
+      "id": "REL-0366",
+      "source": "IND-0277",
+      "target": "IND-0280",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "kiranamart-33.example references contact email contact@kiranamart-33.example",
+      "observed_at": "2026-11-30T12:34:00Z"
+    },
+    {
+      "id": "REL-0367",
+      "source": "IND-0281",
+      "target": "IND-0282",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "citydental-34.example is hosted on IP 192.0.2.133",
+      "observed_at": "2026-11-30T09:09:00Z"
+    },
+    {
+      "id": "REL-0368",
+      "source": "IND-0281",
+      "target": "IND-0283",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "citydental-34.example uses certificate CERT-534",
+      "observed_at": "2026-11-30T22:03:00Z"
+    },
+    {
+      "id": "REL-0369",
+      "source": "IND-0281",
+      "target": "IND-0123",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "citydental-34.example is hosted by provider PROV-INDIACLOUD",
+      "observed_at": "2026-11-29T00:02:00Z"
+    },
+    {
+      "id": "REL-0370",
+      "source": "IND-0281",
+      "target": "IND-0284",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "citydental-34.example references contact email contact@citydental-34.example",
+      "observed_at": "2026-11-26T10:11:00Z"
+    },
+    {
+      "id": "REL-0371",
+      "source": "IND-0285",
+      "target": "IND-0286",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "oakwoodschool-35.example is hosted on IP 192.0.2.134",
+      "observed_at": "2026-11-28T16:52:00Z"
+    },
+    {
+      "id": "REL-0372",
+      "source": "IND-0285",
+      "target": "IND-0287",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "oakwoodschool-35.example uses certificate CERT-535",
+      "observed_at": "2026-11-30T11:46:00Z"
+    },
+    {
+      "id": "REL-0373",
+      "source": "IND-0285",
+      "target": "IND-0122",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "oakwoodschool-35.example is hosted by provider PROV-NETCORE",
+      "observed_at": "2026-11-30T07:35:00Z"
+    },
+    {
+      "id": "REL-0374",
+      "source": "IND-0285",
+      "target": "IND-0288",
+      "type": "references_email",
+      "confidence": "medium",
+      "evidence": "oakwoodschool-35.example references contact email contact@oakwoodschool-35.example",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0375",
+      "source": "IND-0289",
+      "target": "IND-0290",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "metrohardware-36.example is hosted on IP 192.0.2.135",
+      "observed_at": "2026-11-27T23:23:00Z"
+    },
+    {
+      "id": "REL-0376",
+      "source": "IND-0289",
+      "target": "IND-0291",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "metrohardware-36.example uses certificate CERT-536",
+      "observed_at": "2026-11-25T22:02:00Z"
+    },
+    {
+      "id": "REL-0377",
+      "source": "IND-0289",
+      "target": "IND-0123",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "metrohardware-36.example is hosted by provider PROV-INDIACLOUD",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0378",
+      "source": "IND-0292",
+      "target": "IND-0293",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "sharmaelectronics-37.example is hosted on IP 192.0.2.136",
+      "observed_at": "2026-11-28T10:01:00Z"
+    },
+    {
+      "id": "REL-0379",
+      "source": "IND-0292",
+      "target": "IND-0294",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "sharmaelectronics-37.example uses certificate CERT-537",
+      "observed_at": "2026-11-30T01:13:00Z"
+    },
+    {
+      "id": "REL-0380",
+      "source": "IND-0292",
+      "target": "IND-0122",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "sharmaelectronics-37.example is hosted by provider PROV-NETCORE",
+      "observed_at": "2026-11-28T13:38:00Z"
+    },
+    {
+      "id": "REL-0381",
+      "source": "IND-0295",
+      "target": "IND-0296",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "freshfarmproduce-38.example is hosted on IP 192.0.2.137",
+      "observed_at": "2026-11-30T23:44:00Z"
+    },
+    {
+      "id": "REL-0382",
+      "source": "IND-0295",
+      "target": "IND-0297",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "freshfarmproduce-38.example uses certificate CERT-538",
+      "observed_at": "2026-11-30T17:45:00Z"
+    },
+    {
+      "id": "REL-0383",
+      "source": "IND-0295",
+      "target": "IND-0123",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "freshfarmproduce-38.example is hosted by provider PROV-INDIACLOUD",
+      "observed_at": "2026-11-30T17:15:00Z"
+    },
+    {
+      "id": "REL-0384",
+      "source": "IND-0298",
+      "target": "IND-0299",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "lotuspharmacy-39.example is hosted on IP 192.0.2.138",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0385",
+      "source": "IND-0298",
+      "target": "IND-0300",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "lotuspharmacy-39.example uses certificate CERT-539",
+      "observed_at": "2026-11-30T01:44:00Z"
+    },
+    {
+      "id": "REL-0386",
+      "source": "IND-0298",
+      "target": "IND-0122",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "lotuspharmacy-39.example is hosted by provider PROV-NETCORE",
+      "observed_at": "2026-11-30T21:26:00Z"
+    },
+    {
+      "id": "REL-0387",
+      "source": "IND-0301",
+      "target": "IND-0302",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "heritagebooks-40.example is hosted on IP 192.0.2.139",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0388",
+      "source": "IND-0301",
+      "target": "IND-0303",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "heritagebooks-40.example uses certificate CERT-540",
+      "observed_at": "2026-11-17T14:26:00Z"
+    },
+    {
+      "id": "REL-0389",
+      "source": "IND-0301",
+      "target": "IND-0123",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "heritagebooks-40.example is hosted by provider PROV-INDIACLOUD",
+      "observed_at": "2026-11-29T01:16:00Z"
+    },
+    {
+      "id": "REL-0390",
+      "source": "IND-0304",
+      "target": "IND-0305",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "kiranamart-41.example is hosted on IP 198.51.100.100",
+      "observed_at": "2026-11-30T12:13:00Z"
+    },
+    {
+      "id": "REL-0391",
+      "source": "IND-0304",
+      "target": "IND-0306",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "kiranamart-41.example uses certificate CERT-541",
+      "observed_at": "2026-11-27T14:37:00Z"
+    },
+    {
+      "id": "REL-0392",
+      "source": "IND-0304",
+      "target": "IND-0122",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "kiranamart-41.example is hosted by provider PROV-NETCORE",
+      "observed_at": "2026-11-30T09:42:00Z"
+    },
+    {
+      "id": "REL-0393",
+      "source": "IND-0307",
+      "target": "IND-0308",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "citydental-42.example is hosted on IP 198.51.100.101",
+      "observed_at": "2026-11-24T18:40:00Z"
+    },
+    {
+      "id": "REL-0394",
+      "source": "IND-0307",
+      "target": "IND-0309",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "citydental-42.example uses certificate CERT-542",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0395",
+      "source": "IND-0307",
+      "target": "IND-0123",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "citydental-42.example is hosted by provider PROV-INDIACLOUD",
+      "observed_at": "2026-11-30T01:06:00Z"
+    },
+    {
+      "id": "REL-0396",
+      "source": "IND-0310",
+      "target": "IND-0311",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "oakwoodschool-43.example is hosted on IP 198.51.100.102",
+      "observed_at": "2026-11-29T20:07:00Z"
+    },
+    {
+      "id": "REL-0397",
+      "source": "IND-0310",
+      "target": "IND-0312",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "oakwoodschool-43.example uses certificate CERT-543",
+      "observed_at": "2026-11-29T00:36:00Z"
+    },
+    {
+      "id": "REL-0398",
+      "source": "IND-0310",
+      "target": "IND-0122",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "oakwoodschool-43.example is hosted by provider PROV-NETCORE",
+      "observed_at": "2026-11-30T17:13:00Z"
+    },
+    {
+      "id": "REL-0399",
+      "source": "IND-0313",
+      "target": "IND-0314",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "metrohardware-44.example is hosted on IP 198.51.100.103",
+      "observed_at": "2026-11-29T23:20:00Z"
+    },
+    {
+      "id": "REL-0400",
+      "source": "IND-0313",
+      "target": "IND-0315",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "metrohardware-44.example uses certificate CERT-544",
+      "observed_at": "2026-11-29T08:37:00Z"
+    },
+    {
+      "id": "REL-0401",
+      "source": "IND-0313",
+      "target": "IND-0123",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "metrohardware-44.example is hosted by provider PROV-INDIACLOUD",
+      "observed_at": "2026-11-29T17:52:00Z"
+    },
+    {
+      "id": "REL-0402",
+      "source": "IND-0316",
+      "target": "IND-0317",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "sharmaelectronics-45.example is hosted on IP 198.51.100.104",
+      "observed_at": "2026-11-27T10:03:00Z"
+    },
+    {
+      "id": "REL-0403",
+      "source": "IND-0316",
+      "target": "IND-0318",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "sharmaelectronics-45.example uses certificate CERT-545",
+      "observed_at": "2026-11-30T22:28:00Z"
+    },
+    {
+      "id": "REL-0404",
+      "source": "IND-0316",
+      "target": "IND-0122",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "sharmaelectronics-45.example is hosted by provider PROV-NETCORE",
+      "observed_at": "2026-11-29T11:02:00Z"
+    },
+    {
+      "id": "REL-0405",
+      "source": "IND-0319",
+      "target": "IND-0320",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "freshfarmproduce-46.example is hosted on IP 198.51.100.105",
+      "observed_at": "2026-11-29T18:36:00Z"
+    },
+    {
+      "id": "REL-0406",
+      "source": "IND-0319",
+      "target": "IND-0321",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "freshfarmproduce-46.example uses certificate CERT-546",
+      "observed_at": "2026-11-30T21:32:00Z"
+    },
+    {
+      "id": "REL-0407",
+      "source": "IND-0319",
+      "target": "IND-0123",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "freshfarmproduce-46.example is hosted by provider PROV-INDIACLOUD",
+      "observed_at": "2026-11-29T16:02:00Z"
+    },
+    {
+      "id": "REL-0408",
+      "source": "IND-0322",
+      "target": "IND-0323",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "lotuspharmacy-47.example is hosted on IP 198.51.100.106",
+      "observed_at": "2026-11-24T08:10:00Z"
+    },
+    {
+      "id": "REL-0409",
+      "source": "IND-0322",
+      "target": "IND-0324",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "lotuspharmacy-47.example uses certificate CERT-547",
+      "observed_at": "2026-11-27T17:57:00Z"
+    },
+    {
+      "id": "REL-0410",
+      "source": "IND-0322",
+      "target": "IND-0122",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "lotuspharmacy-47.example is hosted by provider PROV-NETCORE",
+      "observed_at": "2026-11-28T06:34:00Z"
+    },
+    {
+      "id": "REL-0411",
+      "source": "IND-0325",
+      "target": "IND-0326",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "heritagebooks-48.example is hosted on IP 198.51.100.107",
+      "observed_at": "2026-11-30T19:09:00Z"
+    },
+    {
+      "id": "REL-0412",
+      "source": "IND-0325",
+      "target": "IND-0327",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "heritagebooks-48.example uses certificate CERT-548",
+      "observed_at": "2026-11-29T10:13:00Z"
+    },
+    {
+      "id": "REL-0413",
+      "source": "IND-0325",
+      "target": "IND-0123",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "heritagebooks-48.example is hosted by provider PROV-INDIACLOUD",
+      "observed_at": "2026-11-29T07:27:00Z"
+    },
+    {
+      "id": "REL-0414",
+      "source": "IND-0328",
+      "target": "IND-0329",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "kiranamart-49.example is hosted on IP 198.51.100.108",
+      "observed_at": "2026-11-29T21:23:00Z"
+    },
+    {
+      "id": "REL-0415",
+      "source": "IND-0328",
+      "target": "IND-0330",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "kiranamart-49.example uses certificate CERT-549",
+      "observed_at": "2026-11-30T22:51:00Z"
+    },
+    {
+      "id": "REL-0416",
+      "source": "IND-0328",
+      "target": "IND-0122",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "kiranamart-49.example is hosted by provider PROV-NETCORE",
+      "observed_at": "2026-11-30T11:49:00Z"
+    },
+    {
+      "id": "REL-0417",
+      "source": "IND-0331",
+      "target": "IND-0332",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "citydental-50.example is hosted on IP 198.51.100.109",
+      "observed_at": "2026-11-28T22:00:00Z"
+    },
+    {
+      "id": "REL-0418",
+      "source": "IND-0331",
+      "target": "IND-0333",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "citydental-50.example uses certificate CERT-550",
+      "observed_at": "2026-11-25T16:41:00Z"
+    },
+    {
+      "id": "REL-0419",
+      "source": "IND-0331",
+      "target": "IND-0123",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "citydental-50.example is hosted by provider PROV-INDIACLOUD",
+      "observed_at": "2026-11-29T21:11:00Z"
+    },
+    {
+      "id": "REL-0420",
+      "source": "IND-0334",
+      "target": "IND-0335",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "oakwoodschool-51.example is hosted on IP 198.51.100.110",
+      "observed_at": "2026-11-25T02:52:00Z"
+    },
+    {
+      "id": "REL-0421",
+      "source": "IND-0334",
+      "target": "IND-0336",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "oakwoodschool-51.example uses certificate CERT-551",
+      "observed_at": "2026-11-28T17:59:00Z"
+    },
+    {
+      "id": "REL-0422",
+      "source": "IND-0334",
+      "target": "IND-0122",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "oakwoodschool-51.example is hosted by provider PROV-NETCORE",
+      "observed_at": "2026-11-28T06:46:00Z"
+    },
+    {
+      "id": "REL-0423",
+      "source": "IND-0337",
+      "target": "IND-0338",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "metrohardware-52.example is hosted on IP 198.51.100.111",
+      "observed_at": "2026-11-29T07:05:00Z"
+    },
+    {
+      "id": "REL-0424",
+      "source": "IND-0337",
+      "target": "IND-0339",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "metrohardware-52.example uses certificate CERT-552",
+      "observed_at": "2026-11-27T13:52:00Z"
+    },
+    {
+      "id": "REL-0425",
+      "source": "IND-0337",
+      "target": "IND-0123",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "metrohardware-52.example is hosted by provider PROV-INDIACLOUD",
+      "observed_at": "2026-11-29T01:22:00Z"
+    },
+    {
+      "id": "REL-0426",
+      "source": "IND-0340",
+      "target": "IND-0341",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "sharmaelectronics-53.example is hosted on IP 198.51.100.112",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0427",
+      "source": "IND-0340",
+      "target": "IND-0342",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "sharmaelectronics-53.example uses certificate CERT-553",
+      "observed_at": "2026-11-27T02:57:00Z"
+    },
+    {
+      "id": "REL-0428",
+      "source": "IND-0340",
+      "target": "IND-0122",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "sharmaelectronics-53.example is hosted by provider PROV-NETCORE",
+      "observed_at": "2026-11-28T03:54:00Z"
+    },
+    {
+      "id": "REL-0429",
+      "source": "IND-0343",
+      "target": "IND-0344",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "freshfarmproduce-54.example is hosted on IP 198.51.100.113",
+      "observed_at": "2026-11-20T13:51:00Z"
+    },
+    {
+      "id": "REL-0430",
+      "source": "IND-0343",
+      "target": "IND-0345",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "freshfarmproduce-54.example uses certificate CERT-554",
+      "observed_at": "2026-11-30T04:44:00Z"
+    },
+    {
+      "id": "REL-0431",
+      "source": "IND-0343",
+      "target": "IND-0123",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "freshfarmproduce-54.example is hosted by provider PROV-INDIACLOUD",
+      "observed_at": "2026-11-30T03:22:00Z"
+    },
+    {
+      "id": "REL-0432",
+      "source": "IND-0346",
+      "target": "IND-0347",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "lotuspharmacy-55.example is hosted on IP 198.51.100.114",
+      "observed_at": "2026-11-25T18:46:00Z"
+    },
+    {
+      "id": "REL-0433",
+      "source": "IND-0346",
+      "target": "IND-0348",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "lotuspharmacy-55.example uses certificate CERT-555",
+      "observed_at": "2026-11-21T13:26:00Z"
+    },
+    {
+      "id": "REL-0434",
+      "source": "IND-0346",
+      "target": "IND-0122",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "lotuspharmacy-55.example is hosted by provider PROV-NETCORE",
+      "observed_at": "2026-11-30T16:49:00Z"
+    },
+    {
+      "id": "REL-0435",
+      "source": "IND-0349",
+      "target": "IND-0350",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "heritagebooks-56.example is hosted on IP 198.51.100.115",
+      "observed_at": "2026-11-30T14:07:00Z"
+    },
+    {
+      "id": "REL-0436",
+      "source": "IND-0349",
+      "target": "IND-0351",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "heritagebooks-56.example uses certificate CERT-556",
+      "observed_at": "2026-11-22T06:29:00Z"
+    },
+    {
+      "id": "REL-0437",
+      "source": "IND-0349",
+      "target": "IND-0123",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "heritagebooks-56.example is hosted by provider PROV-INDIACLOUD",
+      "observed_at": "2026-11-30T05:14:00Z"
+    },
+    {
+      "id": "REL-0438",
+      "source": "IND-0352",
+      "target": "IND-0353",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "kiranamart-57.example is hosted on IP 198.51.100.116",
+      "observed_at": "2026-11-28T02:15:00Z"
+    },
+    {
+      "id": "REL-0439",
+      "source": "IND-0352",
+      "target": "IND-0354",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "kiranamart-57.example uses certificate CERT-557",
+      "observed_at": "2026-11-23T17:46:00Z"
+    },
+    {
+      "id": "REL-0440",
+      "source": "IND-0352",
+      "target": "IND-0122",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "kiranamart-57.example is hosted by provider PROV-NETCORE",
+      "observed_at": "2026-11-28T18:20:00Z"
+    },
+    {
+      "id": "REL-0441",
+      "source": "IND-0355",
+      "target": "IND-0356",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "citydental-58.example is hosted on IP 198.51.100.117",
+      "observed_at": "2026-11-28T23:28:00Z"
+    },
+    {
+      "id": "REL-0442",
+      "source": "IND-0355",
+      "target": "IND-0357",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "citydental-58.example uses certificate CERT-558",
+      "observed_at": "2026-11-28T11:58:00Z"
+    },
+    {
+      "id": "REL-0443",
+      "source": "IND-0355",
+      "target": "IND-0123",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "citydental-58.example is hosted by provider PROV-INDIACLOUD",
+      "observed_at": "2026-11-29T21:46:00Z"
+    },
+    {
+      "id": "REL-0444",
+      "source": "IND-0358",
+      "target": "IND-0359",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "oakwoodschool-59.example is hosted on IP 198.51.100.118",
+      "observed_at": "2026-11-24T06:18:00Z"
+    },
+    {
+      "id": "REL-0445",
+      "source": "IND-0358",
+      "target": "IND-0360",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "oakwoodschool-59.example uses certificate CERT-559",
+      "observed_at": "2026-11-30T22:37:00Z"
+    },
+    {
+      "id": "REL-0446",
+      "source": "IND-0358",
+      "target": "IND-0122",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "oakwoodschool-59.example is hosted by provider PROV-NETCORE",
+      "observed_at": "2026-11-29T14:09:00Z"
+    },
+    {
+      "id": "REL-0447",
+      "source": "IND-0361",
+      "target": "IND-0362",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "metrohardware-60.example is hosted on IP 198.51.100.119",
+      "observed_at": "2026-11-30T14:47:00Z"
+    },
+    {
+      "id": "REL-0448",
+      "source": "IND-0361",
+      "target": "IND-0363",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "metrohardware-60.example uses certificate CERT-560",
+      "observed_at": "2026-11-30T17:01:00Z"
+    },
+    {
+      "id": "REL-0449",
+      "source": "IND-0361",
+      "target": "IND-0123",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "metrohardware-60.example is hosted by provider PROV-INDIACLOUD",
+      "observed_at": "2026-11-28T23:25:00Z"
+    },
+    {
+      "id": "REL-0450",
+      "source": "IND-0364",
+      "target": "IND-0365",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "sharmaelectronics-61.example is hosted on IP 198.51.100.120",
+      "observed_at": "2026-11-27T05:02:00Z"
+    },
+    {
+      "id": "REL-0451",
+      "source": "IND-0364",
+      "target": "IND-0366",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "sharmaelectronics-61.example uses certificate CERT-561",
+      "observed_at": "2026-11-28T08:19:00Z"
+    },
+    {
+      "id": "REL-0452",
+      "source": "IND-0364",
+      "target": "IND-0122",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "sharmaelectronics-61.example is hosted by provider PROV-NETCORE",
+      "observed_at": "2026-11-30T18:54:00Z"
+    },
+    {
+      "id": "REL-0453",
+      "source": "IND-0367",
+      "target": "IND-0368",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "freshfarmproduce-62.example is hosted on IP 198.51.100.121",
+      "observed_at": "2026-11-26T21:38:00Z"
+    },
+    {
+      "id": "REL-0454",
+      "source": "IND-0367",
+      "target": "IND-0369",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "freshfarmproduce-62.example uses certificate CERT-562",
+      "observed_at": "2026-11-24T11:05:00Z"
+    },
+    {
+      "id": "REL-0455",
+      "source": "IND-0367",
+      "target": "IND-0123",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "freshfarmproduce-62.example is hosted by provider PROV-INDIACLOUD",
+      "observed_at": "2026-11-29T22:25:00Z"
+    },
+    {
+      "id": "REL-0456",
+      "source": "IND-0370",
+      "target": "IND-0371",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "lotuspharmacy-63.example is hosted on IP 198.51.100.122",
+      "observed_at": "2026-11-29T16:56:00Z"
+    },
+    {
+      "id": "REL-0457",
+      "source": "IND-0370",
+      "target": "IND-0372",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "lotuspharmacy-63.example uses certificate CERT-563",
+      "observed_at": "2026-11-26T18:58:00Z"
+    },
+    {
+      "id": "REL-0458",
+      "source": "IND-0370",
+      "target": "IND-0122",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "lotuspharmacy-63.example is hosted by provider PROV-NETCORE",
+      "observed_at": "2026-11-28T03:32:00Z"
+    },
+    {
+      "id": "REL-0459",
+      "source": "IND-0373",
+      "target": "IND-0374",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "heritagebooks-64.example is hosted on IP 198.51.100.123",
+      "observed_at": "2026-11-25T19:06:00Z"
+    },
+    {
+      "id": "REL-0460",
+      "source": "IND-0373",
+      "target": "IND-0375",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "heritagebooks-64.example uses certificate CERT-564",
+      "observed_at": "2026-11-30T15:03:00Z"
+    },
+    {
+      "id": "REL-0461",
+      "source": "IND-0373",
+      "target": "IND-0123",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "heritagebooks-64.example is hosted by provider PROV-INDIACLOUD",
+      "observed_at": "2026-11-30T18:12:00Z"
+    },
+    {
+      "id": "REL-0462",
+      "source": "IND-0376",
+      "target": "IND-0377",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "kiranamart-65.example is hosted on IP 198.51.100.124",
+      "observed_at": "2026-11-30T02:57:00Z"
+    },
+    {
+      "id": "REL-0463",
+      "source": "IND-0376",
+      "target": "IND-0378",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "kiranamart-65.example uses certificate CERT-565",
+      "observed_at": "2026-11-25T19:50:00Z"
+    },
+    {
+      "id": "REL-0464",
+      "source": "IND-0376",
+      "target": "IND-0122",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "kiranamart-65.example is hosted by provider PROV-NETCORE",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0465",
+      "source": "IND-0379",
+      "target": "IND-0380",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "citydental-66.example is hosted on IP 198.51.100.125",
+      "observed_at": "2026-11-30T21:24:00Z"
+    },
+    {
+      "id": "REL-0466",
+      "source": "IND-0379",
+      "target": "IND-0381",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "citydental-66.example uses certificate CERT-566",
+      "observed_at": "2026-11-28T06:03:00Z"
+    },
+    {
+      "id": "REL-0467",
+      "source": "IND-0379",
+      "target": "IND-0123",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "citydental-66.example is hosted by provider PROV-INDIACLOUD",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0468",
+      "source": "IND-0382",
+      "target": "IND-0383",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "oakwoodschool-67.example is hosted on IP 198.51.100.126",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0469",
+      "source": "IND-0382",
+      "target": "IND-0384",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "oakwoodschool-67.example uses certificate CERT-567",
+      "observed_at": "2026-11-30T11:12:00Z"
+    },
+    {
+      "id": "REL-0470",
+      "source": "IND-0382",
+      "target": "IND-0122",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "oakwoodschool-67.example is hosted by provider PROV-NETCORE",
+      "observed_at": "2026-11-29T19:33:00Z"
+    },
+    {
+      "id": "REL-0471",
+      "source": "IND-0385",
+      "target": "IND-0386",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "metrohardware-68.example is hosted on IP 198.51.100.127",
+      "observed_at": "2026-11-28T11:13:00Z"
+    },
+    {
+      "id": "REL-0472",
+      "source": "IND-0385",
+      "target": "IND-0387",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "metrohardware-68.example uses certificate CERT-568",
+      "observed_at": "2026-11-22T10:45:00Z"
+    },
+    {
+      "id": "REL-0473",
+      "source": "IND-0385",
+      "target": "IND-0123",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "metrohardware-68.example is hosted by provider PROV-INDIACLOUD",
+      "observed_at": "2026-11-30T05:11:00Z"
+    },
+    {
+      "id": "REL-0474",
+      "source": "IND-0388",
+      "target": "IND-0389",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "sharmaelectronics-69.example is hosted on IP 198.51.100.128",
+      "observed_at": "2026-11-29T09:43:00Z"
+    },
+    {
+      "id": "REL-0475",
+      "source": "IND-0388",
+      "target": "IND-0390",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "sharmaelectronics-69.example uses certificate CERT-569",
+      "observed_at": "2026-11-30T13:47:00Z"
+    },
+    {
+      "id": "REL-0476",
+      "source": "IND-0388",
+      "target": "IND-0122",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "sharmaelectronics-69.example is hosted by provider PROV-NETCORE",
+      "observed_at": "2026-11-28T13:15:00Z"
+    },
+    {
+      "id": "REL-0477",
+      "source": "IND-0391",
+      "target": "IND-0392",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "freshfarmproduce-70.example is hosted on IP 198.51.100.129",
+      "observed_at": "2026-11-28T22:08:00Z"
+    },
+    {
+      "id": "REL-0478",
+      "source": "IND-0391",
+      "target": "IND-0393",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "freshfarmproduce-70.example uses certificate CERT-570",
+      "observed_at": "2026-11-30T13:31:00Z"
+    },
+    {
+      "id": "REL-0479",
+      "source": "IND-0391",
+      "target": "IND-0123",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "freshfarmproduce-70.example is hosted by provider PROV-INDIACLOUD",
+      "observed_at": "2026-11-29T14:56:00Z"
+    },
+    {
+      "id": "REL-0480",
+      "source": "IND-0394",
+      "target": "IND-0395",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "lotuspharmacy-71.example is hosted on IP 198.51.100.130",
+      "observed_at": "2026-11-30T22:39:00Z"
+    },
+    {
+      "id": "REL-0481",
+      "source": "IND-0394",
+      "target": "IND-0396",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "lotuspharmacy-71.example uses certificate CERT-571",
+      "observed_at": "2026-11-24T19:20:00Z"
+    },
+    {
+      "id": "REL-0482",
+      "source": "IND-0394",
+      "target": "IND-0122",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "lotuspharmacy-71.example is hosted by provider PROV-NETCORE",
+      "observed_at": "2026-11-30T12:13:00Z"
+    },
+    {
+      "id": "REL-0483",
+      "source": "IND-0397",
+      "target": "IND-0398",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "heritagebooks-72.example is hosted on IP 198.51.100.131",
+      "observed_at": "2026-11-24T09:00:00Z"
+    },
+    {
+      "id": "REL-0484",
+      "source": "IND-0397",
+      "target": "IND-0399",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "heritagebooks-72.example uses certificate CERT-572",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0485",
+      "source": "IND-0397",
+      "target": "IND-0123",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "heritagebooks-72.example is hosted by provider PROV-INDIACLOUD",
+      "observed_at": "2026-11-30T20:03:00Z"
+    },
+    {
+      "id": "REL-0486",
+      "source": "IND-0400",
+      "target": "IND-0401",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "kiranamart-73.example is hosted on IP 198.51.100.132",
+      "observed_at": "2026-11-28T18:22:00Z"
+    },
+    {
+      "id": "REL-0487",
+      "source": "IND-0400",
+      "target": "IND-0402",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "kiranamart-73.example uses certificate CERT-573",
+      "observed_at": "2026-11-29T12:31:00Z"
+    },
+    {
+      "id": "REL-0488",
+      "source": "IND-0400",
+      "target": "IND-0122",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "kiranamart-73.example is hosted by provider PROV-NETCORE",
+      "observed_at": "2026-11-30T15:24:00Z"
+    },
+    {
+      "id": "REL-0489",
+      "source": "IND-0403",
+      "target": "IND-0404",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "citydental-74.example is hosted on IP 198.51.100.133",
+      "observed_at": "2026-11-27T20:38:00Z"
+    },
+    {
+      "id": "REL-0490",
+      "source": "IND-0403",
+      "target": "IND-0405",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "citydental-74.example uses certificate CERT-574",
+      "observed_at": "2026-11-30T11:49:00Z"
+    },
+    {
+      "id": "REL-0491",
+      "source": "IND-0403",
+      "target": "IND-0123",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "citydental-74.example is hosted by provider PROV-INDIACLOUD",
+      "observed_at": "2026-11-29T06:21:00Z"
+    },
+    {
+      "id": "REL-0492",
+      "source": "IND-0406",
+      "target": "IND-0407",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "oakwoodschool-75.example is hosted on IP 198.51.100.134",
+      "observed_at": "2026-11-30T10:05:00Z"
+    },
+    {
+      "id": "REL-0493",
+      "source": "IND-0406",
+      "target": "IND-0408",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "oakwoodschool-75.example uses certificate CERT-575",
+      "observed_at": "2026-11-23T06:04:00Z"
+    },
+    {
+      "id": "REL-0494",
+      "source": "IND-0406",
+      "target": "IND-0122",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "oakwoodschool-75.example is hosted by provider PROV-NETCORE",
+      "observed_at": "2026-11-29T10:06:00Z"
+    },
+    {
+      "id": "REL-0495",
+      "source": "IND-0409",
+      "target": "IND-0410",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "metrohardware-76.example is hosted on IP 198.51.100.135",
+      "observed_at": "2026-11-26T12:28:00Z"
+    },
+    {
+      "id": "REL-0496",
+      "source": "IND-0409",
+      "target": "IND-0411",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "metrohardware-76.example uses certificate CERT-576",
+      "observed_at": "2026-11-29T19:34:00Z"
+    },
+    {
+      "id": "REL-0497",
+      "source": "IND-0409",
+      "target": "IND-0123",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "metrohardware-76.example is hosted by provider PROV-INDIACLOUD",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0498",
+      "source": "IND-0412",
+      "target": "IND-0413",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "sharmaelectronics-77.example is hosted on IP 198.51.100.136",
+      "observed_at": "2026-11-21T15:28:00Z"
+    },
+    {
+      "id": "REL-0499",
+      "source": "IND-0412",
+      "target": "IND-0414",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "sharmaelectronics-77.example uses certificate CERT-577",
+      "observed_at": "2026-11-30T11:51:00Z"
+    },
+    {
+      "id": "REL-0500",
+      "source": "IND-0412",
+      "target": "IND-0122",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "sharmaelectronics-77.example is hosted by provider PROV-NETCORE",
+      "observed_at": "2026-11-27T20:54:00Z"
+    },
+    {
+      "id": "REL-0501",
+      "source": "IND-0415",
+      "target": "IND-0416",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "freshfarmproduce-78.example is hosted on IP 198.51.100.137",
+      "observed_at": "2026-11-30T18:07:00Z"
+    },
+    {
+      "id": "REL-0502",
+      "source": "IND-0415",
+      "target": "IND-0417",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "freshfarmproduce-78.example uses certificate CERT-578",
+      "observed_at": "2026-11-30T02:48:00Z"
+    },
+    {
+      "id": "REL-0503",
+      "source": "IND-0415",
+      "target": "IND-0123",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "freshfarmproduce-78.example is hosted by provider PROV-INDIACLOUD",
+      "observed_at": "2026-11-29T10:35:00Z"
+    },
+    {
+      "id": "REL-0504",
+      "source": "IND-0418",
+      "target": "IND-0419",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "lotuspharmacy-79.example is hosted on IP 198.51.100.138",
+      "observed_at": "2026-11-28T02:10:00Z"
+    },
+    {
+      "id": "REL-0505",
+      "source": "IND-0418",
+      "target": "IND-0420",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "lotuspharmacy-79.example uses certificate CERT-579",
+      "observed_at": "2026-11-28T09:17:00Z"
+    },
+    {
+      "id": "REL-0506",
+      "source": "IND-0418",
+      "target": "IND-0122",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "lotuspharmacy-79.example is hosted by provider PROV-NETCORE",
+      "observed_at": "2026-11-28T10:37:00Z"
+    },
+    {
+      "id": "REL-0507",
+      "source": "IND-0421",
+      "target": "IND-0422",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "heritagebooks-80.example is hosted on IP 198.51.100.139",
+      "observed_at": "2026-11-28T03:04:00Z"
+    },
+    {
+      "id": "REL-0508",
+      "source": "IND-0421",
+      "target": "IND-0423",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "heritagebooks-80.example uses certificate CERT-580",
+      "observed_at": "2026-11-27T00:08:00Z"
+    },
+    {
+      "id": "REL-0509",
+      "source": "IND-0421",
+      "target": "IND-0123",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "heritagebooks-80.example is hosted by provider PROV-INDIACLOUD",
+      "observed_at": "2026-11-29T21:20:00Z"
+    },
+    {
+      "id": "REL-0510",
+      "source": "IND-0424",
+      "target": "IND-0038",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "localbakery.example is hosted on IP 192.0.2.11",
+      "observed_at": "2026-11-28T01:44:00Z"
+    },
+    {
+      "id": "REL-0511",
+      "source": "IND-0424",
+      "target": "IND-0425",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "localbakery.example uses certificate CERT-401",
+      "observed_at": "2026-11-26T07:51:00Z"
+    },
+    {
+      "id": "REL-0512",
+      "source": "IND-0424",
+      "target": "IND-0122",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "localbakery.example is hosted by provider PROV-NETCORE",
+      "observed_at": "2026-11-30T15:02:00Z"
+    },
+    {
+      "id": "REL-0513",
+      "source": "IND-0426",
+      "target": "IND-0038",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "citybookshop.example is hosted on IP 192.0.2.11",
+      "observed_at": "2026-11-27T18:31:00Z"
+    },
+    {
+      "id": "REL-0514",
+      "source": "IND-0426",
+      "target": "IND-0427",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "citybookshop.example uses certificate CERT-402",
+      "observed_at": "2026-11-24T18:14:00Z"
+    },
+    {
+      "id": "REL-0515",
+      "source": "IND-0426",
+      "target": "IND-0122",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "citybookshop.example is hosted by provider PROV-NETCORE",
+      "observed_at": "2026-11-29T16:56:00Z"
+    },
+    {
+      "id": "REL-0516",
+      "source": "IND-0428",
+      "target": "IND-0038",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "greenvalleyclinic.example is hosted on IP 192.0.2.11",
+      "observed_at": "2026-11-29T10:14:00Z"
+    },
+    {
+      "id": "REL-0517",
+      "source": "IND-0428",
+      "target": "IND-0429",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "greenvalleyclinic.example uses certificate CERT-403",
+      "observed_at": "2026-11-28T14:52:00Z"
+    },
+    {
+      "id": "REL-0518",
+      "source": "IND-0428",
+      "target": "IND-0122",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "greenvalleyclinic.example is hosted by provider PROV-NETCORE",
+      "observed_at": "2026-11-30T03:36:00Z"
+    },
+    {
+      "id": "REL-0519",
+      "source": "IND-0430",
+      "target": "IND-0038",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "sunrisecafe.example is hosted on IP 192.0.2.11",
+      "observed_at": "2026-11-25T13:49:00Z"
+    },
+    {
+      "id": "REL-0520",
+      "source": "IND-0430",
+      "target": "IND-0431",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "sunrisecafe.example uses certificate CERT-404",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0521",
+      "source": "IND-0430",
+      "target": "IND-0122",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "sunrisecafe.example is hosted by provider PROV-NETCORE",
+      "observed_at": "2026-11-29T18:15:00Z"
+    },
+    {
+      "id": "REL-0522",
+      "source": "IND-0045",
+      "target": "IND-0024",
+      "type": "uses_phishing_kit",
+      "confidence": "high",
+      "evidence": "bank-kyc-update-05.example uses phishing kit KIT-ECHALLAN",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0523",
+      "source": "IND-0001",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "echallan-pay-01.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": "2026-11-28T01:56:00Z"
+    },
+    {
+      "id": "REL-0524",
+      "source": "IND-0002",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "echallan-pay-02.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": "2026-11-27T15:55:00Z"
+    },
+    {
+      "id": "REL-0525",
+      "source": "IND-0003",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "echallan-pay-03.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": "2026-11-20T00:51:00Z"
+    },
+    {
+      "id": "REL-0526",
+      "source": "IND-0004",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "echallan-pay-04.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": "2026-11-27T23:02:00Z"
+    },
+    {
+      "id": "REL-0527",
+      "source": "IND-0005",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "parivahan-fine-05.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": "2026-11-22T17:11:00Z"
+    },
+    {
+      "id": "REL-0528",
+      "source": "IND-0041",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "fast-kyc-01.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": "2026-11-25T15:37:00Z"
+    },
+    {
+      "id": "REL-0529",
+      "source": "IND-0042",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "fast-kyc-02.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": "2026-11-28T18:41:00Z"
+    },
+    {
+      "id": "REL-0530",
+      "source": "IND-0043",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "fast-kyc-03.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": "2026-11-28T08:35:00Z"
+    },
+    {
+      "id": "REL-0531",
+      "source": "IND-0044",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "fast-kyc-04.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": "2026-11-22T06:24:00Z"
+    },
+    {
+      "id": "REL-0532",
+      "source": "IND-0045",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "bank-kyc-update-05.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0533",
+      "source": "IND-0081",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "parcel-track-01.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": "2026-11-30T09:05:00Z"
+    },
+    {
+      "id": "REL-0534",
+      "source": "IND-0082",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "parcel-track-02.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": "2026-11-21T03:36:00Z"
+    },
+    {
+      "id": "REL-0535",
+      "source": "IND-0083",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "parcel-track-03.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": "2026-11-28T12:08:00Z"
+    },
+    {
+      "id": "REL-0536",
+      "source": "IND-0084",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "parcel-track-04.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": "2026-11-29T12:43:00Z"
+    },
+    {
+      "id": "REL-0537",
+      "source": "IND-0085",
+      "target": "IND-0121",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "courier-reschedule-05.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": "2026-11-28T11:24:00Z"
+    },
+    {
+      "id": "REL-0538",
+      "source": "IND-0269",
+      "target": "IND-0432",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "lotuspharmacy-31.example contains tracking ID TRACK-900",
+      "observed_at": "2026-11-30T22:07:00Z"
+    },
+    {
+      "id": "REL-0539",
+      "source": "IND-0273",
+      "target": "IND-0432",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "heritagebooks-32.example contains tracking ID TRACK-900",
+      "observed_at": "2026-11-30T15:50:00Z"
+    },
+    {
+      "id": "REL-0540",
+      "source": "IND-0277",
+      "target": "IND-0432",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "kiranamart-33.example contains tracking ID TRACK-900",
+      "observed_at": "2026-11-30T10:49:00Z"
+    },
+    {
+      "id": "REL-0541",
+      "source": "IND-0281",
+      "target": "IND-0432",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "citydental-34.example contains tracking ID TRACK-900",
+      "observed_at": "2026-11-30T09:02:00Z"
+    },
+    {
+      "id": "REL-0542",
+      "source": "IND-0285",
+      "target": "IND-0432",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "oakwoodschool-35.example contains tracking ID TRACK-900",
+      "observed_at": "2026-11-28T21:55:00Z"
+    },
+    {
+      "id": "REL-0543",
+      "source": "IND-0289",
+      "target": "IND-0432",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "metrohardware-36.example contains tracking ID TRACK-900",
+      "observed_at": "2026-11-30T16:04:00Z"
+    },
+    {
+      "id": "REL-0544",
+      "source": "IND-0292",
+      "target": "IND-0432",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "sharmaelectronics-37.example contains tracking ID TRACK-900",
+      "observed_at": "2026-11-30T15:40:00Z"
+    },
+    {
+      "id": "REL-0545",
+      "source": "IND-0295",
+      "target": "IND-0432",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "freshfarmproduce-38.example contains tracking ID TRACK-900",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0546",
+      "source": "IND-0298",
+      "target": "IND-0432",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "lotuspharmacy-39.example contains tracking ID TRACK-900",
+      "observed_at": "2026-11-30T20:33:00Z"
+    },
+    {
+      "id": "REL-0547",
+      "source": "IND-0301",
+      "target": "IND-0432",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "heritagebooks-40.example contains tracking ID TRACK-900",
+      "observed_at": "2026-11-30T15:32:00Z"
+    },
+    {
+      "id": "REL-0548",
+      "source": "IND-0304",
+      "target": "IND-0432",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "kiranamart-41.example contains tracking ID TRACK-900",
+      "observed_at": null
+    },
+    {
+      "id": "REL-0549",
+      "source": "IND-0307",
+      "target": "IND-0432",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "citydental-42.example contains tracking ID TRACK-900",
+      "observed_at": "2026-11-29T12:37:00Z"
+    },
+    {
+      "id": "REL-0550",
+      "source": "IND-0310",
+      "target": "IND-0432",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "oakwoodschool-43.example contains tracking ID TRACK-900",
+      "observed_at": "2026-11-30T15:20:00Z"
+    },
+    {
+      "id": "REL-0551",
+      "source": "IND-0313",
+      "target": "IND-0432",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "metrohardware-44.example contains tracking ID TRACK-900",
+      "observed_at": "2026-11-28T16:57:00Z"
+    },
+    {
+      "id": "REL-0552",
+      "source": "IND-0316",
+      "target": "IND-0432",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "sharmaelectronics-45.example contains tracking ID TRACK-900",
+      "observed_at": "2026-11-30T09:59:00Z"
+    },
+    {
+      "id": "REL-0553",
+      "source": "IND-0319",
+      "target": "IND-0432",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "freshfarmproduce-46.example contains tracking ID TRACK-900",
+      "observed_at": "2026-11-30T10:57:00Z"
+    },
+    {
+      "id": "REL-0554",
+      "source": "IND-0322",
+      "target": "IND-0432",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "lotuspharmacy-47.example contains tracking ID TRACK-900",
+      "observed_at": "2026-11-27T04:03:00Z"
+    },
+    {
+      "id": "REL-0555",
+      "source": "IND-0325",
+      "target": "IND-0432",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "heritagebooks-48.example contains tracking ID TRACK-900",
+      "observed_at": "2026-11-29T18:59:00Z"
+    },
+    {
+      "id": "REL-0556",
+      "source": "IND-0328",
+      "target": "IND-0432",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "kiranamart-49.example contains tracking ID TRACK-900",
+      "observed_at": "2026-11-29T15:31:00Z"
+    },
+    {
+      "id": "REL-0557",
+      "source": "IND-0331",
+      "target": "IND-0432",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "citydental-50.example contains tracking ID TRACK-900",
+      "observed_at": "2026-11-27T16:53:00Z"
+    },
+    {
+      "id": "REL-0558",
+      "source": "IND-0334",
+      "target": "IND-0432",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "oakwoodschool-51.example contains tracking ID TRACK-900",
+      "observed_at": "2026-11-30T22:51:00Z"
+    },
+    {
+      "id": "REL-0559",
+      "source": "IND-0337",
+      "target": "IND-0432",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "metrohardware-52.example contains tracking ID TRACK-900",
+      "observed_at": "2026-11-29T10:08:00Z"
+    },
+    {
+      "id": "REL-0560",
+      "source": "IND-0340",
+      "target": "IND-0432",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "sharmaelectronics-53.example contains tracking ID TRACK-900",
+      "observed_at": "2026-11-30T17:30:00Z"
+    },
+    {
+      "id": "REL-0561",
+      "source": "IND-0343",
+      "target": "IND-0432",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "freshfarmproduce-54.example contains tracking ID TRACK-900",
+      "observed_at": "2026-11-30T13:24:00Z"
+    },
+    {
+      "id": "REL-0562",
+      "source": "IND-0346",
+      "target": "IND-0432",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "lotuspharmacy-55.example contains tracking ID TRACK-900",
+      "observed_at": "2026-11-27T17:21:00Z"
+    },
+    {
+      "id": "REL-0563",
+      "source": "IND-0349",
+      "target": "IND-0432",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "heritagebooks-56.example contains tracking ID TRACK-900",
+      "observed_at": "2026-11-30T07:27:00Z"
+    },
+    {
+      "id": "REL-0564",
+      "source": "IND-0352",
+      "target": "IND-0432",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "kiranamart-57.example contains tracking ID TRACK-900",
+      "observed_at": "2026-11-28T16:29:00Z"
+    },
+    {
+      "id": "REL-0565",
+      "source": "IND-0355",
+      "target": "IND-0432",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "citydental-58.example contains tracking ID TRACK-900",
+      "observed_at": "2026-11-27T12:41:00Z"
+    },
+    {
+      "id": "REL-0566",
+      "source": "IND-0358",
+      "target": "IND-0432",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "oakwoodschool-59.example contains tracking ID TRACK-900",
+      "observed_at": "2026-11-29T13:50:00Z"
+    },
+    {
+      "id": "REL-0567",
+      "source": "IND-0361",
+      "target": "IND-0432",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "metrohardware-60.example contains tracking ID TRACK-900",
+      "observed_at": "2026-11-28T13:25:00Z"
+    },
+    {
+      "id": "REL-0568",
+      "source": "IND-0364",
+      "target": "IND-0432",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "sharmaelectronics-61.example contains tracking ID TRACK-900",
+      "observed_at": "2026-11-30T15:28:00Z"
+    },
+    {
+      "id": "REL-0569",
+      "source": "IND-0367",
+      "target": "IND-0432",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "freshfarmproduce-62.example contains tracking ID TRACK-900",
+      "observed_at": "2026-11-30T11:42:00Z"
+    },
+    {
+      "id": "REL-0570",
+      "source": "IND-0011",
+      "target": "IND-0432",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "traffic-notice-11.example contains tracking ID TRACK-900",
+      "observed_at": "2026-11-29T07:09:00Z"
+    },
+    {
+      "id": "REL-0571",
+      "source": "IND-0091",
+      "target": "IND-0432",
+      "type": "contains_tracking_id",
+      "confidence": "high",
+      "evidence": "delivery-fee-11.example contains tracking ID TRACK-900",
+      "observed_at": "2026-11-27T22:42:00Z"
     }
   ]
 }

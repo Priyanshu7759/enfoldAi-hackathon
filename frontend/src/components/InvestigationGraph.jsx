@@ -115,9 +115,9 @@ function computeRadialLayout(graphNodes) {
       continue;
     }
 
-    const radiusX = 225 * hop;
-    const radiusY = 165 * hop;
     const count = items.length;
+    const radiusX = Math.max(240 * hop, count * 38);
+    const radiusY = Math.max(180 * hop, count * 28);
     items.forEach((n, idx) => {
       const angle = (2 * Math.PI * idx) / count - Math.PI / 2;
       positions.set(n.id, {

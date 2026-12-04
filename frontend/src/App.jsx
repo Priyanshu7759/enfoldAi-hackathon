@@ -18,7 +18,7 @@ export default function App() {
   const [suggestions, setSuggestions] = useState([]);
   const [investigation, setInvestigation] = useState(null);
   const [caseFile, setCaseFile] = useState(null);
-  const [selectedIndicatorId, setSelectedIndicatorId] = useState('IND-001');
+  const [selectedIndicatorId, setSelectedIndicatorId] = useState('IND-0001');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
 

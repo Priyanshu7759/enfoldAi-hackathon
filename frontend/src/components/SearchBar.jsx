@@ -11,10 +11,10 @@ const SEED_MODES = [
 ];
 
 const QUICK_SAMPLES = [
-  { label: 'Fake E-Challan Domain', value: 'echallan-pay.example', type: 'domain' },
-  { label: 'Challan UPI Handle', value: 'challan.pay@upi.example', type: 'upi_id' },
-  { label: 'Fake Bank KYC Domain', value: 'fast-kyc.example', type: 'domain' },
-  { label: 'Courier Scam Phone', value: '+91-0000000303', type: 'phone' },
+  { label: 'Campaign A (E-Challan)', value: 'echallan-pay-01.example', type: 'domain' },
+  { label: 'Campaign A (UPI)', value: 'trafficfine01@upi.example', type: 'upi_id' },
+  { label: 'Campaign B (Bank KYC)', value: 'fast-kyc-01.example', type: 'domain' },
+  { label: 'Campaign C (Courier Phone)', value: '+91-0000000301', type: 'phone' },
 ];
 
 export default function SearchBar({
@@ -26,10 +26,12 @@ export default function SearchBar({
   const [query, setQuery] = useState(initialValue);
   const [selectedType, setSelectedType] = useState('auto');
   const [maxDepth, setMaxDepth] = useState(4);
+  const [algorithm, setAlgorithm] = useState('bfs');
   const [includeWeakContext, setIncludeWeakContext] = useState(true);
   const [suggestions, setSuggestions] = useState([]);
   const [showDropdown, setShowDropdown] = useState(false);
   const [loadingSuggestions, setLoadingSuggestions] = useState(false);
+  const [validationError, setValidationError] = useState('');
   const containerRef = useRef(null);
 
   useEffect(() => {
@@ -82,18 +84,23 @@ export default function SearchBar({
     selectedType === 'auto' ? detectSeedType(query) : selectedType;
 
   const submitValue = (indicatorValue, explicitType = null) => {
+    setValidationError('');
     setShowDropdown(false);
     onInvestigate({
       indicator: indicatorValue,
       indicator_type: explicitType,
       max_depth: maxDepth,
       include_weak_context: includeWeakContext,
+      algorithm,
     });
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!query.trim()) return;
+    if (!query.trim()) {
+      setValidationError('Please enter a domain, UPI ID, or phone number.');
+      return;
+    }
     submitValue(query.trim(), selectedType === 'auto' ? null : selectedType);
   };
 
@@ -129,6 +136,18 @@ export default function SearchBar({
 
           <div className="ml-auto flex flex-wrap items-center gap-3">
             <label className="inline-flex items-center gap-1.5 text-xs text-slate-400">
+              <span>Traversal:</span>
+              <select
+                value={algorithm}
+                onChange={(e) => setAlgorithm(e.target.value)}
+                className="rounded-md bg-slate-900 border border-slate-700 text-slate-200 text-xs px-2 py-1 focus:outline-none focus:border-sky-500"
+              >
+                <option value="bfs">BFS</option>
+                <option value="dfs">DFS</option>
+              </select>
+            </label>
+
+            <label className="inline-flex items-center gap-1.5 text-xs text-slate-400">
               <span>Max Hops:</span>
               <select
                 value={maxDepth}
@@ -162,10 +181,11 @@ export default function SearchBar({
               value={query}
               onFocus={() => setShowDropdown(true)}
               onChange={(e) => {
+                setValidationError('');
                 setQuery(e.target.value);
                 setShowDropdown(true);
               }}
-              placeholder="Enter suspicious domain, UPI ID, or phone (e.g. echallan-pay.example)"
+              placeholder="Enter suspicious domain, UPI ID, or phone (e.g. echallan-pay-01.example)"
               className="w-full pl-10 pr-28 py-3 rounded-xl bg-slate-950 border border-slate-700 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500"
             />
             {query.trim() && (
@@ -226,13 +246,17 @@ export default function SearchBar({
 
           <button
             type="submit"
-            disabled={isLoading || !query.trim()}
+            disabled={isLoading}
             className="px-5 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 disabled:bg-slate-800 disabled:text-slate-500 text-slate-950 font-semibold text-sm transition-colors shrink-0 inline-flex items-center justify-center gap-2"
           >
             {isLoading && <Loader2 className="w-4 h-4 animate-spin" />}
             {isLoading ? 'Pivoting...' : 'Investigate Indicator'}
           </button>
         </div>
+
+        {validationError && (
+          <p className="text-xs text-rose-300">{validationError}</p>
+        )}
       </form>
 
       {!compact && (

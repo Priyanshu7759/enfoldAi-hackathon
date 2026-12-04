@@ -28,23 +28,35 @@ export default function DashboardPage({
   const world = useMemo(() => getWorldOverviewLocal(), []);
 
   const featuredIndicators = useMemo(() => {
-    const preferredIds = [
-      'IND-001', // echallan-pay.example
-      'IND-012', // fast-kyc.example
-      'IND-020', // india-parcel-reschedule.example
-      'IND-004', // challan.pay@upi.example
-      'IND-007', // CERT-101
-      'IND-028', // city-transport-info.example (decoy)
+    const preferredValues = [
+      'echallan-pay-01.example',
+      'fast-kyc-01.example',
+      'parcel-track-01.example',
+      'trafficfine01@upi.example',
+      '+91-0000000101',
+      'citybookshop.example',
     ];
-    const byId = new Map(world.indicators.map((i) => [i.id, i]));
-    const picked = preferredIds.map((id) => byId.get(id)).filter(Boolean);
+    const byVal = new Map(world.indicators.map((i) => [i.value.toLowerCase(), i]));
+    const picked = preferredValues
+      .map((val) => byVal.get(val.toLowerCase()))
+      .filter(Boolean);
     return picked.length > 0 ? picked : world.indicators.slice(0, 6);
   }, [world.indicators]);
-  const groupedSuggestions = {
-    domain: suggestions.filter((s) => s.type === 'domain'),
-    upi_id: suggestions.filter((s) => s.type === 'upi_id'),
-    phone: suggestions.filter((s) => s.type === 'phone'),
-  };
+
+  const groupedSuggestions = useMemo(() => {
+    const pickItems = (typeName) => {
+      const fromApi = suggestions.filter((s) => s.type === typeName);
+      if (fromApi.length > 0) return fromApi.slice(0, 8);
+      return world.indicators
+        .filter((i) => i.type === typeName)
+        .slice(0, 8);
+    };
+    return {
+      domain: pickItems('domain'),
+      upi_id: pickItems('upi_id'),
+      phone: pickItems('phone'),
+    };
+  }, [suggestions, world.indicators]);
 
   return (
     <div className="max-w-6xl mx-auto space-y-6">

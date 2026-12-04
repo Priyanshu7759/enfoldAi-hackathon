@@ -32,6 +32,11 @@ export default function DatasetOverviewPage({
   const [typeFilter, setTypeFilter] = useState('all');
   const [roleFilter, setRoleFilter] = useState('all');
   const [viewMode, setViewMode] = useState('cards');
+  const [visibleLimit, setVisibleLimit] = useState(48);
+
+  useEffect(() => {
+    setVisibleLimit(48);
+  }, [searchQuery, typeFilter, roleFilter]);
 
   // Auto-select first indicator so details are immediately visible
   useEffect(() => {
@@ -219,7 +224,7 @@ export default function DatasetOverviewPage({
         <div className="lg:col-span-7 space-y-3">
           {viewMode === 'cards' ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {filteredIndicators.map((ind) => {
+              {filteredIndicators.slice(0, visibleLimit).map((ind) => {
                 const meta = INDICATOR_META[ind.type] || INDICATOR_META.domain;
                 const isSelected = ind.id === selectedIndicatorId;
                 const previewMeta =
@@ -295,7 +300,7 @@ export default function DatasetOverviewPage({
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-800/80">
-                    {filteredIndicators.map((ind) => {
+                    {filteredIndicators.slice(0, visibleLimit).map((ind) => {
                       const meta =
                         INDICATOR_META[ind.type] || INDICATOR_META.domain;
                       const isSelected = ind.id === selectedIndicatorId;
@@ -334,6 +339,22 @@ export default function DatasetOverviewPage({
                   </tbody>
                 </table>
               </div>
+            </div>
+          )}
+
+          {filteredIndicators.length > visibleLimit && (
+            <div className="pt-2 flex items-center justify-between text-xs text-slate-400">
+              <span>
+                Showing {visibleLimit} of {filteredIndicators.length} matching
+                indicators
+              </span>
+              <button
+                type="button"
+                onClick={() => setVisibleLimit((v) => v + 48)}
+                className="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-sky-300 font-medium"
+              >
+                Load more indicators
+              </button>
             </div>
           )}
         </div>

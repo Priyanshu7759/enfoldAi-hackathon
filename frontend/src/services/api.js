@@ -212,7 +212,8 @@ async function fetchJsonWithFallback(url, options, fallbackFn, transformFn = (d)
       return { data: transformFn(data), mode: 'live', status: response.status };
     }
 
-    if (response.status === 501 || response.status === 502 || response.status === 503) {
+    // 501 / 502 / 504 means backend proxy is not running or endpoint unimplemented -> offline sample fallback
+    if (response.status === 501 || response.status === 502 || response.status === 504) {
       return { data: transformFn(fallbackFn()), mode: 'sample', status: response.status };
     }
 
@@ -225,7 +226,7 @@ async function fetchJsonWithFallback(url, options, fallbackFn, transformFn = (d)
     err.status = response.status;
     throw err;
   } catch (err) {
-    if (err.status && err.status < 500) {
+    if (err.status) {
       throw err;
     }
     return { data: transformFn(fallbackFn()), mode: 'sample', status: 0 };
