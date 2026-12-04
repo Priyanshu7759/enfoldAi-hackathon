@@ -2,7 +2,7 @@
 
 All text is strictly grounded in synthetic dataset records, uses hedged
 non-attributable language, and treats all input/metadata strings as untrusted data.
-Never accesses ``evaluation/answer_key.json``.
+Never accesses ground-truth evaluation files.
 """
 
 from __future__ import annotations
