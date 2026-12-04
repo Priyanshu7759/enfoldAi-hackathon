@@ -115,6 +115,11 @@ class CaseFileGenerateRequest(BaseModel):
         description="Optional seed indicator if investigation_id is not provided",
     )
     indicator_category: Optional[SeedInputCategory] = None
+    investigator_note: Optional[str] = Field(
+        default=None,
+        max_length=500,
+        description="Optional intake note (treated strictly as untrusted descriptive data)",
+    )
     include_graph_snapshot: bool = Field(
         default=True,
         description="Include serialized graph layout and visual legend for PDF/UI rendering",
@@ -235,6 +240,8 @@ class InvestigationOverviewSection(BaseModel):
     total_discovered_indicators: int
     total_discovered_relationships: int
     infrastructure_categories: Dict[str, int]
+    overall_confidence: ConfidenceLevel = ConfidenceLevel.MEDIUM
+    investigator_note: Optional[str] = None
 
 
 class EvidenceTableRow(BaseModel):
@@ -246,6 +253,7 @@ class EvidenceTableRow(BaseModel):
     supporting_relationship_id: str
     confidence_level: ConfidenceLevel
     confidence_score: float
+    is_weak_context: bool = False
     classification: str = Field(
         ..., description="e.g. Strong Technical Match or Weak Contextual Overlap"
     )
