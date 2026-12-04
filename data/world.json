@@ -1,0 +1,342 @@
+{
+  "dataset_version": "sample-v1",
+  "seed": 42,
+  "description": "Small fictional sample dataset for Scam Intelligence & Investigation Platform integration and UI development.",
+  "indicators": [
+    {
+      "id": "IND-001",
+      "type": "domain",
+      "value": "echallan-pay.example",
+      "label": "echallan-pay.example",
+      "first_seen": "2026-11-20",
+      "metadata": {
+        "impersonated_theme": "Traffic E-Challan Payment",
+        "status": "active_sample",
+        "risk_signal": "Requests immediate traffic penalty payment via UPI"
+      }
+    },
+    {
+      "id": "IND-002",
+      "type": "domain",
+      "value": "traffic-fine-verify.example",
+      "label": "traffic-fine-verify.example",
+      "first_seen": "2026-11-22",
+      "metadata": {
+        "impersonated_theme": "Traffic E-Challan Verification",
+        "status": "active_sample",
+        "risk_signal": "Cloned penalty lookup and payment portal"
+      }
+    },
+    {
+      "id": "IND-003",
+      "type": "domain",
+      "value": "parivahan-settle.example",
+      "label": "parivahan-settle.example",
+      "first_seen": "2026-11-25",
+      "metadata": {
+        "impersonated_theme": "Road Transport Fine Settlement",
+        "status": "active_sample",
+        "risk_signal": "Redirects users to synthetic UPI payment page"
+      }
+    },
+    {
+      "id": "IND-004",
+      "type": "upi_id",
+      "value": "challan.pay@upi.example",
+      "label": "challan.pay@upi.example",
+      "first_seen": "2026-11-21",
+      "metadata": {
+        "psp_handle": "upi.example",
+        "observed_context": "Embedded as primary QR/intent payee"
+      }
+    },
+    {
+      "id": "IND-005",
+      "type": "upi_id",
+      "value": "fine.desk@upi.example",
+      "label": "fine.desk@upi.example",
+      "first_seen": "2026-11-26",
+      "metadata": {
+        "psp_handle": "upi.example",
+        "observed_context": "Fallback UPI payee handle in checkout script"
+      }
+    },
+    {
+      "id": "IND-006",
+      "type": "phone",
+      "value": "+91-0000000101",
+      "label": "+91-0000000101",
+      "first_seen": "2026-11-21",
+      "metadata": {
+        "channel": "SMS / Helpline Placeholder",
+        "observed_context": "Listed as traffic helpdesk contact"
+      }
+    },
+    {
+      "id": "IND-007",
+      "type": "ssl_cert",
+      "value": "CERT-101",
+      "label": "CERT-101",
+      "first_seen": "2026-11-20",
+      "metadata": {
+        "issuer": "Synthetic CA Demo",
+        "sha256_fingerprint": "SHA256:DEMO-CERT-101-FICTIONAL"
+      }
+    },
+    {
+      "id": "IND-008",
+      "type": "phishing_kit",
+      "value": "KIT-ALPHA",
+      "label": "KIT-ALPHA",
+      "first_seen": "2026-11-20",
+      "metadata": {
+        "template_family": "Challan-Pay-Template-v1",
+        "asset_hash": "KIT-HASH-ALPHA-01"
+      }
+    },
+    {
+      "id": "IND-009",
+      "type": "tracking_id",
+      "value": "TRACK-501",
+      "label": "TRACK-501",
+      "first_seen": "2026-11-22",
+      "metadata": {
+        "analytics_tag": "TRACK-501",
+        "snippet_type": "Inline telemetry beacon"
+      }
+    },
+    {
+      "id": "IND-010",
+      "type": "ip_address",
+      "value": "192.0.2.10",
+      "label": "192.0.2.10",
+      "first_seen": "2026-11-18",
+      "metadata": {
+        "ip_range": "RFC-5737 TEST-NET-1",
+        "hosting_type": "Shared multi-tenant virtual host"
+      }
+    },
+    {
+      "id": "IND-011",
+      "type": "email",
+      "value": "support@echallan-pay.example",
+      "label": "support@echallan-pay.example",
+      "first_seen": "2026-11-23",
+      "metadata": {
+        "observed_context": "Footer support email across e-challan lure pages"
+      }
+    },
+    {
+      "id": "IND-012",
+      "type": "domain",
+      "value": "fast-kyc.example",
+      "label": "fast-kyc.example",
+      "first_seen": "2026-11-19",
+      "metadata": {
+        "impersonated_theme": "Bank KYC Verification",
+        "status": "active_sample",
+        "risk_signal": "Account suspension warning lure"
+      }
+    },
+    {
+      "id": "IND-013",
+      "type": "domain",
+      "value": "bank-kyc-alert.example",
+      "label": "bank-kyc-alert.example",
+      "first_seen": "2026-11-23",
+      "metadata": {
+        "impersonated_theme": "Urgent KYC Reactivation",
+        "status": "active_sample",
+        "risk_signal": "Collects synthetic banking & UPI verification fee"
+      }
+    },
+    {
+      "id": "IND-014",
+      "type": "upi_id",
+      "value": "kyc.verify@upi.example",
+      "label": "kyc.verify@upi.example",
+      "first_seen": "2026-11-20",
+      "metadata": {
+        "psp_handle": "upi.example",
+        "observed_context": "KYC verification micro-charge payee"
+      }
+    },
+    {
+      "id": "IND-015",
+      "type": "phone",
+      "value": "+91-0000000202",
+      "label": "+91-0000000202",
+      "first_seen": "2026-11-19",
+      "metadata": {
+        "channel": "SMS / Helpline Placeholder",
+        "observed_context": "Sender contact in synthetic KYC SMS lure"
+      }
+    },
+    {
+      "id": "IND-016",
+      "type": "ssl_cert",
+      "value": "CERT-202",
+      "label": "CERT-202",
+      "first_seen": "2026-11-19",
+      "metadata": {
+        "issuer": "Synthetic CA Demo",
+        "sha256_fingerprint": "SHA256:DEMO-CERT-202-FICTIONAL"
+      }
+    },
+    {
+      "id": "IND-017",
+      "type": "tracking_id",
+      "value": "TRACK-502",
+      "label": "TRACK-502",
+      "first_seen": "2026-11-23",
+      "metadata": {
+        "analytics_tag": "TRACK-502",
+        "snippet_type": "Inline telemetry beacon"
+      }
+    },
+    {
+      "id": "IND-018",
+      "type": "ip_address",
+      "value": "198.51.100.20",
+      "label": "198.51.100.20",
+      "first_seen": "2026-11-19",
+      "metadata": {
+        "ip_range": "RFC-5737 TEST-NET-2",
+        "hosting_type": "Shared virtual server"
+      }
+    },
+    {
+      "id": "IND-019",
+      "type": "email",
+      "value": "help@fast-kyc.example",
+      "label": "help@fast-kyc.example",
+      "first_seen": "2026-11-24",
+      "metadata": {
+        "observed_context": "Support contact on KYC lure pages"
+      }
+    },
+    {
+      "id": "IND-020",
+      "type": "domain",
+      "value": "india-parcel-reschedule.example",
+      "label": "india-parcel-reschedule.example",
+      "first_seen": "2026-11-21",
+      "metadata": {
+        "impersonated_theme": "Courier Delivery Rescheduling",
+        "status": "active_sample",
+        "risk_signal": "Requests redelivery fee for stuck parcel"
+      }
+    },
+    {
+      "id": "IND-021",
+      "type": "domain",
+      "value": "swift-parcel-fee.example",
+      "label": "swift-parcel-fee.example",
+      "first_seen": "2026-11-24",
+      "metadata": {
+        "impersonated_theme": "Courier Address Confirmation",
+        "status": "active_sample",
+        "risk_signal": "Mirror portal for parcel redelivery charges"
+      }
+    },
+    {
+      "id": "IND-022",
+      "type": "upi_id",
+      "value": "parcel.fee@upi.example",
+      "label": "parcel.fee@upi.example",
+      "first_seen": "2026-11-22",
+      "metadata": {
+        "psp_handle": "upi.example",
+        "observed_context": "Courier redelivery payment handle"
+      }
+    },
+    {
+      "id": "IND-023",
+      "type": "phone",
+      "value": "+91-0000000303",
+      "label": "+91-0000000303",
+      "first_seen": "2026-11-21",
+      "metadata": {
+        "channel": "Delivery Support Placeholder",
+        "observed_context": "Listed on parcel tracking lure pages"
+      }
+    },
+    {
+      "id": "IND-024",
+      "type": "ssl_cert",
+      "value": "CERT-303",
+      "label": "CERT-303",
+      "first_seen": "2026-11-21",
+      "metadata": {
+        "issuer": "Synthetic CA Demo",
+        "sha256_fingerprint": "SHA256:DEMO-CERT-303-FICTIONAL"
+      }
+    },
+    {
+      "id": "IND-025",
+      "type": "tracking_id",
+      "value": "TRACK-503",
+      "label": "TRACK-503",
+      "first_seen": "2026-11-24",
+      "metadata": {
+        "analytics_tag": "TRACK-503",
+        "snippet_type": "Inline telemetry beacon"
+      }
+    },
+    {
+      "id": "IND-026",
+      "type": "ip_address",
+      "value": "203.0.113.30",
+      "label": "203.0.113.30",
+      "first_seen": "2026-11-21",
+      "metadata": {
+        "ip_range": "RFC-5737 TEST-NET-3",
+        "hosting_type": "Shared virtual server"
+      }
+    },
+    {
+      "id": "IND-027",
+      "type": "phishing_kit",
+      "value": "KIT-FORM-V2",
+      "label": "KIT-FORM-V2",
+      "first_seen": "2026-11-19",
+      "metadata": {
+        "template_family": "Generic-MultiLure-Form-v2",
+        "note": "Publicly leaked form template reused across distinct scam operations"
+      }
+    },
+    {
+      "id": "IND-028",
+      "type": "domain",
+      "value": "city-transport-info.example",
+      "label": "city-transport-info.example",
+      "first_seen": "2026-11-15",
+      "metadata": {
+        "site_category": "Legitimate Civic Transit Schedule",
+        "note": "Benign website co-located on shared hosting IP"
+      }
+    },
+    {
+      "id": "IND-029",
+      "type": "hosting_provider",
+      "value": "HOST-CLOUD-IN-01",
+      "label": "HOST-CLOUD-IN-01",
+      "first_seen": "2026-11-10",
+      "metadata": {
+        "provider_type": "Commercial Shared Cloud Hosting Provider",
+        "note": "Hosts thousands of unrelated legitimate and suspicious sites"
+      }
+    },
+    {
+      "id": "IND-030",
+      "type": "domain",
+      "value": "daily-civic-portal.example",
+      "label": "daily-civic-portal.example",
+      "first_seen": "2026-11-12",
+      "metadata": {
+        "site_category": "Legitimate Local News & Civic Directory",
+        "note": "Benign site using the same commercial hosting provider"
+      }
+    }
+  ]
+}

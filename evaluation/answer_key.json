@@ -1,0 +1,42 @@
+{
+  "note": "ISOLATED GROUND-TRUTH EVALUATION FILE. Must NEVER be imported, read, or referenced by backend/ or frontend/ operational code.",
+  "dataset_version": "sample-v1",
+  "campaigns": {
+    "Campaign A": "Fake E-Challan Scam",
+    "Campaign B": "Fake Bank KYC Scam",
+    "Campaign C": "Fake Courier Scam",
+    "Decoy / Benign": "Legitimate or Shared Contextual Infrastructure"
+  },
+  "indicator_truth": {
+    "echallan-pay.example": "Campaign A",
+    "traffic-fine-verify.example": "Campaign A",
+    "parivahan-settle.example": "Campaign A",
+    "challan.pay@upi.example": "Campaign A",
+    "fine.desk@upi.example": "Campaign A",
+    "+91-0000000101": "Campaign A",
+    "CERT-101": "Campaign A",
+    "KIT-ALPHA": "Campaign A",
+    "TRACK-501": "Campaign A",
+    "support@echallan-pay.example": "Campaign A",
+    "fast-kyc.example": "Campaign B",
+    "bank-kyc-alert.example": "Campaign B",
+    "kyc.verify@upi.example": "Campaign B",
+    "+91-0000000202": "Campaign B",
+    "CERT-202": "Campaign B",
+    "TRACK-502": "Campaign B",
+    "help@fast-kyc.example": "Campaign B",
+    "india-parcel-reschedule.example": "Campaign C",
+    "swift-parcel-fee.example": "Campaign C",
+    "parcel.fee@upi.example": "Campaign C",
+    "+91-0000000303": "Campaign C",
+    "CERT-303": "Campaign C",
+    "TRACK-503": "Campaign C",
+    "192.0.2.10": "Decoy / Benign (Shared Hosting IP)",
+    "198.51.100.20": "Decoy / Benign (Shared Hosting IP)",
+    "203.0.113.30": "Decoy / Benign (Shared Hosting IP)",
+    "KIT-FORM-V2": "Decoy / Shared Public Phishing Kit (Campaign B & C)",
+    "city-transport-info.example": "Decoy / Benign (Legitimate Website)",
+    "HOST-CLOUD-IN-01": "Decoy / Benign (Shared Infrastructure Provider)",
+    "daily-civic-portal.example": "Decoy / Benign (Legitimate Website)"
+  }
+}
