@@ -1,0 +1,68 @@
+{
+  "seed": 42,
+  "relationships": [
+    {
+      "id": "REL-0001",
+      "source": "IND-0001",
+      "target": "IND-0004",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "echallan-pay-01.example uses certificate CERT-101",
+      "observed_at": "2026-11-16T09:15:00Z"
+    },
+    {
+      "id": "REL-0002",
+      "source": "IND-0002",
+      "target": "IND-0004",
+      "type": "uses_certificate",
+      "confidence": "high",
+      "evidence": "parivahan-fine-02.example uses certificate CERT-101",
+      "observed_at": "2026-11-18T12:00:00Z"
+    },
+    {
+      "id": "REL-0003",
+      "source": "IND-0001",
+      "target": "IND-0005",
+      "type": "references_upi",
+      "confidence": "high",
+      "evidence": "echallan-pay-01.example references UPI ID trafficfine01@upi.example",
+      "observed_at": "2026-11-16T10:30:00Z"
+    },
+    {
+      "id": "REL-0004",
+      "source": "IND-0002",
+      "target": "IND-0006",
+      "type": "references_phone",
+      "confidence": "high",
+      "evidence": "parivahan-fine-02.example references phone number +91-0000000101",
+      "observed_at": "2026-11-18T13:00:00Z"
+    },
+    {
+      "id": "REL-0005",
+      "source": "IND-0001",
+      "target": "IND-0007",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "echallan-pay-01.example is hosted on IP 192.0.2.10",
+      "observed_at": "2026-11-16T09:05:00Z"
+    },
+    {
+      "id": "REL-0006",
+      "source": "IND-0003",
+      "target": "IND-0007",
+      "type": "hosted_on_ip",
+      "confidence": "low",
+      "evidence": "localbakery.example is hosted on IP 192.0.2.10",
+      "observed_at": "2026-11-15T08:30:00Z"
+    },
+    {
+      "id": "REL-0007",
+      "source": "IND-0001",
+      "target": "IND-0008",
+      "type": "hosted_by_provider",
+      "confidence": "very_low",
+      "evidence": "echallan-pay-01.example is hosted by provider PROV-BHARATCLOUD",
+      "observed_at": null
+    }
+  ]
+}

@@ -6,7 +6,6 @@ will plug into these endpoints.
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Query
@@ -21,9 +20,9 @@ from backend.models.schemas import (
     IndicatorType,
     PivotInvestigationResponse,
     PivotRequest,
+    RelationshipsDataset,
     SEEDABLE_INDICATOR_TYPES,
     WorldDataset,
-    RelationshipsDataset,
 )
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -64,9 +63,8 @@ def get_health() -> HealthResponse:
     return HealthResponse(
         status="ok" if world and rels else "degraded",
         dataset_loaded=bool(world and rels),
-        dataset_type=world.dataset_type if world else None,
-        total_indicators=world.indicator_count if world else 0,
-        total_relationships=rels.relationship_count if rels else 0,
+        total_indicators=len(world.indicators) if world else 0,
+        total_relationships=len(rels.relationships) if rels else 0,
         supported_seed_types=sorted(SEEDABLE_INDICATOR_TYPES, key=lambda t: t.value),
         engine_ready=False,
     )
@@ -89,7 +87,6 @@ def search_indicators(
             id=ind.id,
             type=ind.type,
             value=ind.value,
-            status=ind.status,
             first_seen=ind.first_seen,
         )
         for ind in world.indicators

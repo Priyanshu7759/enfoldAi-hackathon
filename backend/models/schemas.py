@@ -12,7 +12,7 @@ from pydantic import BaseModel, Field, model_validator
 
 
 # ---------------------------------------------------------------------------
-# Core Enums (Indicator Types, Relationship Types, Confidence, Campaigns)
+# Core Enums (Indicator Types, Confidence, Campaigns)
 # ---------------------------------------------------------------------------
 
 
@@ -20,75 +20,43 @@ class IndicatorType(str, Enum):
     """Supported indicator categories in the synthetic cybercrime world."""
 
     DOMAIN = "domain"
-    IP_ADDRESS = "ip_address"
-    UPI_ID = "upi_id"
-    PHONE_NUMBER = "phone_number"
-    SSL_CERTIFICATE = "ssl_certificate"
+    IP = "ip"
+    UPI = "upi"
+    PHONE = "phone"
+    CERTIFICATE = "certificate"
     TRACKING_ID = "tracking_id"
     PHISHING_KIT = "phishing_kit"
     EMAIL = "email"
-    HOSTING_PROVIDER = "hosting_provider"
+    PROVIDER = "provider"
 
 
 SEEDABLE_INDICATOR_TYPES: set[IndicatorType] = {
     IndicatorType.DOMAIN,
-    IndicatorType.UPI_ID,
-    IndicatorType.PHONE_NUMBER,
+    IndicatorType.UPI,
+    IndicatorType.PHONE,
 }
 
 
-class IndicatorStatus(str, Enum):
-    """Neutral operational status (never encodes scam/legitimate truth)."""
-
-    ACTIVE = "active"
-    INACTIVE = "inactive"
-    SINKHOLED = "sinkholed"
-    OBSERVED = "observed"
-
-
 class RelationshipType(str, Enum):
-    """Typed directed relationships between synthetic indicators."""
+    """Typed directed relationships aligned with backend/engine/policy.py."""
 
-    USES_CERTIFICATE = "USES_CERTIFICATE"
-    USES_PHISHING_KIT = "USES_PHISHING_KIT"
-    CONTAINS_TRACKING_ID = "CONTAINS_TRACKING_ID"
-    REFERENCES_UPI = "REFERENCES_UPI"
-    REFERENCES_PHONE = "REFERENCES_PHONE"
-    REFERENCES_EMAIL = "REFERENCES_EMAIL"
-    REDIRECTS_TO = "REDIRECTS_TO"
-    HOSTED_ON_IP = "HOSTED_ON_IP"
-    OPERATED_BY_PROVIDER = "OPERATED_BY_PROVIDER"
-    SHARES_COMMON_SERVICE = "SHARES_COMMON_SERVICE"
+    USES_CERTIFICATE = "uses_certificate"
+    USES_PHISHING_KIT = "uses_phishing_kit"
+    CONTAINS_TRACKING_ID = "contains_tracking_id"
+    REFERENCES_UPI = "references_upi"
+    REFERENCES_PHONE = "references_phone"
+    REFERENCES_EMAIL = "references_email"
+    HOSTED_ON_IP = "hosted_on_ip"
+    HOSTED_BY_PROVIDER = "hosted_by_provider"
 
 
 class ConfidenceLevel(str, Enum):
-    """Qualitative confidence tier paired with numeric confidence_score."""
+    """Qualitative confidence tier paired with POLICY rules."""
 
     HIGH = "high"
     MEDIUM = "medium"
     LOW = "low"
     VERY_LOW = "very_low"
-
-
-class ScamCategory(str, Enum):
-    """Planted scam campaign categories (used strictly in evaluation)."""
-
-    FAKE_ECHALLAN = "fake_echallan"
-    FAKE_BANK_KYC = "fake_bank_kyc"
-    FAKE_COURIER = "fake_courier"
-    TASK_JOB_SCAM = "task_job_scam"
-    FAKE_LOAN_APP = "fake_loan_app"
-
-
-class DecoyType(str, Enum):
-    """Decoy infrastructure classification (used strictly in evaluation)."""
-
-    NONE = "none"
-    SHARED_HOSTING = "shared_hosting"
-    SHARED_PHISHING_KIT = "shared_phishing_kit"
-    SHARED_INFRASTRUCTURE_PROVIDER = "shared_infrastructure_provider"
-    COMMON_TRACKING_SERVICE = "common_tracking_service"
-    COMMON_CA = "common_ca"
 
 
 # ---------------------------------------------------------------------------
@@ -100,35 +68,50 @@ _DOC_IP_NETWORKS = (
     ipaddress.ip_network("198.51.100.0/24"),
     ipaddress.ip_network("203.0.113.0/24"),
 )
-_PHONE_RE = re.compile(r"^\+91-000000\d{4}$")
+_PHONE_RE = re.compile(r"^\+91-0000000\d{3}$")
 _DOMAIN_RE = re.compile(r"^[a-z0-9.-]+\.example$")
-_EMAIL_RE = re.compile(r"^[a-z0-9._+-]+@[a-z0-9.-]+\.example$")
-_UPI_RE = re.compile(r"^[a-z0-9._-]+@[a-z0-9.-]+\.example$")
+_EMAIL_RE = re.compile(r"^[a-z0-9._+-]+@([a-z0-9.-]+\.example)$")
+_UPI_RE = re.compile(r"^[a-z0-9._-]+@upi\.example$")
+_CERT_RE = re.compile(r"^CERT-\d{3,}$")
+_TRACK_RE = re.compile(r"^TRACK-\d{3,}$")
+_KIT_RE = re.compile(r"^KIT-[A-Z0-9_-]+$")
 
 
 def validate_synthetic_indicator_value(indicator_type: IndicatorType, value: str) -> None:
-    """Enforce Section 3.6 synthetic safety constraints on indicator values."""
+    """Enforce synthetic safety constraints on indicator values."""
     if indicator_type == IndicatorType.DOMAIN:
         if not _DOMAIN_RE.match(value):
             raise ValueError(f"Domain '{value}' must be lowercase and end with '.example'")
-    elif indicator_type == IndicatorType.IP_ADDRESS:
+    elif indicator_type == IndicatorType.IP:
         ip_obj = ipaddress.ip_address(value)
         if not any(ip_obj in net for net in _DOC_IP_NETWORKS):
             raise ValueError(
                 f"IP '{value}' must belong to RFC 5737 documentation ranges "
                 "(192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24)"
             )
-    elif indicator_type == IndicatorType.PHONE_NUMBER:
+    elif indicator_type == IndicatorType.PHONE:
         if not _PHONE_RE.match(value):
             raise ValueError(
-                f"Phone '{value}' must use nonfunctional placeholder format '+91-000000XXXX'"
+                f"Phone '{value}' must use nonfunctional placeholder format '+91-0000000NNN'"
             )
-    elif indicator_type == IndicatorType.UPI_ID:
+    elif indicator_type == IndicatorType.UPI:
         if not _UPI_RE.match(value):
-            raise ValueError(f"UPI ID '{value}' must use a synthetic '.example' handle")
+            raise ValueError(f"UPI ID '{value}' must match '<name>@upi.example'")
     elif indicator_type == IndicatorType.EMAIL:
-        if not _EMAIL_RE.match(value):
-            raise ValueError(f"Email '{value}' must end with '.example'")
+        match = _EMAIL_RE.match(value)
+        if not match or "upi" in match.group(1):
+            raise ValueError(
+                f"Email '{value}' must end with '.example' and domain must not contain 'upi'"
+            )
+    elif indicator_type == IndicatorType.CERTIFICATE:
+        if not _CERT_RE.match(value):
+            raise ValueError(f"Certificate '{value}' must match 'CERT-NNN'")
+    elif indicator_type == IndicatorType.TRACKING_ID:
+        if not _TRACK_RE.match(value):
+            raise ValueError(f"Tracking ID '{value}' must match 'TRACK-NNN'")
+    elif indicator_type == IndicatorType.PHISHING_KIT:
+        if not _KIT_RE.match(value):
+            raise ValueError(f"Phishing kit '{value}' must match 'KIT-<NAME>'")
 
 
 # ---------------------------------------------------------------------------
@@ -139,79 +122,55 @@ def validate_synthetic_indicator_value(indicator_type: IndicatorType, value: str
 class IndicatorRecord(BaseModel):
     """Single digital indicator stored in data/world.json."""
 
-    id: str = Field(..., examples=["IND-DOM-001"])
+    id: str = Field(..., examples=["IND-0001"])
     type: IndicatorType
-    value: str = Field(..., examples=["echallan-pay.example"])
+    value: str = Field(..., examples=["echallan-pay-01.example"])
     first_seen: datetime | None = None
-    last_seen: datetime | None = None
-    status: IndicatorStatus = IndicatorStatus.ACTIVE
     metadata: dict[str, Any] = Field(default_factory=dict)
-    tags: list[str] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def _validate_safety(self) -> IndicatorRecord:
         validate_synthetic_indicator_value(self.type, self.value)
-        if self.first_seen and self.last_seen and self.last_seen < self.first_seen:
-            raise ValueError(f"last_seen cannot precede first_seen on {self.id}")
         return self
 
 
 class WorldDataset(BaseModel):
     """Root schema for data/world.json."""
 
-    schema_version: str = "1.0.0"
-    dataset_type: Literal["sample", "full"] = "sample"
-    generated_at: datetime
-    random_seed: int = 42
-    safety_policy: str = "synthetic_only_rfc5737_rfc2606"
-    indicator_count: int
+    seed: int = 42
     indicators: list[IndicatorRecord]
 
     @model_validator(mode="after")
-    def _validate_counts_and_uniqueness(self) -> WorldDataset:
-        if len(self.indicators) != self.indicator_count:
-            raise ValueError("indicator_count does not match len(indicators)")
+    def _validate_uniqueness(self) -> WorldDataset:
         ids = [ind.id for ind in self.indicators]
         if len(ids) != len(set(ids)):
             raise ValueError("Duplicate indicator IDs found in world.json")
+        vals = [ind.value for ind in self.indicators]
+        if len(vals) != len(set(vals)):
+            raise ValueError("Duplicate indicator values found in world.json")
         return self
-
-
-class RelationshipEvidence(BaseModel):
-    """Traceable supporting evidence attached to every edge."""
-
-    summary: str
-    observation_source: str
-    artifact_ref: str
-    matching_attribute: str | None = None
 
 
 class RelationshipRecord(BaseModel):
     """Single directed edge stored in data/relationships.json."""
 
-    id: str = Field(..., examples=["REL-001"])
-    source_id: str
-    target_id: str
-    relationship_type: RelationshipType
-    confidence_level: ConfidenceLevel
-    confidence_score: float = Field(..., ge=0.0, le=1.0)
-    pivot_eligible: bool = True
+    id: str = Field(..., examples=["REL-0001"])
+    source: str
+    target: str
+    type: RelationshipType
+    confidence: ConfidenceLevel
+    evidence: str
     observed_at: datetime | None = None
-    evidence: RelationshipEvidence
 
 
 class RelationshipsDataset(BaseModel):
     """Root schema for data/relationships.json."""
 
-    schema_version: str = "1.0.0"
-    generated_at: datetime
-    relationship_count: int
+    seed: int = 42
     relationships: list[RelationshipRecord]
 
     @model_validator(mode="after")
-    def _validate_counts(self) -> RelationshipsDataset:
-        if len(self.relationships) != self.relationship_count:
-            raise ValueError("relationship_count does not match len(relationships)")
+    def _validate_uniqueness(self) -> RelationshipsDataset:
         ids = [rel.id for rel in self.relationships]
         if len(ids) != len(set(ids)):
             raise ValueError("Duplicate relationship IDs found in relationships.json")
@@ -223,34 +182,20 @@ class RelationshipsDataset(BaseModel):
 # ---------------------------------------------------------------------------
 
 
-class CampaignDefinition(BaseModel):
-    """Planted hidden scam campaign metadata (evaluation only)."""
+class DecoyEntry(BaseModel):
+    """Single decoy category and its participating indicator values."""
 
-    campaign_id: str
-    name: str
-    scam_category: ScamCategory
-    description: str
-    indicator_ids: list[str]
-
-
-class IndicatorTruth(BaseModel):
-    """Ground-truth label for a single indicator (evaluation only)."""
-
-    value: str
-    classification: Literal["scam_campaign", "legitimate_decoy", "shared_infrastructure"]
-    campaign_id: str | None = None
-    decoy_type: DecoyType = DecoyType.NONE
-    notes: str = ""
+    type: str
+    indicators: list[str]
 
 
 class AnswerKeyDataset(BaseModel):
     """Root schema for evaluation/answer_key.json."""
 
-    schema_version: str = "1.0.0"
-    generated_at: datetime
-    warning: str = "GROUND TRUTH EVALUATION ONLY. Never access from operational backend."
-    campaigns: list[CampaignDefinition]
-    indicator_truth: dict[str, IndicatorTruth]
+    seed: int = 42
+    campaigns: dict[str, list[str]]
+    legitimate: list[str]
+    decoys: list[DecoyEntry]
 
 
 # ---------------------------------------------------------------------------
@@ -263,7 +208,6 @@ class HealthResponse(BaseModel):
 
     status: Literal["ok", "degraded"]
     dataset_loaded: bool
-    dataset_type: Literal["sample", "full"] | None = None
     total_indicators: int
     total_relationships: int
     supported_seed_types: list[IndicatorType]
@@ -276,7 +220,6 @@ class IndicatorSearchItem(BaseModel):
     id: str
     type: IndicatorType
     value: str
-    status: IndicatorStatus
     first_seen: datetime | None = None
 
 
@@ -296,10 +239,10 @@ class IndicatorSearchResponse(BaseModel):
 class PivotRequest(BaseModel):
     """POST /api/v1/investigations/pivot request body."""
 
-    seed_value: str = Field(..., min_length=2, examples=["echallan-pay.example"])
+    seed_value: str = Field(..., min_length=2, examples=["echallan-pay-01.example"])
     seed_type: IndicatorType | None = Field(
         default=None,
-        description="Optional explicit type filter (domain, upi_id, or phone_number).",
+        description="Optional explicit type filter (domain, upi, or phone).",
     )
     max_depth: int = Field(default=4, ge=1, le=8)
     include_weak_context: bool = Field(
@@ -317,15 +260,11 @@ class DiscoveredIndicator(BaseModel):
     id: str
     type: IndicatorType
     value: str
-    status: IndicatorStatus
     first_seen: datetime | None = None
-    last_seen: datetime | None = None
     metadata: dict[str, Any] = Field(default_factory=dict)
-    tags: list[str] = Field(default_factory=list)
     hop_distance: int = Field(..., ge=0)
     is_seed: bool = False
-    highest_confidence_level: ConfidenceLevel
-    highest_confidence_score: float = Field(..., ge=0.0, le=1.0)
+    highest_confidence: ConfidenceLevel
     connection_role: Literal["seed", "strong_pivot", "corroborating", "weak_context"]
 
 
@@ -333,18 +272,17 @@ class DiscoveredRelationship(BaseModel):
     """Relationship edge returned in a Pivot Engine investigation."""
 
     id: str
-    source_id: str
-    target_id: str
+    source: str
+    target: str
     source_value: str
     target_value: str
-    relationship_type: RelationshipType
-    confidence_level: ConfidenceLevel
+    type: RelationshipType
+    confidence: ConfidenceLevel
     confidence_score: float = Field(..., ge=0.0, le=1.0)
     pivot_traversed: bool
     is_weak_context: bool
     observed_at: datetime | None = None
-    explanation: str
-    evidence: RelationshipEvidence
+    evidence: str
 
 
 class ReasoningStep(BaseModel):
@@ -355,7 +293,7 @@ class ReasoningStep(BaseModel):
     relationship_type: RelationshipType
     to_indicator_id: str
     to_value: str
-    confidence_level: ConfidenceLevel
+    confidence: ConfidenceLevel
     reason: str
 
 
@@ -378,7 +316,7 @@ class GraphNodeDTO(BaseModel):
     label: str
     is_seed: bool = False
     hop_distance: int
-    confidence_level: ConfidenceLevel
+    confidence: ConfidenceLevel
     connection_role: str
     metadata: dict[str, Any] = Field(default_factory=dict)
 
@@ -389,9 +327,9 @@ class GraphEdgeDTO(BaseModel):
     id: str
     source: str
     target: str
-    relationship_type: RelationshipType
+    type: RelationshipType
     label: str
-    confidence_level: ConfidenceLevel
+    confidence: ConfidenceLevel
     confidence_score: float
     is_weak_context: bool
     pivot_traversed: bool
@@ -481,10 +419,9 @@ class EvidenceTableRow(BaseModel):
     indicator_value: str
     indicator_type: IndicatorType
     relationship_summary: str
-    confidence_level: ConfidenceLevel
+    confidence: ConfidenceLevel
     confidence_score: float
     evidence_strength_group: Literal["strong_technical", "corroborating", "weak_contextual"]
-    artifact_ref: str
 
 
 class RelationshipAnalysisItem(BaseModel):
@@ -492,7 +429,7 @@ class RelationshipAnalysisItem(BaseModel):
 
     chain_title: str
     narrative: str
-    confidence_level: ConfidenceLevel
+    confidence: ConfidenceLevel
     hop_count: int
 
 

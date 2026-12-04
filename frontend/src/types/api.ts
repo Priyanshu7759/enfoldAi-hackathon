@@ -1,38 +1,33 @@
 /**
- * TypeScript API contracts matching backend/models/schemas.py.
+ * TypeScript API contracts matching backend/models/schemas.py and backend/engine/policy.py.
  */
 
 export type IndicatorType =
   | "domain"
-  | "ip_address"
-  | "upi_id"
-  | "phone_number"
-  | "ssl_certificate"
+  | "ip"
+  | "upi"
+  | "phone"
+  | "certificate"
   | "tracking_id"
   | "phishing_kit"
   | "email"
-  | "hosting_provider";
-
-export type IndicatorStatus = "active" | "inactive" | "sinkholed" | "observed";
+  | "provider";
 
 export type RelationshipType =
-  | "USES_CERTIFICATE"
-  | "USES_PHISHING_KIT"
-  | "CONTAINS_TRACKING_ID"
-  | "REFERENCES_UPI"
-  | "REFERENCES_PHONE"
-  | "REFERENCES_EMAIL"
-  | "REDIRECTS_TO"
-  | "HOSTED_ON_IP"
-  | "OPERATED_BY_PROVIDER"
-  | "SHARES_COMMON_SERVICE";
+  | "uses_certificate"
+  | "uses_phishing_kit"
+  | "contains_tracking_id"
+  | "references_upi"
+  | "references_phone"
+  | "references_email"
+  | "hosted_on_ip"
+  | "hosted_by_provider";
 
 export type ConfidenceLevel = "high" | "medium" | "low" | "very_low";
 
 export interface HealthResponse {
   status: "ok" | "degraded";
   dataset_loaded: boolean;
-  dataset_type: "sample" | "full" | null;
   total_indicators: number;
   total_relationships: number;
   supported_seed_types: IndicatorType[];
@@ -43,7 +38,6 @@ export interface IndicatorSearchItem {
   id: string;
   type: IndicatorType;
   value: string;
-  status: IndicatorStatus;
   first_seen: string | null;
 }
 
@@ -60,43 +54,31 @@ export interface PivotRequest {
   include_weak_context?: boolean;
 }
 
-export interface RelationshipEvidence {
-  summary: string;
-  observation_source: string;
-  artifact_ref: string;
-  matching_attribute?: string | null;
-}
-
 export interface DiscoveredIndicator {
   id: string;
   type: IndicatorType;
   value: string;
-  status: IndicatorStatus;
   first_seen: string | null;
-  last_seen: string | null;
   metadata: Record<string, unknown>;
-  tags: string[];
   hop_distance: number;
   is_seed: boolean;
-  highest_confidence_level: ConfidenceLevel;
-  highest_confidence_score: number;
+  highest_confidence: ConfidenceLevel;
   connection_role: "seed" | "strong_pivot" | "corroborating" | "weak_context";
 }
 
 export interface DiscoveredRelationship {
   id: string;
-  source_id: string;
-  target_id: string;
+  source: string;
+  target: string;
   source_value: string;
   target_value: string;
-  relationship_type: RelationshipType;
-  confidence_level: ConfidenceLevel;
+  type: RelationshipType;
+  confidence: ConfidenceLevel;
   confidence_score: number;
   pivot_traversed: boolean;
   is_weak_context: boolean;
   observed_at: string | null;
-  explanation: string;
-  evidence: RelationshipEvidence;
+  evidence: string;
 }
 
 export interface ReasoningStep {
@@ -105,7 +87,7 @@ export interface ReasoningStep {
   relationship_type: RelationshipType;
   to_indicator_id: string;
   to_value: string;
-  confidence_level: ConfidenceLevel;
+  confidence: ConfidenceLevel;
   reason: string;
 }
 
@@ -124,7 +106,7 @@ export interface GraphNodeDTO {
   label: string;
   is_seed: boolean;
   hop_distance: number;
-  confidence_level: ConfidenceLevel;
+  confidence: ConfidenceLevel;
   connection_role: string;
   metadata: Record<string, unknown>;
 }
@@ -133,9 +115,9 @@ export interface GraphEdgeDTO {
   id: string;
   source: string;
   target: string;
-  relationship_type: RelationshipType;
+  type: RelationshipType;
   label: string;
-  confidence_level: ConfidenceLevel;
+  confidence: ConfidenceLevel;
   confidence_score: number;
   is_weak_context: boolean;
   pivot_traversed: boolean;
@@ -194,15 +176,14 @@ export interface CaseFileReport {
     indicator_value: string;
     indicator_type: IndicatorType;
     relationship_summary: string;
-    confidence_level: ConfidenceLevel;
+    confidence: ConfidenceLevel;
     confidence_score: number;
     evidence_strength_group: "strong_technical" | "corroborating" | "weak_contextual";
-    artifact_ref: string;
   }>;
   relationship_analysis: Array<{
     chain_title: string;
     narrative: string;
-    confidence_level: ConfidenceLevel;
+    confidence: ConfidenceLevel;
     hop_count: number;
   }>;
   investigation_graph: InvestigationGraphDTO;

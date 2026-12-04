@@ -1,0 +1,80 @@
+{
+  "seed": 42,
+  "indicators": [
+    {
+      "id": "IND-0001",
+      "type": "domain",
+      "value": "echallan-pay-01.example",
+      "first_seen": "2026-11-16T09:00:00Z",
+      "metadata": {
+        "brand": "Traffic Fine Portal",
+        "registrar": "ExampleReg-IN"
+      }
+    },
+    {
+      "id": "IND-0002",
+      "type": "domain",
+      "value": "parivahan-fine-02.example",
+      "first_seen": "2026-11-18T11:30:00Z",
+      "metadata": {
+        "brand": "Parivahan E-Fine Desk",
+        "registrar": "ExampleReg-IN"
+      }
+    },
+    {
+      "id": "IND-0003",
+      "type": "domain",
+      "value": "localbakery.example",
+      "first_seen": "2026-11-15T08:00:00Z",
+      "metadata": {
+        "brand": "Local Bakery & Cafe",
+        "registrar": "ExampleLocalReg"
+      }
+    },
+    {
+      "id": "IND-0004",
+      "type": "certificate",
+      "value": "CERT-101",
+      "first_seen": "2026-11-16T08:45:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0005",
+      "type": "upi",
+      "value": "trafficfine01@upi.example",
+      "first_seen": "2026-11-16T10:00:00Z",
+      "metadata": {
+        "psp": "upi.example"
+      }
+    },
+    {
+      "id": "IND-0006",
+      "type": "phone",
+      "value": "+91-0000000101",
+      "first_seen": "2026-11-17T14:00:00Z",
+      "metadata": {
+        "display_role": "Helpdesk"
+      }
+    },
+    {
+      "id": "IND-0007",
+      "type": "ip",
+      "value": "192.0.2.10",
+      "first_seen": "2026-11-15T08:00:00Z",
+      "metadata": {
+        "cidr": "192.0.2.0/24"
+      }
+    },
+    {
+      "id": "IND-0008",
+      "type": "provider",
+      "value": "PROV-BHARATCLOUD",
+      "first_seen": null,
+      "metadata": {
+        "asn": "AS64512"
+      }
+    }
+  ]
+}
