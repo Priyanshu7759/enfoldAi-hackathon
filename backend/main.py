@@ -2,6 +2,7 @@
 
 import json
 import re
+import textwrap
 import time
 from collections import deque
 from datetime import datetime, timezone
@@ -10,6 +11,7 @@ from typing import Dict, List, Optional, Set, Tuple
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import Response
 
 from backend.models.schemas import (
     CaseFileLimitations,
@@ -396,6 +398,148 @@ def investigate_indicator(payload: InvestigateRequest) -> InvestigateResponse:
     return _run_pivot_investigation(payload)
 
 
+_CASE_CACHE: Dict[str, CaseFileResponse] = {}
+
+
+def _escape_pdf_text(text: str) -> str:
+    ascii_safe = text.encode("latin-1", "replace").decode("latin-1")
+    return ascii_safe.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+
+
+def _build_minimal_pdf(lines: List[Tuple[str, bool]]) -> bytes:
+    """Generate a valid multi-page PDF 1.4 document using standard Helvetica fonts."""
+    lines_per_page = 46
+    pages_lines = [
+        lines[i : i + lines_per_page]
+        for i in range(0, max(1, len(lines)), lines_per_page)
+    ]
+
+    # Object layout:
+    # 1: Catalog
+    # 2: Pages
+    # 3: Font regular (/F1)
+    # 4: Font bold (/F2)
+    # For each page p (0..N-1): Page obj (5 + 2*p), Content obj (6 + 2*p)
+    num_pages = len(pages_lines)
+    page_ids = [5 + 2 * i for i in range(num_pages)]
+
+    objects: List[bytes] = []
+    objects.append(b"1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n")
+    kids = " ".join(f"{pid} 0 R" for pid in page_ids)
+    objects.append(f"2 0 obj\n<< /Type /Pages /Kids [{kids}] /Count {num_pages} >>\nendobj\n".encode("latin-1"))
+    objects.append(b"3 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n")
+    objects.append(b"4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\nendobj\n")
+
+    for idx, page_chunk in enumerate(pages_lines):
+        page_obj_id = 5 + 2 * idx
+        content_obj_id = 6 + 2 * idx
+        stream_cmds = ["BT", "/F1 10 Tf"]
+        y = 755
+        for text_line, is_heading in page_chunk:
+            font = "/F2 11 Tf" if is_heading else "/F1 9.5 Tf"
+            stream_cmds.append(font)
+            stream_cmds.append(f"1 0 0 1 46 {y} Tm ({_escape_pdf_text(text_line)}) Tj")
+            y -= 15
+        stream_cmds.append(f"/F1 8 Tf 1 0 0 1 46 28 Tm (Page {idx + 1} of {num_pages} | Synthetic World Evidence Only) Tj")
+        stream_cmds.append("ET")
+        stream_bytes = "\n".join(stream_cmds).encode("latin-1")
+
+        objects.append(
+            f"{page_obj_id} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] "
+            f"/Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents {content_obj_id} 0 R >>\nendobj\n".encode("latin-1")
+        )
+        objects.append(
+            f"{content_obj_id} 0 obj\n<< /Length {len(stream_bytes)} >>\nstream\n".encode("latin-1")
+            + stream_bytes
+            + b"\nendstream\nendobj\n"
+        )
+
+    pdf_parts = [b"%PDF-1.4\n"]
+    offsets = [0]
+    current_offset = len(pdf_parts[0])
+    for obj in objects:
+        offsets.append(current_offset)
+        pdf_parts.append(obj)
+        current_offset += len(obj)
+
+    xref_offset = current_offset
+    xref_lines = [f"xref\n0 {len(offsets)}\n", "0000000000 65535 f \n"]
+    for off in offsets[1:]:
+        xref_lines.append(f"{off:010d} 00000 n \n")
+    trailer = (
+        f"trailer\n<< /Size {len(offsets)} /Root 1 0 R >>\n"
+        f"startxref\n{xref_offset}\n%%EOF\n"
+    )
+    pdf_parts.append("".join(xref_lines).encode("latin-1"))
+    pdf_parts.append(trailer.encode("latin-1"))
+    return b"".join(pdf_parts)
+
+
+def _render_case_file_pdf_bytes(case_file: CaseFileResponse) -> bytes:
+    lines: List[Tuple[str, bool]] = []
+
+    def add_heading(title: str) -> None:
+        lines.append(("", False))
+        lines.append((title, True))
+
+    def add_wrapped(text: str, prefix: str = "") -> None:
+        for wrapped in textwrap.wrap(text, width=88) or [""]:
+            lines.append((f"{prefix}{wrapped}", False))
+
+    ov = case_file.overview
+    lines.append((f"SCAM INTELLIGENCE CASE FILE: {ov.case_id}", True))
+    add_wrapped("Synthetic Cybercrime Environment Report - Infrastructure Only (Never Individuals)")
+    add_wrapped(f"Seed Indicator: {ov.seed_indicator} ({ov.seed_category.value})")
+    add_wrapped(f"Generated: {ov.generated_at} | Investigation ID: {ov.investigation_id}")
+
+    add_heading("A. EXECUTIVE SUMMARY")
+    add_wrapped(case_file.executive_summary)
+
+    add_heading("B. INVESTIGATION OVERVIEW")
+    add_wrapped(f"Total Discovered Indicators: {ov.total_discovered_indicators}")
+    add_wrapped(f"Total Discovered Relationships: {ov.total_discovered_relationships}")
+    add_wrapped(f"Categories: {', '.join(ov.infrastructure_categories)}")
+
+    add_heading("C. EVIDENCE AND INDICATOR TABLE")
+    for row in case_file.evidence_table:
+        tag = "WEAK CONTEXT" if row.is_weak_context else "STRONG"
+        add_wrapped(f"[{row.confidence_level.value} | {tag}] {row.indicator_value} ({row.relationship_summary})")
+        add_wrapped(f"  Evidence: {row.supporting_evidence}")
+
+    add_heading("D. INFRASTRUCTURE RELATIONSHIP ANALYSIS")
+    for item in case_file.relationship_analysis:
+        add_wrapped(f"- {item}")
+
+    add_heading("E. INVESTIGATION GRAPH SUMMARY")
+    add_wrapped(
+        f"Graph contains {len(case_file.graph_snapshot.nodes)} nodes and "
+        f"{len(case_file.graph_snapshot.edges)} edges."
+    )
+
+    add_heading("F. CHRONOLOGICAL TIMELINE")
+    if case_file.timeline:
+        for evt in case_file.timeline:
+            add_wrapped(f"{evt.date} [{evt.source_record_id}]: {evt.event_description}")
+    else:
+        add_wrapped("No dated events available in dataset.")
+
+    add_heading("G. RECOMMENDED ACTIONS")
+    for act in case_file.recommended_actions:
+        add_wrapped(f"[{act.priority}] {act.title} -> {act.recipient}")
+        add_wrapped(f"  Rationale: {act.rationale}")
+        add_wrapped(f"  Indicators: {', '.join(act.supporting_indicators)}")
+
+    add_heading("H. EVIDENCE LIMITATIONS AND CONFIDENCE")
+    for item in case_file.limitations_and_confidence.weak_evidence_summary:
+        add_wrapped(f"- Weak Context: {item}")
+    for item in case_file.limitations_and_confidence.unverified_items:
+        add_wrapped(f"- Unverified: {item}")
+    for item in case_file.limitations_and_confidence.cannot_conclude:
+        add_wrapped(f"- Boundary: {item}")
+
+    return _build_minimal_pdf(lines)
+
+
 @app.post("/api/case-file", response_model=CaseFileResponse)
 def generate_case_file(payload: CaseFileRequest) -> CaseFileResponse:
     inv = payload.investigation_result
@@ -517,7 +661,7 @@ def generate_case_file(payload: CaseFileRequest) -> CaseFileResponse:
             )
         )
 
-    return CaseFileResponse(
+    case_resp = CaseFileResponse(
         overview=CaseFileOverview(
             case_id=f"CASE-{inv.investigation_id.replace('INV-', '')}",
             investigation_id=inv.investigation_id,
@@ -555,3 +699,42 @@ def generate_case_file(payload: CaseFileRequest) -> CaseFileResponse:
             ],
         ),
     )
+    _CASE_CACHE[case_resp.overview.case_id] = case_resp
+    return case_resp
+
+
+@app.post("/api/case-file/export/json")
+def export_case_file_json(case_file: CaseFileResponse) -> Response:
+    case_id = case_file.overview.case_id
+    return Response(
+        content=case_file.model_dump_json(indent=2),
+        media_type="application/json",
+        headers={"Content-Disposition": f'attachment; filename="{case_id}.json"'},
+    )
+
+
+@app.post("/api/case-file/export/pdf")
+def export_case_file_pdf(case_file: CaseFileResponse) -> Response:
+    case_id = case_file.overview.case_id
+    pdf_bytes = _render_case_file_pdf_bytes(case_file)
+    return Response(
+        content=pdf_bytes,
+        media_type="application/pdf",
+        headers={"Content-Disposition": f'attachment; filename="{case_id}.pdf"'},
+    )
+
+
+@app.get("/api/case-file/{case_id}/export/json")
+def download_cached_case_json(case_id: str) -> Response:
+    cached = _CASE_CACHE.get(case_id)
+    if not cached:
+        raise HTTPException(status_code=404, detail=f"Case file '{case_id}' not found.")
+    return export_case_file_json(cached)
+
+
+@app.get("/api/case-file/{case_id}/export/pdf")
+def download_cached_case_pdf(case_id: str) -> Response:
+    cached = _CASE_CACHE.get(case_id)
+    if not cached:
+        raise HTTPException(status_code=404, detail=f"Case file '{case_id}' not found.")
+    return export_case_file_pdf(cached)

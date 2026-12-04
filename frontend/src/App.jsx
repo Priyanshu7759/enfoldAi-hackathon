@@ -70,6 +70,28 @@ export default function App() {
     }
   };
 
+  const handleQuickGenerateFromSeed = async (seed) => {
+    setError('');
+    setIsLoading(true);
+    try {
+      const invRes = await investigateIndicator({
+        indicator: seed.value,
+        indicator_type: seed.type,
+        max_depth: 4,
+        include_weak_context: true,
+      });
+      setInvestigation(invRes.data);
+      setApiMode(invRes.mode);
+      const caseRes = await generateCaseFile(invRes.data);
+      setCaseFile(caseRes.data);
+      setActivePage('case-file');
+    } catch (err) {
+      setError(err.message || 'Failed to generate case file.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   const handleInspectIndicator = (indicatorId) => {
     setSelectedIndicatorId(indicatorId);
     setActivePage('dataset');
@@ -110,7 +132,10 @@ export default function App() {
           caseFile={caseFile}
           investigation={investigation}
           onGenerateCaseFile={handleGenerateCaseFile}
+          onQuickGenerateFromSeed={handleQuickGenerateFromSeed}
           onBackToGraph={() => setActivePage('investigation')}
+          onStartNewSearch={() => setActivePage('dashboard')}
+          isLoading={isLoading}
         />
       )}
 

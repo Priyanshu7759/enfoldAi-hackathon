@@ -8,11 +8,19 @@
   }
 }
 
-/* Print styles so Case File screen prints cleanly as fallback PDF */
+/* Print styles so Case File screen prints cleanly as paper/PDF */
 @media print {
   body {
     background: #ffffff !important;
     color: #0f172a !important;
+  }
+  section,
+  div {
+    background-color: transparent !important;
+    background-image: none !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: none !important;
   }
   .no-print {
     display: none !important;

@@ -92,12 +92,34 @@ export default function Layout({
       <div className="flex-1 flex flex-col min-w-0">
         {/* Topbar */}
         <header className="no-print h-14 px-6 border-b border-slate-800 bg-slate-900/50 backdrop-blur flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2 text-xs text-slate-400 truncate">
-            <span className="font-medium text-slate-200">
+          <div className="flex items-center gap-3 text-xs text-slate-400 truncate">
+            <div className="hidden md:flex items-center gap-1.5">
+              {[
+                { id: 'dashboard', step: '1. Seed Hub' },
+                { id: 'investigation', step: '2. Pivot Graph' },
+                { id: 'case-file', step: '3. Case File' },
+              ].map((crumb, idx) => (
+                <React.Fragment key={crumb.id}>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate(crumb.id)}
+                    className={`px-2 py-0.5 rounded transition-colors ${
+                      activePage === crumb.id
+                        ? 'bg-sky-500/15 text-sky-300 font-medium'
+                        : 'text-slate-400 hover:text-slate-200'
+                    }`}
+                  >
+                    {crumb.step}
+                  </button>
+                  {idx < 2 && <span className="text-slate-600">→</span>}
+                </React.Fragment>
+              ))}
+            </div>
+            <span className="md:hidden font-medium text-slate-200">
               {NAV_ITEMS.find((n) => n.id === activePage)?.label}
             </span>
-            <span className="hidden sm:inline text-slate-600">•</span>
-            <span className="hidden sm:inline text-slate-400">
+            <span className="hidden xl:inline text-slate-600">•</span>
+            <span className="hidden xl:inline text-slate-400">
               {health
                 ? `${health.total_indicators} indicators / ${health.total_relationships} relationships indexed`
                 : 'Loading dataset status...'}
