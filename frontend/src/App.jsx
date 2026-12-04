@@ -1,0 +1,114 @@
+import React, { useEffect, useState } from 'react';
+import Layout from './components/Layout';
+import CaseFilePage from './pages/CaseFilePage';
+import DashboardPage from './pages/DashboardPage';
+import DatasetOverviewPage from './pages/DatasetOverviewPage';
+import InvestigationPage from './pages/InvestigationPage';
+import {
+  fetchHealth,
+  fetchSuggestions,
+  generateCaseFile,
+  investigateIndicator,
+} from './services/api';
+
+export default function App() {
+  const [activePage, setActivePage] = useState('dashboard');
+  const [apiMode, setApiMode] = useState('sample');
+  const [health, setHealth] = useState(null);
+  const [suggestions, setSuggestions] = useState([]);
+  const [investigation, setInvestigation] = useState(null);
+  const [caseFile, setCaseFile] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    let mounted = true;
+    async function init() {
+      const [healthRes, suggRes] = await Promise.all([
+        fetchHealth(),
+        fetchSuggestions(),
+      ]);
+      if (!mounted) return;
+      setHealth(healthRes.data);
+      setApiMode(healthRes.mode);
+      setSuggestions(suggRes.data || []);
+    }
+    init();
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  const handleInvestigate = async (payload) => {
+    setError('');
+    setIsLoading(true);
+    try {
+      const res = await investigateIndicator(payload);
+      setInvestigation(res.data);
+      setCaseFile(null);
+      setApiMode(res.mode);
+      setActivePage('investigation');
+    } catch (err) {
+      setError(err.message || 'Investigation failed.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleGenerateCaseFile = async (invResult) => {
+    setError('');
+    setIsLoading(true);
+    try {
+      const res = await generateCaseFile(invResult);
+      setCaseFile(res.data);
+      setActivePage('case-file');
+    } catch (err) {
+      setError(err.message || 'Failed to generate case file.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <Layout
+      activePage={activePage}
+      onNavigate={setActivePage}
+      apiMode={apiMode}
+      health={health}
+      hasInvestigation={Boolean(investigation)}
+      hasCaseFile={Boolean(caseFile)}
+    >
+      {activePage === 'dashboard' && (
+        <DashboardPage
+          health={health}
+          suggestions={suggestions}
+          onInvestigate={handleInvestigate}
+          isLoading={isLoading}
+          error={error}
+        />
+      )}
+
+      {activePage === 'investigation' && (
+        <InvestigationPage
+          investigation={investigation}
+          onInvestigate={handleInvestigate}
+          onGenerateCaseFile={handleGenerateCaseFile}
+          isLoading={isLoading}
+        />
+      )}
+
+      {activePage === 'case-file' && (
+        <CaseFilePage
+          caseFile={caseFile}
+          investigation={investigation}
+          onGenerateCaseFile={handleGenerateCaseFile}
+          onBackToGraph={() => setActivePage('investigation')}
+        />
+      )}
+
+      {activePage === 'dataset' && (
+        <DatasetOverviewPage onInvestigate={handleInvestigate} />
+      )}
+    </Layout>
+  );
+}
