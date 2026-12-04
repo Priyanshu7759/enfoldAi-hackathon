@@ -102,7 +102,7 @@ cd ..
 *(If `npm ci` is unavailable in your environment, `npm install` installs the exact dependencies from `frontend/package-lock.json`.)*
 
 ### 4. Environment Configuration & Dataset Setup
-- **Environment Variables**: No `.env` file or secret API keys are required. The Vite dev server (`frontend/vite.config.js`) automatically proxies `/api/*` requests to `http://127.0.0.1:8000`, and FastAPI CORS permits `localhost:5173`, `127.0.0.1:5173`, `localhost:4173`, and `127.0.0.1:4173`.
+- **Environment Variables**: No `.env` file or secret API keys are required for local use. The Vite dev server (`frontend/vite.config.js`) automatically proxies `/api/*` requests to `http://127.0.0.1:8000`, and FastAPI CORS permits `localhost:5173`, `127.0.0.1:5173`, `localhost:4173`, and `127.0.0.1:4173`. For production deployments, optional `ALLOWED_ORIGINS` (comma-separated URLs) and `SERVE_FRONTEND=1` are supported — see [`docs/deployment.md`](docs/deployment.md).
 - **Dataset**: The synthetic dataset (`data/world.json` with `432` indicators, `data/relationships.json` with `571` relationships) and isolated ground truth (`evaluation/answer_key.json`) are already committed. To deterministically regenerate them with seed `42`:
   ```bash
   python -m backend.generator.world_generator
@@ -112,12 +112,20 @@ cd ..
 
 ## E. Execution
 
-### Option 1: Single-Command Startup (Linux / macOS / Git Bash)
+### Option 1: Single-Command Startup
+**Linux / macOS / Git Bash:**
 ```bash
 ./run.sh
 ```
+**Windows (PowerShell):**
+```powershell
+.\run.ps1
+```
 
-### Option 2: Two-Terminal Startup (Windows PowerShell / Any OS)
+### Option 2: Production Deployment (Docker / VPS / Render + Vercel)
+See [`docs/deployment.md`](docs/deployment.md) for `Dockerfile`, `render.yaml`, and Nginx setup instructions.
+
+### Option 3: Two-Terminal Startup (Manual)
 **Terminal 1 — Start FastAPI Backend (`http://127.0.0.1:8000`):**
 ```bash
 uvicorn backend.main:app --host 127.0.0.1 --port 8000 --reload

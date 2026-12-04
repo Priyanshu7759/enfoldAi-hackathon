@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import time
 from datetime import datetime, timezone
@@ -70,14 +71,24 @@ app = FastAPI(
     description="Integrated Pivot Engine (Part A) and Automated Case File Generator (Part C).",
 )
 
+_DEFAULT_CORS_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:4173",
+    "http://127.0.0.1:4173",
+]
+_EXTRA_CORS_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv("ALLOWED_ORIGINS", "").split(",")
+    if origin.strip()
+]
+_CORS_ORIGINS = _DEFAULT_CORS_ORIGINS + [
+    origin for origin in _EXTRA_CORS_ORIGINS if origin not in _DEFAULT_CORS_ORIGINS
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-        "http://localhost:4173",
-        "http://127.0.0.1:4173",
-    ],
+    allow_origins=_CORS_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -640,3 +651,12 @@ def export_posted_case_pdf_integrated(case_payload: Dict[str, Any] = Body(...)) 
 
 
 app.include_router(case_file_router)
+
+_FRONTEND_DIST = BASE_DIR / "frontend" / "dist"
+if (
+    os.getenv("SERVE_FRONTEND", "").strip().lower() in ("1", "true", "yes")
+    and _FRONTEND_DIST.is_dir()
+):
+    from fastapi.staticfiles import StaticFiles
+
+    app.mount("/", StaticFiles(directory=str(_FRONTEND_DIST), html=True), name="frontend")
