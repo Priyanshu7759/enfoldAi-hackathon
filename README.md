@@ -6,6 +6,12 @@ An explainable, synthetic cyber-threat intelligence platform that accepts a sing
 
 > **Safety & Synthetic World Notice:** All data in this repository is 100% fictional — using `.example` domains, RFC 5737 documentation IP ranges (`192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`), nonfunctional `+91-0000000xxx` phone placeholders, and synthetic `@upi.example` payment handles. The platform performs zero live internet lookups and never identifies or profiles individuals.
 
+### Live Deployment
+- **Web Application (Vercel)**: https://scam-intelligence-platform-eight.vercel.app/
+- **Backend API (Render)**: https://scam-intelligence-platform-2xh4.onrender.com
+- **API Health Check**: https://scam-intelligence-platform-2xh4.onrender.com/api/health
+- **Interactive API Docs (Swagger UI)**: https://scam-intelligence-platform-2xh4.onrender.com/docs
+
 ---
 
 ## A. Project Overview

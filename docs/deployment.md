@@ -1,5 +1,11 @@
 # Deployment Guide
 
+## Live Production Deployments
+- **Frontend (Vercel)**: https://scam-intelligence-platform-eight.vercel.app/
+- **Backend API (Render)**: https://scam-intelligence-platform-2xh4.onrender.com
+- **Health Check**: https://scam-intelligence-platform-2xh4.onrender.com/api/health
+- **OpenAPI / Swagger**: https://scam-intelligence-platform-2xh4.onrender.com/docs
+
 ## Production Runtime Notes
 
 1. **Single-Worker Requirement (`--workers 1`)**: Investigation and case-file caches (`_INVESTIGATION_CACHE`, `_LOCAL_CASE_CACHE`, `_CASE_CACHE`) reside in FastAPI process memory. Run Uvicorn with `--workers 1` so follow-up `/api/case-file` and `/api/case-file/export/*` calls hit the same worker.
