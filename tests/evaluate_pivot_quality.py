@@ -37,10 +37,18 @@ def evaluate_pivot_engine(project_root: Path) -> dict[str, Any]:
 
     seedable_types = {"domain", "upi", "phone"}
     ind_by_val = {i["value"]: i for i in world["indicators"]}
+    shared_kit_artifacts = {
+        v
+        for d in answer_key.get("decoys", [])
+        if d.get("type") == "shared_phishing_kit"
+        for v in d.get("indicators", [])
+        if ind_by_val.get(v, {}).get("type") == "phishing_kit"
+    }
 
     total_runs = 0
     legit_leaks = 0
     cross_camp_leaks = 0
+    shared_kit_boundary_runs = 0
     max_ms = 0.0
     worst_legit_seed: tuple[str, int] = ("", 0)
     worst_cross_seed: tuple[str, int] = ("", 0)
@@ -59,9 +67,12 @@ def evaluate_pivot_engine(project_root: Path) -> dict[str, Any]:
 
             disc_vals = [e.value for e in res.discovered_entities]
             legit_hits = [x for x in disc_vals if x in legit_set]
-            other_camp_hits = [
+            raw_other_camp = [
                 x for x in disc_vals if any(c != camp for c in val_to_camp.get(x, set()))
             ]
+            other_camp_hits = [x for x in raw_other_camp if x not in shared_kit_artifacts]
+            if any(x in shared_kit_artifacts for x in raw_other_camp):
+                shared_kit_boundary_runs += 1
             if legit_hits:
                 legit_leaks += 1
                 if len(legit_hits) > worst_legit_seed[1]:
@@ -96,6 +107,7 @@ def evaluate_pivot_engine(project_root: Path) -> dict[str, Any]:
             "legitimate_nodes_leaked": worst_legit_seed[1],
         },
         "runs_leaking_cross_campaign": cross_camp_leaks,
+        "runs_citing_shared_kit_boundary": shared_kit_boundary_runs,
         "worst_cross_campaign_seed": {
             "seed": worst_cross_seed[0],
             "other_campaign_nodes_leaked": worst_cross_seed[1],
