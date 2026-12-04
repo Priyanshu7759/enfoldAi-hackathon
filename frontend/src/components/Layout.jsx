@@ -10,9 +10,9 @@ import {
 
 const NAV_ITEMS = [
   { id: 'dashboard', label: 'Investigation Hub', icon: LayoutDashboard },
+  { id: 'dataset', label: 'Sample Indicators', icon: Database },
   { id: 'investigation', label: 'Pivot Graph & Analysis', icon: GitBranch },
   { id: 'case-file', label: 'Automated Case File', icon: FileText },
-  { id: 'dataset', label: 'Sample World & API', icon: Database },
 ];
 
 export default function Layout({

@@ -1,6 +1,7 @@
 import {
   generateSampleCaseFile,
   getSampleHealth,
+  getSampleIndicatorDetails,
   getSampleSuggestions,
   getSampleWorldOverview,
   runSampleInvestigation,
@@ -82,6 +83,10 @@ export async function generateCaseFile(investigationResult) {
 
 export function getWorldOverviewLocal() {
   return getSampleWorldOverview();
+}
+
+export function getIndicatorDetailsLocal(idOrValue) {
+  return getSampleIndicatorDetails(idOrValue);
 }
 
 export function downloadCaseFileJson(caseFile) {

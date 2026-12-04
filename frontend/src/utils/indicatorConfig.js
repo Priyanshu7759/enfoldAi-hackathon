@@ -119,3 +119,35 @@ export function formatRelationshipLabel(relType) {
     .replace(/_/g, ' ')
     .replace(/\b\w/g, (c) => c.toUpperCase());
 }
+
+export function normalizeIndicatorType(rawType) {
+  const val = String(rawType || 'domain').toLowerCase();
+  if (val === 'phone_number') return 'phone';
+  return val;
+}
+
+export function normalizeConfidenceLevel(rawLevel) {
+  const val = String(rawLevel || 'Low').toLowerCase().replace(/\s+/g, '_');
+  if (val === 'high') return 'High';
+  if (val === 'medium') return 'Medium';
+  if (val === 'very_low') return 'Very Low';
+  return 'Low';
+}
+
+export function defaultConfidenceScore(level) {
+  switch (normalizeConfidenceLevel(level)) {
+    case 'High':
+      return 0.92;
+    case 'Medium':
+      return 0.65;
+    case 'Very Low':
+      return 0.15;
+    default:
+      return 0.3;
+  }
+}
+
+export function formatDatasetDate(value) {
+  if (!value) return 'Date not available in dataset';
+  return String(value);
+}

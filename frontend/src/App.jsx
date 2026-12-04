@@ -18,6 +18,7 @@ export default function App() {
   const [suggestions, setSuggestions] = useState([]);
   const [investigation, setInvestigation] = useState(null);
   const [caseFile, setCaseFile] = useState(null);
+  const [selectedIndicatorId, setSelectedIndicatorId] = useState('IND-001');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -69,6 +70,11 @@ export default function App() {
     }
   };
 
+  const handleInspectIndicator = (indicatorId) => {
+    setSelectedIndicatorId(indicatorId);
+    setActivePage('dataset');
+  };
+
   return (
     <Layout
       activePage={activePage}
@@ -83,6 +89,7 @@ export default function App() {
           health={health}
           suggestions={suggestions}
           onInvestigate={handleInvestigate}
+          onInspectIndicator={handleInspectIndicator}
           isLoading={isLoading}
           error={error}
         />
@@ -107,7 +114,11 @@ export default function App() {
       )}
 
       {activePage === 'dataset' && (
-        <DatasetOverviewPage onInvestigate={handleInvestigate} />
+        <DatasetOverviewPage
+          selectedIndicatorId={selectedIndicatorId}
+          onSelectIndicatorId={setSelectedIndicatorId}
+          onInvestigate={handleInvestigate}
+        />
       )}
     </Layout>
   );
