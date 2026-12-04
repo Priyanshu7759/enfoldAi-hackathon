@@ -1,0 +1,17 @@
+.git
+.venv
+venv
+.pytest_cache
+__pycache__
+backend
+evaluation
+docs
+tests
+frontend/node_modules
+frontend/dist
+RELEASE_NOTES.md
+README.md
+Dockerfile
+render.yaml
+run.sh
+run.ps1
