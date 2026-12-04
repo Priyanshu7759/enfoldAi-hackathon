@@ -1,0 +1,15 @@
+# Core Web Framework & Validation
+fastapi>=0.115.0
+uvicorn[standard]>=0.34.0
+pydantic>=2.10.0
+
+# Graph Processing & Pivot Engine
+networkx>=3.4.0
+
+# Case File PDF & Graph Image Export
+reportlab>=4.2.5
+matplotlib>=3.10.0
+
+# Testing & Schema Verification
+pytest>=8.3.0
+httpx>=0.28.0

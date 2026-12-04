@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-04T12:00:00Z",
+  "warning": "GROUND TRUTH EVALUATION ONLY. Never access from operational investigation or report modules.",
+  "campaigns": [
+    {
+      "campaign_id": "CAMP-ECHALLAN-01",
+      "name": "Fake E-Challan Traffic Fine Network",
+      "scam_category": "fake_echallan",
+      "description": "Impersonates traffic fine portals using CERT-101, TRACK-501, and synthetic UPI IDs.",
+      "indicator_ids": [
+        "IND-DOM-001",
+        "IND-DOM-002",
+        "IND-DOM-003",
+        "IND-CERT-001",
+        "IND-TRACK-001",
+        "IND-UPI-001",
+        "IND-UPI-002",
+        "IND-PHN-001",
+        "IND-EML-001",
+        "IND-IP-001",
+        "IND-KIT-001"
+      ]
+    },
+    {
+      "campaign_id": "CAMP-KYC-02",
+      "name": "Fake Bank KYC Suspension Network",
+      "scam_category": "fake_bank_kyc",
+      "description": "Impersonates bank KYC verification portals sharing CERT-202, kycverify@upi.example, and KIT-ALPHA (cross-campaign decoy).",
+      "indicator_ids": [
+        "IND-DOM-004",
+        "IND-DOM-005",
+        "IND-CERT-002",
+        "IND-TRACK-002",
+        "IND-KIT-002",
+        "IND-UPI-003",
+        "IND-PHN-002",
+        "IND-EML-002",
+        "IND-IP-002",
+        "IND-KIT-001"
+      ]
+    },
+    {
+      "campaign_id": "CAMP-COURIER-03",
+      "name": "Fake Parcel Redelivery Fee Network",
+      "scam_category": "fake_courier",
+      "description": "Impersonates courier redelivery portals using CERT-303, KIT-BETA, and parceldesk@upi.example.",
+      "indicator_ids": [
+        "IND-DOM-006",
+        "IND-DOM-007",
+        "IND-CERT-003",
+        "IND-TRACK-003",
+        "IND-KIT-003",
+        "IND-UPI-004",
+        "IND-PHN-003",
+        "IND-EML-003",
+        "IND-IP-003"
+      ]
+    }
+  ],
+  "indicator_truth": {
+    "IND-DOM-001": {"value": "echallan-pay.example", "classification": "scam_campaign", "campaign_id": "CAMP-ECHALLAN-01", "decoy_type": "none", "notes": "Primary e-challan seed domain"},
+    "IND-DOM-002": {"value": "parivahan-fine-portal.example", "classification": "scam_campaign", "campaign_id": "CAMP-ECHALLAN-01", "decoy_type": "none", "notes": "Linked via CERT-101 and trafficfine@upi.example"},
+    "IND-DOM-003": {"value": "traffic-notice-pay.example", "classification": "scam_campaign", "campaign_id": "CAMP-ECHALLAN-01", "decoy_type": "none", "notes": "Linked via TRACK-501, +91-0000000101, and KIT-ALPHA"},
+    "IND-DOM-004": {"value": "fast-kyc-update.example", "classification": "scam_campaign", "campaign_id": "CAMP-KYC-02", "decoy_type": "none", "notes": "Primary KYC seed domain"},
+    "IND-DOM-005": {"value": "sbi-kyc-verify.example", "classification": "scam_campaign", "campaign_id": "CAMP-KYC-02", "decoy_type": "none", "notes": "Linked via CERT-202 and kycverify@upi.example"},
+    "IND-DOM-006": {"value": "indiapost-reschedule.example", "classification": "scam_campaign", "campaign_id": "CAMP-COURIER-03", "decoy_type": "none", "notes": "Primary courier seed domain"},
+    "IND-DOM-007": {"value": "parcel-redelivery-fee.example", "classification": "scam_campaign", "campaign_id": "CAMP-COURIER-03", "decoy_type": "none", "notes": "Linked via CERT-303, KIT-BETA, and parceldesk@upi.example"},
+    "IND-DOM-008": {"value": "citywater-bill.example", "classification": "legitimate_decoy", "campaign_id": null, "decoy_type": "shared_hosting", "notes": "Legitimate municipal site sharing IP 192.0.2.10 (Decoy 1)"},
+    "IND-DOM-009": {"value": "local-library-portal.example", "classification": "legitimate_decoy", "campaign_id": null, "decoy_type": "shared_hosting", "notes": "Legitimate library site sharing IP 192.0.2.10 (Decoy 1)"},
+    "IND-DOM-010": {"value": "college-results.example", "classification": "legitimate_decoy", "campaign_id": null, "decoy_type": "shared_infrastructure_provider", "notes": "Legitimate university site using same hosting provider & common CDN (Decoy 3)"},
+    "IND-IP-001": {"value": "192.0.2.10", "classification": "shared_infrastructure", "campaign_id": null, "decoy_type": "shared_hosting", "notes": "Shared VPS hosting both Campaign 1 and legitimate sites (Decoy 1)"},
+    "IND-IP-002": {"value": "198.51.100.20", "classification": "scam_campaign", "campaign_id": "CAMP-KYC-02", "decoy_type": "none", "notes": "Hosting IP for Campaign 2"},
+    "IND-IP-003": {"value": "203.0.113.30", "classification": "scam_campaign", "campaign_id": "CAMP-COURIER-03", "decoy_type": "none", "notes": "Hosting IP for Campaign 3"},
+    "IND-IP-004": {"value": "203.0.113.99", "classification": "legitimate_decoy", "campaign_id": null, "decoy_type": "shared_infrastructure_provider", "notes": "Legitimate IP under shared provider AS64512"},
+    "IND-UPI-001": {"value": "trafficfine@upi.example", "classification": "scam_campaign", "campaign_id": "CAMP-ECHALLAN-01", "decoy_type": "none", "notes": "Campaign 1 payment VPA"},
+    "IND-UPI-002": {"value": "echallandesk@upi.example", "classification": "scam_campaign", "campaign_id": "CAMP-ECHALLAN-01", "decoy_type": "none", "notes": "Campaign 1 secondary payment VPA"},
+    "IND-UPI-003": {"value": "kycverify@upi.example", "classification": "scam_campaign", "campaign_id": "CAMP-KYC-02", "decoy_type": "none", "notes": "Campaign 2 payment VPA"},
+    "IND-UPI-004": {"value": "parceldesk@upi.example", "classification": "scam_campaign", "campaign_id": "CAMP-COURIER-03", "decoy_type": "none", "notes": "Campaign 3 payment VPA"},
+    "IND-PHN-001": {"value": "+91-0000000101", "classification": "scam_campaign", "campaign_id": "CAMP-ECHALLAN-01", "decoy_type": "none", "notes": "Campaign 1 helpline placeholder"},
+    "IND-PHN-002": {"value": "+91-0000000202", "classification": "scam_campaign", "campaign_id": "CAMP-KYC-02", "decoy_type": "none", "notes": "Campaign 2 helpline placeholder"},
+    "IND-PHN-003": {"value": "+91-0000000303", "classification": "scam_campaign", "campaign_id": "CAMP-COURIER-03", "decoy_type": "none", "notes": "Campaign 3 helpline placeholder"},
+    "IND-CERT-001": {"value": "CERT-101", "classification": "scam_campaign", "campaign_id": "CAMP-ECHALLAN-01", "decoy_type": "none", "notes": "Campaign 1 shared TLS cert"},
+    "IND-CERT-002": {"value": "CERT-202", "classification": "scam_campaign", "campaign_id": "CAMP-KYC-02", "decoy_type": "none", "notes": "Campaign 2 shared TLS cert"},
+    "IND-CERT-003": {"value": "CERT-303", "classification": "scam_campaign", "campaign_id": "CAMP-COURIER-03", "decoy_type": "none", "notes": "Campaign 3 shared TLS cert"},
+    "IND-TRACK-001": {"value": "TRACK-501", "classification": "scam_campaign", "campaign_id": "CAMP-ECHALLAN-01", "decoy_type": "none", "notes": "Campaign 1 analytics tag"},
+    "IND-TRACK-002": {"value": "TRACK-602", "classification": "scam_campaign", "campaign_id": "CAMP-KYC-02", "decoy_type": "none", "notes": "Campaign 2 analytics tag"},
+    "IND-TRACK-003": {"value": "TRACK-703", "classification": "scam_campaign", "campaign_id": "CAMP-COURIER-03", "decoy_type": "none", "notes": "Campaign 3 analytics tag"},
+    "IND-TRACK-004": {"value": "TRACK-COMMON-CDN", "classification": "shared_infrastructure", "campaign_id": null, "decoy_type": "common_tracking_service", "notes": "Public CDN tag shared by scam & legitimate domains (Decoy 3)"},
+    "IND-KIT-001": {"value": "KIT-ALPHA", "classification": "shared_infrastructure", "campaign_id": null, "decoy_type": "shared_phishing_kit", "notes": "Reused across CAMP-ECHALLAN-01 and CAMP-KYC-02 as Decoy 2"},
+    "IND-KIT-002": {"value": "KIT-KYC-PRO", "classification": "scam_campaign", "campaign_id": "CAMP-KYC-02", "decoy_type": "none", "notes": "Campaign 2 phishing kit"},
+    "IND-KIT-003": {"value": "KIT-BETA", "classification": "scam_campaign", "campaign_id": "CAMP-COURIER-03", "decoy_type": "none", "notes": "Campaign 3 phishing kit"},
+    "IND-EML-001": {"value": "help@echallan-pay.example", "classification": "scam_campaign", "campaign_id": "CAMP-ECHALLAN-01", "decoy_type": "none", "notes": "Campaign 1 support email"},
+    "IND-EML-002": {"value": "support@fast-kyc-update.example", "classification": "scam_campaign", "campaign_id": "CAMP-KYC-02", "decoy_type": "none", "notes": "Campaign 2 support email"},
+    "IND-EML-003": {"value": "alerts@indiapost-reschedule.example", "classification": "scam_campaign", "campaign_id": "CAMP-COURIER-03", "decoy_type": "none", "notes": "Campaign 3 notification email"},
+    "IND-PROV-001": {"value": "AS64512-BHARATCLOUD-EXAMPLE", "classification": "shared_infrastructure", "campaign_id": null, "decoy_type": "shared_infrastructure_provider", "notes": "Shared synthetic ASN/provider across campaigns and legitimate infra (Decoy 3)"}
+  }
+}

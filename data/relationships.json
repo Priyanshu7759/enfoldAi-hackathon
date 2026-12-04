@@ -1,0 +1,727 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-04T12:00:00Z",
+  "relationship_count": 45,
+  "relationships": [
+    {
+      "id": "REL-001",
+      "source_id": "IND-DOM-001",
+      "target_id": "IND-CERT-001",
+      "relationship_type": "USES_CERTIFICATE",
+      "confidence_level": "high",
+      "confidence_score": 0.90,
+      "pivot_eligible": true,
+      "observed_at": "2026-11-18T09:20:00Z",
+      "evidence": {
+        "summary": "echallan-pay.example serves TLS certificate fingerprint CERT-101.",
+        "observation_source": "synthetic_tls_handshake_log",
+        "artifact_ref": "tls/echallan-pay.example/cert-101.json",
+        "matching_attribute": "fingerprint_id=CERT-101"
+      }
+    },
+    {
+      "id": "REL-002",
+      "source_id": "IND-DOM-002",
+      "target_id": "IND-CERT-001",
+      "relationship_type": "USES_CERTIFICATE",
+      "confidence_level": "high",
+      "confidence_score": 0.90,
+      "pivot_eligible": true,
+      "observed_at": "2026-11-20T11:35:00Z",
+      "evidence": {
+        "summary": "parivahan-fine-portal.example serves exact same TLS certificate fingerprint CERT-101.",
+        "observation_source": "synthetic_tls_handshake_log",
+        "artifact_ref": "tls/parivahan-fine-portal.example/cert-101.json",
+        "matching_attribute": "fingerprint_id=CERT-101"
+      }
+    },
+    {
+      "id": "REL-003",
+      "source_id": "IND-DOM-001",
+      "target_id": "IND-KIT-001",
+      "relationship_type": "USES_PHISHING_KIT",
+      "confidence_level": "high",
+      "confidence_score": 0.85,
+      "pivot_eligible": true,
+      "observed_at": "2026-11-18T09:25:00Z",
+      "evidence": {
+        "summary": "echallan-pay.example uses web template signature KIT-ALPHA (SYNTH-KIT-ALPHA-V2).",
+        "observation_source": "synthetic_dom_snapshot",
+        "artifact_ref": "html/echallan-pay.example/kit-alpha.json",
+        "matching_attribute": "template_hash=SYNTH-KIT-ALPHA-V2"
+      }
+    },
+    {
+      "id": "REL-004",
+      "source_id": "IND-DOM-003",
+      "target_id": "IND-KIT-001",
+      "relationship_type": "USES_PHISHING_KIT",
+      "confidence_level": "high",
+      "confidence_score": 0.85,
+      "pivot_eligible": true,
+      "observed_at": "2026-11-22T14:15:00Z",
+      "evidence": {
+        "summary": "traffic-notice-pay.example matches template signature KIT-ALPHA.",
+        "observation_source": "synthetic_dom_snapshot",
+        "artifact_ref": "html/traffic-notice-pay.example/kit-alpha.json",
+        "matching_attribute": "template_hash=SYNTH-KIT-ALPHA-V2"
+      }
+    },
+    {
+      "id": "REL-005",
+      "source_id": "IND-DOM-002",
+      "target_id": "IND-TRACK-001",
+      "relationship_type": "CONTAINS_TRACKING_ID",
+      "confidence_level": "high",
+      "confidence_score": 0.88,
+      "pivot_eligible": true,
+      "observed_at": "2026-11-20T11:40:00Z",
+      "evidence": {
+        "summary": "parivahan-fine-portal.example embeds analytics ID TRACK-501.",
+        "observation_source": "synthetic_html_parser",
+        "artifact_ref": "dom/parivahan-fine-portal.example/track-501.json",
+        "matching_attribute": "tracking_id=TRACK-501"
+      }
+    },
+    {
+      "id": "REL-006",
+      "source_id": "IND-DOM-003",
+      "target_id": "IND-TRACK-001",
+      "relationship_type": "CONTAINS_TRACKING_ID",
+      "confidence_level": "high",
+      "confidence_score": 0.88,
+      "pivot_eligible": true,
+      "observed_at": "2026-11-22T14:20:00Z",
+      "evidence": {
+        "summary": "traffic-notice-pay.example embeds identical analytics ID TRACK-501.",
+        "observation_source": "synthetic_html_parser",
+        "artifact_ref": "dom/traffic-notice-pay.example/track-501.json",
+        "matching_attribute": "tracking_id=TRACK-501"
+      }
+    },
+    {
+      "id": "REL-007",
+      "source_id": "IND-DOM-001",
+      "target_id": "IND-UPI-001",
+      "relationship_type": "REFERENCES_UPI",
+      "confidence_level": "high",
+      "confidence_score": 0.92,
+      "pivot_eligible": true,
+      "observed_at": "2026-11-18T10:00:00Z",
+      "evidence": {
+        "summary": "Payment checkout on echallan-pay.example routes to UPI ID trafficfine@upi.example.",
+        "observation_source": "synthetic_checkout_config",
+        "artifact_ref": "pay/echallan-pay.example/upi.json",
+        "matching_attribute": "upi_vpa=trafficfine@upi.example"
+      }
+    },
+    {
+      "id": "REL-008",
+      "source_id": "IND-DOM-002",
+      "target_id": "IND-UPI-001",
+      "relationship_type": "REFERENCES_UPI",
+      "confidence_level": "high",
+      "confidence_score": 0.92,
+      "pivot_eligible": true,
+      "observed_at": "2026-11-20T12:00:00Z",
+      "evidence": {
+        "summary": "parivahan-fine-portal.example collects payments using the same UPI ID trafficfine@upi.example.",
+        "observation_source": "synthetic_checkout_config",
+        "artifact_ref": "pay/parivahan-fine-portal.example/upi.json",
+        "matching_attribute": "upi_vpa=trafficfine@upi.example"
+      }
+    },
+    {
+      "id": "REL-009",
+      "source_id": "IND-DOM-003",
+      "target_id": "IND-UPI-002",
+      "relationship_type": "REFERENCES_UPI",
+      "confidence_level": "high",
+      "confidence_score": 0.92,
+      "pivot_eligible": true,
+      "observed_at": "2026-11-22T14:30:00Z",
+      "evidence": {
+        "summary": "traffic-notice-pay.example references payment identifier echallandesk@upi.example.",
+        "observation_source": "synthetic_checkout_config",
+        "artifact_ref": "pay/traffic-notice-pay.example/upi.json",
+        "matching_attribute": "upi_vpa=echallandesk@upi.example"
+      }
+    },
+    {
+      "id": "REL-010",
+      "source_id": "IND-DOM-001",
+      "target_id": "IND-PHN-001",
+      "relationship_type": "REFERENCES_PHONE",
+      "confidence_level": "high",
+      "confidence_score": 0.84,
+      "pivot_eligible": true,
+      "observed_at": "2026-11-18T09:30:00Z",
+      "evidence": {
+        "summary": "echallan-pay.example displays helpline number +91-0000000101.",
+        "observation_source": "synthetic_page_text",
+        "artifact_ref": "text/echallan-pay.example/contact.json",
+        "matching_attribute": "phone=+91-0000000101"
+      }
+    },
+    {
+      "id": "REL-011",
+      "source_id": "IND-DOM-003",
+      "target_id": "IND-PHN-001",
+      "relationship_type": "REFERENCES_PHONE",
+      "confidence_level": "high",
+      "confidence_score": 0.84,
+      "pivot_eligible": true,
+      "observed_at": "2026-11-22T14:25:00Z",
+      "evidence": {
+        "summary": "traffic-notice-pay.example lists identical helpline number +91-0000000101.",
+        "observation_source": "synthetic_page_text",
+        "artifact_ref": "text/traffic-notice-pay.example/contact.json",
+        "matching_attribute": "phone=+91-0000000101"
+      }
+    },
+    {
+      "id": "REL-012",
+      "source_id": "IND-DOM-001",
+      "target_id": "IND-EML-001",
+      "relationship_type": "REFERENCES_EMAIL",
+      "confidence_level": "medium",
+      "confidence_score": 0.75,
+      "pivot_eligible": true,
+      "observed_at": "2026-11-18T09:30:00Z",
+      "evidence": {
+        "summary": "Footer on echallan-pay.example references support email help@echallan-pay.example.",
+        "observation_source": "synthetic_page_text",
+        "artifact_ref": "text/echallan-pay.example/footer.json",
+        "matching_attribute": "email=help@echallan-pay.example"
+      }
+    },
+    {
+      "id": "REL-013",
+      "source_id": "IND-DOM-001",
+      "target_id": "IND-IP-001",
+      "relationship_type": "HOSTED_ON_IP",
+      "confidence_level": "low",
+      "confidence_score": 0.30,
+      "pivot_eligible": false,
+      "observed_at": "2026-11-18T09:15:00Z",
+      "evidence": {
+        "summary": "echallan-pay.example resolves to shared hosting IP 192.0.2.10 (contextual only).",
+        "observation_source": "synthetic_dns_a_record",
+        "artifact_ref": "dns/echallan-pay.example/a.json",
+        "matching_attribute": "ip=192.0.2.10"
+      }
+    },
+    {
+      "id": "REL-014",
+      "source_id": "IND-DOM-002",
+      "target_id": "IND-IP-001",
+      "relationship_type": "HOSTED_ON_IP",
+      "confidence_level": "low",
+      "confidence_score": 0.30,
+      "pivot_eligible": false,
+      "observed_at": "2026-11-20T11:30:00Z",
+      "evidence": {
+        "summary": "parivahan-fine-portal.example resolves to shared hosting IP 192.0.2.10 (contextual only).",
+        "observation_source": "synthetic_dns_a_record",
+        "artifact_ref": "dns/parivahan-fine-portal.example/a.json",
+        "matching_attribute": "ip=192.0.2.10"
+      }
+    },
+    {
+      "id": "REL-015",
+      "source_id": "IND-DOM-008",
+      "target_id": "IND-IP-001",
+      "relationship_type": "HOSTED_ON_IP",
+      "confidence_level": "low",
+      "confidence_score": 0.30,
+      "pivot_eligible": false,
+      "observed_at": "2026-06-10T07:00:00Z",
+      "evidence": {
+        "summary": "citywater-bill.example resolves to shared hosting IP 192.0.2.10 (shared infrastructure does not imply campaign link).",
+        "observation_source": "synthetic_dns_a_record",
+        "artifact_ref": "dns/citywater-bill.example/a.json",
+        "matching_attribute": "ip=192.0.2.10"
+      }
+    },
+    {
+      "id": "REL-016",
+      "source_id": "IND-DOM-009",
+      "target_id": "IND-IP-001",
+      "relationship_type": "HOSTED_ON_IP",
+      "confidence_level": "low",
+      "confidence_score": 0.30,
+      "pivot_eligible": false,
+      "observed_at": "2026-04-02T09:00:00Z",
+      "evidence": {
+        "summary": "local-library-portal.example resolves to shared hosting IP 192.0.2.10 (shared infrastructure does not imply campaign link).",
+        "observation_source": "synthetic_dns_a_record",
+        "artifact_ref": "dns/local-library-portal.example/a.json",
+        "matching_attribute": "ip=192.0.2.10"
+      }
+    },
+    {
+      "id": "REL-017",
+      "source_id": "IND-DOM-004",
+      "target_id": "IND-KIT-001",
+      "relationship_type": "USES_PHISHING_KIT",
+      "confidence_level": "high",
+      "confidence_score": 0.80,
+      "pivot_eligible": true,
+      "observed_at": "2026-11-19T10:05:00Z",
+      "evidence": {
+        "summary": "fast-kyc-update.example uses shared web kit KIT-ALPHA (note: off-the-shelf kit reuse across separate campaigns is a technical similarity, not standalone ownership proof).",
+        "observation_source": "synthetic_dom_snapshot",
+        "artifact_ref": "html/fast-kyc-update.example/kit-alpha.json",
+        "matching_attribute": "template_hash=SYNTH-KIT-ALPHA-V2"
+      }
+    },
+    {
+      "id": "REL-018",
+      "source_id": "IND-DOM-004",
+      "target_id": "IND-CERT-002",
+      "relationship_type": "USES_CERTIFICATE",
+      "confidence_level": "high",
+      "confidence_score": 0.90,
+      "pivot_eligible": true,
+      "observed_at": "2026-11-19T10:10:00Z",
+      "evidence": {
+        "summary": "fast-kyc-update.example serves TLS certificate fingerprint CERT-202.",
+        "observation_source": "synthetic_tls_handshake_log",
+        "artifact_ref": "tls/fast-kyc-update.example/cert-202.json",
+        "matching_attribute": "fingerprint_id=CERT-202"
+      }
+    },
+    {
+      "id": "REL-019",
+      "source_id": "IND-DOM-005",
+      "target_id": "IND-CERT-002",
+      "relationship_type": "USES_CERTIFICATE",
+      "confidence_level": "high",
+      "confidence_score": 0.90,
+      "pivot_eligible": true,
+      "observed_at": "2026-11-21T16:50:00Z",
+      "evidence": {
+        "summary": "sbi-kyc-verify.example serves matching TLS certificate fingerprint CERT-202.",
+        "observation_source": "synthetic_tls_handshake_log",
+        "artifact_ref": "tls/sbi-kyc-verify.example/cert-202.json",
+        "matching_attribute": "fingerprint_id=CERT-202"
+      }
+    },
+    {
+      "id": "REL-020",
+      "source_id": "IND-DOM-005",
+      "target_id": "IND-KIT-002",
+      "relationship_type": "USES_PHISHING_KIT",
+      "confidence_level": "high",
+      "confidence_score": 0.85,
+      "pivot_eligible": true,
+      "observed_at": "2026-11-21T16:55:00Z",
+      "evidence": {
+        "summary": "sbi-kyc-verify.example deploys phishing template KIT-KYC-PRO.",
+        "observation_source": "synthetic_dom_snapshot",
+        "artifact_ref": "html/sbi-kyc-verify.example/kit-kyc.json",
+        "matching_attribute": "template_hash=SYNTH-KIT-KYC-V1"
+      }
+    },
+    {
+      "id": "REL-021",
+      "source_id": "IND-DOM-005",
+      "target_id": "IND-TRACK-002",
+      "relationship_type": "CONTAINS_TRACKING_ID",
+      "confidence_level": "high",
+      "confidence_score": 0.88,
+      "pivot_eligible": true,
+      "observed_at": "2026-11-21T17:00:00Z",
+      "evidence": {
+        "summary": "sbi-kyc-verify.example contains analytics identifier TRACK-602.",
+        "observation_source": "synthetic_html_parser",
+        "artifact_ref": "dom/sbi-kyc-verify.example/track-602.json",
+        "matching_attribute": "tracking_id=TRACK-602"
+      }
+    },
+    {
+      "id": "REL-022",
+      "source_id": "IND-DOM-004",
+      "target_id": "IND-UPI-003",
+      "relationship_type": "REFERENCES_UPI",
+      "confidence_level": "high",
+      "confidence_score": 0.92,
+      "pivot_eligible": true,
+      "observed_at": "2026-11-19T10:15:00Z",
+      "evidence": {
+        "summary": "fast-kyc-update.example references payment identifier kycverify@upi.example.",
+        "observation_source": "synthetic_checkout_config",
+        "artifact_ref": "pay/fast-kyc-update.example/upi.json",
+        "matching_attribute": "upi_vpa=kycverify@upi.example"
+      }
+    },
+    {
+      "id": "REL-023",
+      "source_id": "IND-DOM-005",
+      "target_id": "IND-UPI-003",
+      "relationship_type": "REFERENCES_UPI",
+      "confidence_level": "high",
+      "confidence_score": 0.92,
+      "pivot_eligible": true,
+      "observed_at": "2026-11-21T17:05:00Z",
+      "evidence": {
+        "summary": "sbi-kyc-verify.example shares payment identifier kycverify@upi.example.",
+        "observation_source": "synthetic_checkout_config",
+        "artifact_ref": "pay/sbi-kyc-verify.example/upi.json",
+        "matching_attribute": "upi_vpa=kycverify@upi.example"
+      }
+    },
+    {
+      "id": "REL-024",
+      "source_id": "IND-DOM-004",
+      "target_id": "IND-PHN-002",
+      "relationship_type": "REFERENCES_PHONE",
+      "confidence_level": "high",
+      "confidence_score": 0.84,
+      "pivot_eligible": true,
+      "observed_at": "2026-11-19T10:20:00Z",
+      "evidence": {
+        "summary": "fast-kyc-update.example lists KYC support number +91-0000000202.",
+        "observation_source": "synthetic_page_text",
+        "artifact_ref": "text/fast-kyc-update.example/contact.json",
+        "matching_attribute": "phone=+91-0000000202"
+      }
+    },
+    {
+      "id": "REL-025",
+      "source_id": "IND-DOM-004",
+      "target_id": "IND-EML-002",
+      "relationship_type": "REFERENCES_EMAIL",
+      "confidence_level": "medium",
+      "confidence_score": 0.75,
+      "pivot_eligible": true,
+      "observed_at": "2026-11-19T10:20:00Z",
+      "evidence": {
+        "summary": "fast-kyc-update.example publishes support email support@fast-kyc-update.example.",
+        "observation_source": "synthetic_page_text",
+        "artifact_ref": "text/fast-kyc-update.example/footer.json",
+        "matching_attribute": "email=support@fast-kyc-update.example"
+      }
+    },
+    {
+      "id": "REL-026",
+      "source_id": "IND-DOM-004",
+      "target_id": "IND-IP-002",
+      "relationship_type": "HOSTED_ON_IP",
+      "confidence_level": "low",
+      "confidence_score": 0.30,
+      "pivot_eligible": false,
+      "observed_at": "2026-11-19T10:00:00Z",
+      "evidence": {
+        "summary": "fast-kyc-update.example resolves to hosting IP 198.51.100.20.",
+        "observation_source": "synthetic_dns_a_record",
+        "artifact_ref": "dns/fast-kyc-update.example/a.json",
+        "matching_attribute": "ip=198.51.100.20"
+      }
+    },
+    {
+      "id": "REL-027",
+      "source_id": "IND-DOM-005",
+      "target_id": "IND-IP-002",
+      "relationship_type": "HOSTED_ON_IP",
+      "confidence_level": "low",
+      "confidence_score": 0.30,
+      "pivot_eligible": false,
+      "observed_at": "2026-11-21T16:45:00Z",
+      "evidence": {
+        "summary": "sbi-kyc-verify.example resolves to hosting IP 198.51.100.20.",
+        "observation_source": "synthetic_dns_a_record",
+        "artifact_ref": "dns/sbi-kyc-verify.example/a.json",
+        "matching_attribute": "ip=198.51.100.20"
+      }
+    },
+    {
+      "id": "REL-028",
+      "source_id": "IND-DOM-006",
+      "target_id": "IND-CERT-003",
+      "relationship_type": "USES_CERTIFICATE",
+      "confidence_level": "high",
+      "confidence_score": 0.90,
+      "pivot_eligible": true,
+      "observed_at": "2026-11-23T08:25:00Z",
+      "evidence": {
+        "summary": "indiapost-reschedule.example serves TLS certificate fingerprint CERT-303.",
+        "observation_source": "synthetic_tls_handshake_log",
+        "artifact_ref": "tls/indiapost-reschedule.example/cert-303.json",
+        "matching_attribute": "fingerprint_id=CERT-303"
+      }
+    },
+    {
+      "id": "REL-029",
+      "source_id": "IND-DOM-007",
+      "target_id": "IND-CERT-003",
+      "relationship_type": "USES_CERTIFICATE",
+      "confidence_level": "high",
+      "confidence_score": 0.90,
+      "pivot_eligible": true,
+      "observed_at": "2026-11-25T13:15:00Z",
+      "evidence": {
+        "summary": "parcel-redelivery-fee.example serves matching TLS certificate fingerprint CERT-303.",
+        "observation_source": "synthetic_tls_handshake_log",
+        "artifact_ref": "tls/parcel-redelivery-fee.example/cert-303.json",
+        "matching_attribute": "fingerprint_id=CERT-303"
+      }
+    },
+    {
+      "id": "REL-030",
+      "source_id": "IND-DOM-006",
+      "target_id": "IND-KIT-003",
+      "relationship_type": "USES_PHISHING_KIT",
+      "confidence_level": "high",
+      "confidence_score": 0.85,
+      "pivot_eligible": true,
+      "observed_at": "2026-11-23T08:30:00Z",
+      "evidence": {
+        "summary": "indiapost-reschedule.example uses phishing kit KIT-BETA.",
+        "observation_source": "synthetic_dom_snapshot",
+        "artifact_ref": "html/indiapost-reschedule.example/kit-beta.json",
+        "matching_attribute": "template_hash=SYNTH-KIT-BETA-V1"
+      }
+    },
+    {
+      "id": "REL-031",
+      "source_id": "IND-DOM-007",
+      "target_id": "IND-KIT-003",
+      "relationship_type": "USES_PHISHING_KIT",
+      "confidence_level": "high",
+      "confidence_score": 0.85,
+      "pivot_eligible": true,
+      "observed_at": "2026-11-25T13:20:00Z",
+      "evidence": {
+        "summary": "parcel-redelivery-fee.example uses matching phishing kit KIT-BETA.",
+        "observation_source": "synthetic_dom_snapshot",
+        "artifact_ref": "html/parcel-redelivery-fee.example/kit-beta.json",
+        "matching_attribute": "template_hash=SYNTH-KIT-BETA-V1"
+      }
+    },
+    {
+      "id": "REL-032",
+      "source_id": "IND-DOM-007",
+      "target_id": "IND-TRACK-003",
+      "relationship_type": "CONTAINS_TRACKING_ID",
+      "confidence_level": "high",
+      "confidence_score": 0.88,
+      "pivot_eligible": true,
+      "observed_at": "2026-11-25T13:25:00Z",
+      "evidence": {
+        "summary": "parcel-redelivery-fee.example embeds tracking code TRACK-703.",
+        "observation_source": "synthetic_html_parser",
+        "artifact_ref": "dom/parcel-redelivery-fee.example/track-703.json",
+        "matching_attribute": "tracking_id=TRACK-703"
+      }
+    },
+    {
+      "id": "REL-033",
+      "source_id": "IND-DOM-006",
+      "target_id": "IND-UPI-004",
+      "relationship_type": "REFERENCES_UPI",
+      "confidence_level": "high",
+      "confidence_score": 0.92,
+      "pivot_eligible": true,
+      "observed_at": "2026-11-23T09:00:00Z",
+      "evidence": {
+        "summary": "indiapost-reschedule.example routes parcel fee checkout to parceldesk@upi.example.",
+        "observation_source": "synthetic_checkout_config",
+        "artifact_ref": "pay/indiapost-reschedule.example/upi.json",
+        "matching_attribute": "upi_vpa=parceldesk@upi.example"
+      }
+    },
+    {
+      "id": "REL-034",
+      "source_id": "IND-DOM-007",
+      "target_id": "IND-UPI-004",
+      "relationship_type": "REFERENCES_UPI",
+      "confidence_level": "high",
+      "confidence_score": 0.92,
+      "pivot_eligible": true,
+      "observed_at": "2026-11-25T13:30:00Z",
+      "evidence": {
+        "summary": "parcel-redelivery-fee.example shares UPI identifier parceldesk@upi.example.",
+        "observation_source": "synthetic_checkout_config",
+        "artifact_ref": "pay/parcel-redelivery-fee.example/upi.json",
+        "matching_attribute": "upi_vpa=parceldesk@upi.example"
+      }
+    },
+    {
+      "id": "REL-035",
+      "source_id": "IND-DOM-006",
+      "target_id": "IND-PHN-003",
+      "relationship_type": "REFERENCES_PHONE",
+      "confidence_level": "high",
+      "confidence_score": 0.84,
+      "pivot_eligible": true,
+      "observed_at": "2026-11-23T08:45:00Z",
+      "evidence": {
+        "summary": "indiapost-reschedule.example displays dispatch contact +91-0000000303.",
+        "observation_source": "synthetic_page_text",
+        "artifact_ref": "text/indiapost-reschedule.example/contact.json",
+        "matching_attribute": "phone=+91-0000000303"
+      }
+    },
+    {
+      "id": "REL-036",
+      "source_id": "IND-DOM-007",
+      "target_id": "IND-EML-003",
+      "relationship_type": "REFERENCES_EMAIL",
+      "confidence_level": "medium",
+      "confidence_score": 0.75,
+      "pivot_eligible": true,
+      "observed_at": "2026-11-25T13:10:00Z",
+      "evidence": {
+        "summary": "parcel-redelivery-fee.example references notification email alerts@indiapost-reschedule.example.",
+        "observation_source": "synthetic_page_text",
+        "artifact_ref": "text/parcel-redelivery-fee.example/footer.json",
+        "matching_attribute": "email=alerts@indiapost-reschedule.example"
+      }
+    },
+    {
+      "id": "REL-037",
+      "source_id": "IND-DOM-006",
+      "target_id": "IND-IP-003",
+      "relationship_type": "HOSTED_ON_IP",
+      "confidence_level": "low",
+      "confidence_score": 0.30,
+      "pivot_eligible": false,
+      "observed_at": "2026-11-23T08:20:00Z",
+      "evidence": {
+        "summary": "indiapost-reschedule.example resolves to IP 203.0.113.30.",
+        "observation_source": "synthetic_dns_a_record",
+        "artifact_ref": "dns/indiapost-reschedule.example/a.json",
+        "matching_attribute": "ip=203.0.113.30"
+      }
+    },
+    {
+      "id": "REL-038",
+      "source_id": "IND-DOM-007",
+      "target_id": "IND-IP-003",
+      "relationship_type": "HOSTED_ON_IP",
+      "confidence_level": "low",
+      "confidence_score": 0.30,
+      "pivot_eligible": false,
+      "observed_at": "2026-11-25T13:10:00Z",
+      "evidence": {
+        "summary": "parcel-redelivery-fee.example resolves to IP 203.0.113.30.",
+        "observation_source": "synthetic_dns_a_record",
+        "artifact_ref": "dns/parcel-redelivery-fee.example/a.json",
+        "matching_attribute": "ip=203.0.113.30"
+      }
+    },
+    {
+      "id": "REL-039",
+      "source_id": "IND-DOM-010",
+      "target_id": "IND-IP-004",
+      "relationship_type": "HOSTED_ON_IP",
+      "confidence_level": "low",
+      "confidence_score": 0.30,
+      "pivot_eligible": false,
+      "observed_at": "2026-05-14T10:00:00Z",
+      "evidence": {
+        "summary": "college-results.example resolves to IP 203.0.113.99.",
+        "observation_source": "synthetic_dns_a_record",
+        "artifact_ref": "dns/college-results.example/a.json",
+        "matching_attribute": "ip=203.0.113.99"
+      }
+    },
+    {
+      "id": "REL-040",
+      "source_id": "IND-IP-001",
+      "target_id": "IND-PROV-001",
+      "relationship_type": "OPERATED_BY_PROVIDER",
+      "confidence_level": "very_low",
+      "confidence_score": 0.15,
+      "pivot_eligible": false,
+      "observed_at": "2026-04-02T09:00:00Z",
+      "evidence": {
+        "summary": "IP 192.0.2.10 belongs to hosting provider AS64512-BHARATCLOUD-EXAMPLE (provider overlap has very low attribution value).",
+        "observation_source": "synthetic_whois_asn",
+        "artifact_ref": "asn/192.0.2.10.json",
+        "matching_attribute": "asn=AS64512"
+      }
+    },
+    {
+      "id": "REL-041",
+      "source_id": "IND-IP-002",
+      "target_id": "IND-PROV-001",
+      "relationship_type": "OPERATED_BY_PROVIDER",
+      "confidence_level": "very_low",
+      "confidence_score": 0.15,
+      "pivot_eligible": false,
+      "observed_at": "2026-11-19T09:45:00Z",
+      "evidence": {
+        "summary": "IP 198.51.100.20 belongs to hosting provider AS64512-BHARATCLOUD-EXAMPLE (provider overlap has very low attribution value).",
+        "observation_source": "synthetic_whois_asn",
+        "artifact_ref": "asn/198.51.100.20.json",
+        "matching_attribute": "asn=AS64512"
+      }
+    },
+    {
+      "id": "REL-042",
+      "source_id": "IND-IP-004",
+      "target_id": "IND-PROV-001",
+      "relationship_type": "OPERATED_BY_PROVIDER",
+      "confidence_level": "very_low",
+      "confidence_score": 0.15,
+      "pivot_eligible": false,
+      "observed_at": "2026-05-14T10:00:00Z",
+      "evidence": {
+        "summary": "IP 203.0.113.99 belongs to hosting provider AS64512-BHARATCLOUD-EXAMPLE (shared provider with legitimate portal).",
+        "observation_source": "synthetic_whois_asn",
+        "artifact_ref": "asn/203.0.113.99.json",
+        "matching_attribute": "asn=AS64512"
+      }
+    },
+    {
+      "id": "REL-043",
+      "source_id": "IND-DOM-006",
+      "target_id": "IND-TRACK-004",
+      "relationship_type": "SHARES_COMMON_SERVICE",
+      "confidence_level": "very_low",
+      "confidence_score": 0.15,
+      "pivot_eligible": false,
+      "observed_at": "2026-11-23T08:20:00Z",
+      "evidence": {
+        "summary": "indiapost-reschedule.example loads generic public CDN tag TRACK-COMMON-CDN (non-attributable common service).",
+        "observation_source": "synthetic_html_parser",
+        "artifact_ref": "dom/indiapost-reschedule.example/cdn.json",
+        "matching_attribute": "tracking_id=TRACK-COMMON-CDN"
+      }
+    },
+    {
+      "id": "REL-044",
+      "source_id": "IND-DOM-008",
+      "target_id": "IND-TRACK-004",
+      "relationship_type": "SHARES_COMMON_SERVICE",
+      "confidence_level": "very_low",
+      "confidence_score": 0.15,
+      "pivot_eligible": false,
+      "observed_at": "2026-06-10T07:00:00Z",
+      "evidence": {
+        "summary": "citywater-bill.example loads generic public CDN tag TRACK-COMMON-CDN.",
+        "observation_source": "synthetic_html_parser",
+        "artifact_ref": "dom/citywater-bill.example/cdn.json",
+        "matching_attribute": "tracking_id=TRACK-COMMON-CDN"
+      }
+    },
+    {
+      "id": "REL-045",
+      "source_id": "IND-DOM-010",
+      "target_id": "IND-TRACK-004",
+      "relationship_type": "SHARES_COMMON_SERVICE",
+      "confidence_level": "very_low",
+      "confidence_score": 0.15,
+      "pivot_eligible": false,
+      "observed_at": "2026-05-14T10:00:00Z",
+      "evidence": {
+        "summary": "college-results.example loads generic public CDN tag TRACK-COMMON-CDN.",
+        "observation_source": "synthetic_html_parser",
+        "artifact_ref": "dom/college-results.example/cdn.json",
+        "matching_attribute": "tracking_id=TRACK-COMMON-CDN"
+      }
+    }
+  ]
+}
