@@ -1,0 +1,1948 @@
+{
+  "schema_version": "1.0.0",
+  "synthetic_world_notice": "Generated strictly from fictional synthetic dataset records. No real individuals, live infrastructure, or external lookups were used.",
+  "executive_summary": {
+    "headline": "Infrastructure Investigation Summary for echallan-pay-01.example",
+    "plain_language_summary": "Automated infrastructure pivoting from suspicious domain 'echallan-pay-01.example' identified 24 total indicator(s) across 34 documented relationship(s). High-confidence technical artifacts connect this indicator to 12 additional potentially related domain(s): echallan-pay-02.example, challan-settle-14.example, challan-settle-15.example, challan-settle-16.example (and 8 more). The connected infrastructure also references 2 synthetic UPI payment ID(s) and 1 contact phone placeholder(s). 9 shared hosting IP or provider overlap(s) were recorded strictly as contextual infrastructure and did not trigger further expansion.",
+    "seed_description": "Starting domain indicator 'echallan-pay-01.example' (claiming association with 'State Traffic Challan Portal').",
+    "key_fingerprints_found": [
+      "ssl_certificate: CERT-101",
+      "ssl_certificate: CERT-102",
+      "phishing_kit: KIT-ECHALLAN",
+      "ssl_certificate: CERT-103",
+      "tracking_id: TRACK-101"
+    ],
+    "overall_assessment": "Strong technical matches (certificates, website templates, tracking tags, and/or payment IDs) suggest these suspicious assets are likely associated with a coordinated infrastructure cluster.",
+    "key_limitation_note": "Technical overlaps show infrastructure correlation only; shared hosting does not prove common ownership, and this report does not identify any real individuals."
+  },
+  "investigation_overview": {
+    "case_id": "CASE-SAMPLE-ECHALLAN",
+    "investigation_id": "INV-IND-0001",
+    "seed_indicator": "echallan-pay-01.example",
+    "seed_category": "domain",
+    "investigation_datetime": "2026-12-04T09:35:27.367123Z",
+    "total_discovered_indicators": 24,
+    "total_discovered_relationships": 34,
+    "infrastructure_categories": {
+      "domain": 13,
+      "hosting_provider": 1,
+      "ip_address": 2,
+      "phishing_kit": 1,
+      "phone_number": 1,
+      "ssl_certificate": 3,
+      "tracking_id": 1,
+      "upi_id": 2
+    },
+    "overall_confidence": "High",
+    "investigator_note": null
+  },
+  "evidence_table": [
+    {
+      "indicator_id": "IND-0030",
+      "indicator_value": "parivahan-fine-08.example -> parivahanpay03@upi.example",
+      "category": "upi_id",
+      "relationship_type": "references_upi",
+      "evidence_summary": "parivahan-fine-08.example references UPI ID parivahanpay03@upi.example",
+      "supporting_relationship_id": "REL-0016",
+      "confidence_level": "High",
+      "confidence_score": 0.92,
+      "is_weak_context": false,
+      "classification": "Strong Technical Match"
+    },
+    {
+      "indicator_id": "IND-0030",
+      "indicator_value": "traffic-notice-09.example -> parivahanpay03@upi.example",
+      "category": "upi_id",
+      "relationship_type": "references_upi",
+      "evidence_summary": "traffic-notice-09.example references UPI ID parivahanpay03@upi.example",
+      "supporting_relationship_id": "REL-0017",
+      "confidence_level": "High",
+      "confidence_score": 0.92,
+      "is_weak_context": false,
+      "classification": "Strong Technical Match"
+    },
+    {
+      "indicator_id": "IND-0030",
+      "indicator_value": "challan-settle-15.example -> parivahanpay03@upi.example",
+      "category": "upi_id",
+      "relationship_type": "references_upi",
+      "evidence_summary": "challan-settle-15.example references UPI ID parivahanpay03@upi.example",
+      "supporting_relationship_id": "REL-0038",
+      "confidence_level": "High",
+      "confidence_score": 0.92,
+      "is_weak_context": false,
+      "classification": "Strong Technical Match"
+    },
+    {
+      "indicator_id": "IND-0031",
+      "indicator_value": "motor-fine-desk-17.example -> roadfine04@upi.example",
+      "category": "upi_id",
+      "relationship_type": "references_upi",
+      "evidence_summary": "motor-fine-desk-17.example references UPI ID roadfine04@upi.example",
+      "supporting_relationship_id": "REL-0042",
+      "confidence_level": "High",
+      "confidence_score": 0.92,
+      "is_weak_context": false,
+      "classification": "Strong Technical Match"
+    },
+    {
+      "indicator_id": "IND-0030",
+      "indicator_value": "motor-fine-desk-19.example -> parivahanpay03@upi.example",
+      "category": "upi_id",
+      "relationship_type": "references_upi",
+      "evidence_summary": "motor-fine-desk-19.example references UPI ID parivahanpay03@upi.example",
+      "supporting_relationship_id": "REL-0046",
+      "confidence_level": "High",
+      "confidence_score": 0.92,
+      "is_weak_context": false,
+      "classification": "Strong Technical Match"
+    },
+    {
+      "indicator_id": "IND-0021",
+      "indicator_value": "echallan-pay-01.example -> CERT-101",
+      "category": "ssl_certificate",
+      "relationship_type": "uses_certificate",
+      "evidence_summary": "echallan-pay-01.example uses certificate CERT-101",
+      "supporting_relationship_id": "REL-0001",
+      "confidence_level": "High",
+      "confidence_score": 0.9,
+      "is_weak_context": false,
+      "classification": "Strong Technical Match"
+    },
+    {
+      "indicator_id": "IND-0022",
+      "indicator_value": "echallan-pay-01.example -> CERT-102",
+      "category": "ssl_certificate",
+      "relationship_type": "uses_certificate",
+      "evidence_summary": "echallan-pay-01.example uses certificate CERT-102",
+      "supporting_relationship_id": "REL-0002",
+      "confidence_level": "High",
+      "confidence_score": 0.9,
+      "is_weak_context": false,
+      "classification": "Strong Technical Match"
+    },
+    {
+      "indicator_id": "IND-0022",
+      "indicator_value": "echallan-pay-02.example -> CERT-102",
+      "category": "ssl_certificate",
+      "relationship_type": "uses_certificate",
+      "evidence_summary": "echallan-pay-02.example uses certificate CERT-102",
+      "supporting_relationship_id": "REL-0003",
+      "confidence_level": "High",
+      "confidence_score": 0.9,
+      "is_weak_context": false,
+      "classification": "Strong Technical Match"
+    },
+    {
+      "indicator_id": "IND-0023",
+      "indicator_value": "echallan-pay-02.example -> CERT-103",
+      "category": "ssl_certificate",
+      "relationship_type": "uses_certificate",
+      "evidence_summary": "echallan-pay-02.example uses certificate CERT-103",
+      "supporting_relationship_id": "REL-0004",
+      "confidence_level": "High",
+      "confidence_score": 0.9,
+      "is_weak_context": false,
+      "classification": "Strong Technical Match"
+    },
+    {
+      "indicator_id": "IND-0023",
+      "indicator_value": "echallan-pay-03.example -> CERT-103",
+      "category": "ssl_certificate",
+      "relationship_type": "uses_certificate",
+      "evidence_summary": "echallan-pay-03.example uses certificate CERT-103",
+      "supporting_relationship_id": "REL-0005",
+      "confidence_level": "High",
+      "confidence_score": 0.9,
+      "is_weak_context": false,
+      "classification": "Strong Technical Match"
+    },
+    {
+      "indicator_id": "IND-0021",
+      "indicator_value": "challan-settle-14.example -> CERT-101",
+      "category": "ssl_certificate",
+      "relationship_type": "uses_certificate",
+      "evidence_summary": "challan-settle-14.example uses certificate CERT-101",
+      "supporting_relationship_id": "REL-0028",
+      "confidence_level": "High",
+      "confidence_score": 0.9,
+      "is_weak_context": false,
+      "classification": "Strong Technical Match"
+    },
+    {
+      "indicator_id": "IND-0021",
+      "indicator_value": "challan-settle-15.example -> CERT-101",
+      "category": "ssl_certificate",
+      "relationship_type": "uses_certificate",
+      "evidence_summary": "challan-settle-15.example uses certificate CERT-101",
+      "supporting_relationship_id": "REL-0029",
+      "confidence_level": "High",
+      "confidence_score": 0.9,
+      "is_weak_context": false,
+      "classification": "Strong Technical Match"
+    },
+    {
+      "indicator_id": "IND-0022",
+      "indicator_value": "challan-settle-15.example -> CERT-102",
+      "category": "ssl_certificate",
+      "relationship_type": "uses_certificate",
+      "evidence_summary": "challan-settle-15.example uses certificate CERT-102",
+      "supporting_relationship_id": "REL-0030",
+      "confidence_level": "High",
+      "confidence_score": 0.9,
+      "is_weak_context": false,
+      "classification": "Strong Technical Match"
+    },
+    {
+      "indicator_id": "IND-0022",
+      "indicator_value": "challan-settle-16.example -> CERT-102",
+      "category": "ssl_certificate",
+      "relationship_type": "uses_certificate",
+      "evidence_summary": "challan-settle-16.example uses certificate CERT-102",
+      "supporting_relationship_id": "REL-0031",
+      "confidence_level": "High",
+      "confidence_score": 0.9,
+      "is_weak_context": false,
+      "classification": "Strong Technical Match"
+    },
+    {
+      "indicator_id": "IND-0023",
+      "indicator_value": "challan-settle-16.example -> CERT-103",
+      "category": "ssl_certificate",
+      "relationship_type": "uses_certificate",
+      "evidence_summary": "challan-settle-16.example uses certificate CERT-103",
+      "supporting_relationship_id": "REL-0032",
+      "confidence_level": "High",
+      "confidence_score": 0.9,
+      "is_weak_context": false,
+      "classification": "Strong Technical Match"
+    },
+    {
+      "indicator_id": "IND-0021",
+      "indicator_value": "motor-fine-desk-17.example -> CERT-101",
+      "category": "ssl_certificate",
+      "relationship_type": "uses_certificate",
+      "evidence_summary": "motor-fine-desk-17.example uses certificate CERT-101",
+      "supporting_relationship_id": "REL-0041",
+      "confidence_level": "High",
+      "confidence_score": 0.9,
+      "is_weak_context": false,
+      "classification": "Strong Technical Match"
+    },
+    {
+      "indicator_id": "IND-0022",
+      "indicator_value": "motor-fine-desk-18.example -> CERT-102",
+      "category": "ssl_certificate",
+      "relationship_type": "uses_certificate",
+      "evidence_summary": "motor-fine-desk-18.example uses certificate CERT-102",
+      "supporting_relationship_id": "REL-0043",
+      "confidence_level": "High",
+      "confidence_score": 0.9,
+      "is_weak_context": false,
+      "classification": "Strong Technical Match"
+    },
+    {
+      "indicator_id": "IND-0023",
+      "indicator_value": "motor-fine-desk-19.example -> CERT-103",
+      "category": "ssl_certificate",
+      "relationship_type": "uses_certificate",
+      "evidence_summary": "motor-fine-desk-19.example uses certificate CERT-103",
+      "supporting_relationship_id": "REL-0045",
+      "confidence_level": "High",
+      "confidence_score": 0.9,
+      "is_weak_context": false,
+      "classification": "Strong Technical Match"
+    },
+    {
+      "indicator_id": "IND-0025",
+      "indicator_value": "echallan-pay-03.example -> TRACK-101",
+      "category": "tracking_id",
+      "relationship_type": "contains_tracking_id",
+      "evidence_summary": "echallan-pay-03.example contains tracking ID TRACK-101",
+      "supporting_relationship_id": "REL-0006",
+      "confidence_level": "High",
+      "confidence_score": 0.88,
+      "is_weak_context": false,
+      "classification": "Strong Technical Match"
+    },
+    {
+      "indicator_id": "IND-0025",
+      "indicator_value": "echallan-pay-04.example -> TRACK-101",
+      "category": "tracking_id",
+      "relationship_type": "contains_tracking_id",
+      "evidence_summary": "echallan-pay-04.example contains tracking ID TRACK-101",
+      "supporting_relationship_id": "REL-0007",
+      "confidence_level": "High",
+      "confidence_score": 0.88,
+      "is_weak_context": false,
+      "classification": "Strong Technical Match"
+    },
+    {
+      "indicator_id": "IND-0025",
+      "indicator_value": "challan-settle-16.example -> TRACK-101",
+      "category": "tracking_id",
+      "relationship_type": "contains_tracking_id",
+      "evidence_summary": "challan-settle-16.example contains tracking ID TRACK-101",
+      "supporting_relationship_id": "REL-0039",
+      "confidence_level": "High",
+      "confidence_score": 0.88,
+      "is_weak_context": false,
+      "classification": "Strong Technical Match"
+    },
+    {
+      "indicator_id": "IND-0025",
+      "indicator_value": "motor-fine-desk-20.example -> TRACK-101",
+      "category": "tracking_id",
+      "relationship_type": "contains_tracking_id",
+      "evidence_summary": "motor-fine-desk-20.example contains tracking ID TRACK-101",
+      "supporting_relationship_id": "REL-0047",
+      "confidence_level": "High",
+      "confidence_score": 0.88,
+      "is_weak_context": false,
+      "classification": "Strong Technical Match"
+    },
+    {
+      "indicator_id": "IND-0024",
+      "indicator_value": "challan-settle-14.example -> KIT-ECHALLAN",
+      "category": "phishing_kit",
+      "relationship_type": "uses_phishing_kit",
+      "evidence_summary": "challan-settle-14.example uses phishing kit KIT-ECHALLAN",
+      "supporting_relationship_id": "REL-0027",
+      "confidence_level": "High",
+      "confidence_score": 0.85,
+      "is_weak_context": false,
+      "classification": "Strong Technical Match"
+    },
+    {
+      "indicator_id": "IND-0024",
+      "indicator_value": "echallan-pay-01.example -> KIT-ECHALLAN",
+      "category": "phishing_kit",
+      "relationship_type": "uses_phishing_kit",
+      "evidence_summary": "echallan-pay-01.example uses phishing kit KIT-ECHALLAN",
+      "supporting_relationship_id": "REL-0033",
+      "confidence_level": "High",
+      "confidence_score": 0.85,
+      "is_weak_context": false,
+      "classification": "Strong Technical Match"
+    },
+    {
+      "indicator_id": "IND-0035",
+      "indicator_value": "motor-fine-desk-18.example -> +91-0000000104",
+      "category": "phone_number",
+      "relationship_type": "references_phone",
+      "evidence_summary": "motor-fine-desk-18.example references phone number +91-0000000104",
+      "supporting_relationship_id": "REL-0044",
+      "confidence_level": "High",
+      "confidence_score": 0.84,
+      "is_weak_context": false,
+      "classification": "Strong Technical Match"
+    },
+    {
+      "indicator_id": "IND-0038",
+      "indicator_value": "echallan-pay-01.example -> 192.0.2.11",
+      "category": "ip_address",
+      "relationship_type": "hosted_on_ip",
+      "evidence_summary": "echallan-pay-01.example is hosted on IP 192.0.2.11",
+      "supporting_relationship_id": "REL-0049",
+      "confidence_level": "Low",
+      "confidence_score": 0.3,
+      "is_weak_context": true,
+      "classification": "Weak Contextual Overlap"
+    },
+    {
+      "indicator_id": "IND-0039",
+      "indicator_value": "echallan-pay-02.example -> 192.0.2.12",
+      "category": "ip_address",
+      "relationship_type": "hosted_on_ip",
+      "evidence_summary": "echallan-pay-02.example is hosted on IP 192.0.2.12",
+      "supporting_relationship_id": "REL-0050",
+      "confidence_level": "Low",
+      "confidence_score": 0.3,
+      "is_weak_context": true,
+      "classification": "Weak Contextual Overlap"
+    },
+    {
+      "indicator_id": "IND-0038",
+      "indicator_value": "challan-settle-14.example -> 192.0.2.11",
+      "category": "ip_address",
+      "relationship_type": "hosted_on_ip",
+      "evidence_summary": "challan-settle-14.example is hosted on IP 192.0.2.11",
+      "supporting_relationship_id": "REL-0062",
+      "confidence_level": "Low",
+      "confidence_score": 0.3,
+      "is_weak_context": true,
+      "classification": "Weak Contextual Overlap"
+    },
+    {
+      "indicator_id": "IND-0038",
+      "indicator_value": "challan-settle-15.example -> 192.0.2.11",
+      "category": "ip_address",
+      "relationship_type": "hosted_on_ip",
+      "evidence_summary": "challan-settle-15.example is hosted on IP 192.0.2.11",
+      "supporting_relationship_id": "REL-0063",
+      "confidence_level": "Low",
+      "confidence_score": 0.3,
+      "is_weak_context": true,
+      "classification": "Weak Contextual Overlap"
+    },
+    {
+      "indicator_id": "IND-0038",
+      "indicator_value": "challan-settle-16.example -> 192.0.2.11",
+      "category": "ip_address",
+      "relationship_type": "hosted_on_ip",
+      "evidence_summary": "challan-settle-16.example is hosted on IP 192.0.2.11",
+      "supporting_relationship_id": "REL-0064",
+      "confidence_level": "Low",
+      "confidence_score": 0.3,
+      "is_weak_context": true,
+      "classification": "Weak Contextual Overlap"
+    },
+    {
+      "indicator_id": "IND-0038",
+      "indicator_value": "motor-fine-desk-17.example -> 192.0.2.11",
+      "category": "ip_address",
+      "relationship_type": "hosted_on_ip",
+      "evidence_summary": "motor-fine-desk-17.example is hosted on IP 192.0.2.11",
+      "supporting_relationship_id": "REL-0065",
+      "confidence_level": "Low",
+      "confidence_score": 0.3,
+      "is_weak_context": true,
+      "classification": "Weak Contextual Overlap"
+    },
+    {
+      "indicator_id": "IND-0039",
+      "indicator_value": "motor-fine-desk-18.example -> 192.0.2.12",
+      "category": "ip_address",
+      "relationship_type": "hosted_on_ip",
+      "evidence_summary": "motor-fine-desk-18.example is hosted on IP 192.0.2.12",
+      "supporting_relationship_id": "REL-0066",
+      "confidence_level": "Low",
+      "confidence_score": 0.3,
+      "is_weak_context": true,
+      "classification": "Weak Contextual Overlap"
+    },
+    {
+      "indicator_id": "IND-0121",
+      "indicator_value": "echallan-pay-01.example -> PROV-BHARATCLOUD",
+      "category": "hosting_provider",
+      "relationship_type": "uses_hosting_provider",
+      "evidence_summary": "echallan-pay-01.example is hosted by provider PROV-BHARATCLOUD",
+      "supporting_relationship_id": "REL-0523",
+      "confidence_level": "Very Low",
+      "confidence_score": 0.15,
+      "is_weak_context": true,
+      "classification": "Weak Contextual Overlap"
+    },
+    {
+      "indicator_id": "IND-0121",
+      "indicator_value": "echallan-pay-02.example -> PROV-BHARATCLOUD",
+      "category": "hosting_provider",
+      "relationship_type": "uses_hosting_provider",
+      "evidence_summary": "echallan-pay-02.example is hosted by provider PROV-BHARATCLOUD",
+      "supporting_relationship_id": "REL-0524",
+      "confidence_level": "Very Low",
+      "confidence_score": 0.15,
+      "is_weak_context": true,
+      "classification": "Weak Contextual Overlap"
+    }
+  ],
+  "relationship_analysis": {
+    "narrative": "Starting from 'echallan-pay-01.example', the Pivot Engine followed 25 high/medium-confidence technical relationship(s) across shared certificates, phishing kits, tracking tags, and payment/contact identifiers.",
+    "pivot_chains": [
+      {
+        "step_number": 1,
+        "from_indicator": "echallan-pay-01.example",
+        "from_category": "domain",
+        "relationship_type": "uses_certificate",
+        "to_indicator": "CERT-101",
+        "to_category": "ssl_certificate",
+        "confidence_level": "High",
+        "plain_language_explanation": "echallan-pay-01.example (domain) and CERT-101 (certificate) are connected via 'uses_certificate' with confidence 0.90 (high). Supporting evidence: echallan-pay-01.example uses certificate CERT-101. Included at traversal depth 1 because confidence 0.90 meets the minimum threshold 0.80 for 'uses_certificate'.",
+        "evidence": "echallan-pay-01.example uses certificate CERT-101"
+      },
+      {
+        "step_number": 2,
+        "from_indicator": "echallan-pay-01.example",
+        "from_category": "domain",
+        "relationship_type": "uses_certificate",
+        "to_indicator": "CERT-102",
+        "to_category": "ssl_certificate",
+        "confidence_level": "High",
+        "plain_language_explanation": "echallan-pay-01.example (domain) and CERT-102 (certificate) are connected via 'uses_certificate' with confidence 0.90 (high). Supporting evidence: echallan-pay-01.example uses certificate CERT-102. Included at traversal depth 1 because confidence 0.90 meets the minimum threshold 0.80 for 'uses_certificate'.",
+        "evidence": "echallan-pay-01.example uses certificate CERT-102"
+      },
+      {
+        "step_number": 3,
+        "from_indicator": "echallan-pay-01.example",
+        "from_category": "domain",
+        "relationship_type": "uses_phishing_kit",
+        "to_indicator": "KIT-ECHALLAN",
+        "to_category": "phishing_kit",
+        "confidence_level": "High",
+        "plain_language_explanation": "echallan-pay-01.example (domain) and KIT-ECHALLAN (phishing_kit) are connected via 'uses_phishing_kit' with confidence 0.85 (high). Supporting evidence: echallan-pay-01.example uses phishing kit KIT-ECHALLAN. Included at traversal depth 1 because confidence 0.85 meets the minimum threshold 0.80 for 'uses_phishing_kit'.",
+        "evidence": "echallan-pay-01.example uses phishing kit KIT-ECHALLAN"
+      },
+      {
+        "step_number": 4,
+        "from_indicator": "echallan-pay-02.example",
+        "from_category": "domain",
+        "relationship_type": "uses_certificate",
+        "to_indicator": "CERT-102",
+        "to_category": "ssl_certificate",
+        "confidence_level": "High",
+        "plain_language_explanation": "echallan-pay-02.example (domain) and CERT-102 (certificate) are connected via 'uses_certificate' with confidence 0.90 (high). Supporting evidence: echallan-pay-02.example uses certificate CERT-102. Included at traversal depth 2 because confidence 0.90 meets the minimum threshold 0.80 for 'uses_certificate'.",
+        "evidence": "echallan-pay-02.example uses certificate CERT-102"
+      },
+      {
+        "step_number": 5,
+        "from_indicator": "challan-settle-14.example",
+        "from_category": "domain",
+        "relationship_type": "uses_certificate",
+        "to_indicator": "CERT-101",
+        "to_category": "ssl_certificate",
+        "confidence_level": "High",
+        "plain_language_explanation": "challan-settle-14.example (domain) and CERT-101 (certificate) are connected via 'uses_certificate' with confidence 0.90 (high). Supporting evidence: challan-settle-14.example uses certificate CERT-101. Included at traversal depth 2 because confidence 0.90 meets the minimum threshold 0.80 for 'uses_certificate'.",
+        "evidence": "challan-settle-14.example uses certificate CERT-101"
+      },
+      {
+        "step_number": 6,
+        "from_indicator": "challan-settle-15.example",
+        "from_category": "domain",
+        "relationship_type": "uses_certificate",
+        "to_indicator": "CERT-101",
+        "to_category": "ssl_certificate",
+        "confidence_level": "High",
+        "plain_language_explanation": "challan-settle-15.example (domain) and CERT-101 (certificate) are connected via 'uses_certificate' with confidence 0.90 (high). Supporting evidence: challan-settle-15.example uses certificate CERT-101. Included at traversal depth 2 because confidence 0.90 meets the minimum threshold 0.80 for 'uses_certificate'.",
+        "evidence": "challan-settle-15.example uses certificate CERT-101"
+      },
+      {
+        "step_number": 7,
+        "from_indicator": "challan-settle-15.example",
+        "from_category": "domain",
+        "relationship_type": "uses_certificate",
+        "to_indicator": "CERT-102",
+        "to_category": "ssl_certificate",
+        "confidence_level": "High",
+        "plain_language_explanation": "challan-settle-15.example (domain) and CERT-102 (certificate) are connected via 'uses_certificate' with confidence 0.90 (high). Supporting evidence: challan-settle-15.example uses certificate CERT-102. Included at traversal depth 2 because confidence 0.90 meets the minimum threshold 0.80 for 'uses_certificate'.",
+        "evidence": "challan-settle-15.example uses certificate CERT-102"
+      },
+      {
+        "step_number": 8,
+        "from_indicator": "challan-settle-16.example",
+        "from_category": "domain",
+        "relationship_type": "uses_certificate",
+        "to_indicator": "CERT-102",
+        "to_category": "ssl_certificate",
+        "confidence_level": "High",
+        "plain_language_explanation": "challan-settle-16.example (domain) and CERT-102 (certificate) are connected via 'uses_certificate' with confidence 0.90 (high). Supporting evidence: challan-settle-16.example uses certificate CERT-102. Included at traversal depth 2 because confidence 0.90 meets the minimum threshold 0.80 for 'uses_certificate'.",
+        "evidence": "challan-settle-16.example uses certificate CERT-102"
+      },
+      {
+        "step_number": 9,
+        "from_indicator": "motor-fine-desk-17.example",
+        "from_category": "domain",
+        "relationship_type": "uses_certificate",
+        "to_indicator": "CERT-101",
+        "to_category": "ssl_certificate",
+        "confidence_level": "High",
+        "plain_language_explanation": "motor-fine-desk-17.example (domain) and CERT-101 (certificate) are connected via 'uses_certificate' with confidence 0.90 (high). Supporting evidence: motor-fine-desk-17.example uses certificate CERT-101. Included at traversal depth 2 because confidence 0.90 meets the minimum threshold 0.80 for 'uses_certificate'.",
+        "evidence": "motor-fine-desk-17.example uses certificate CERT-101"
+      },
+      {
+        "step_number": 10,
+        "from_indicator": "motor-fine-desk-18.example",
+        "from_category": "domain",
+        "relationship_type": "uses_certificate",
+        "to_indicator": "CERT-102",
+        "to_category": "ssl_certificate",
+        "confidence_level": "High",
+        "plain_language_explanation": "motor-fine-desk-18.example (domain) and CERT-102 (certificate) are connected via 'uses_certificate' with confidence 0.90 (high). Supporting evidence: motor-fine-desk-18.example uses certificate CERT-102. Included at traversal depth 2 because confidence 0.90 meets the minimum threshold 0.80 for 'uses_certificate'.",
+        "evidence": "motor-fine-desk-18.example uses certificate CERT-102"
+      },
+      {
+        "step_number": 11,
+        "from_indicator": "echallan-pay-02.example",
+        "from_category": "domain",
+        "relationship_type": "uses_certificate",
+        "to_indicator": "CERT-103",
+        "to_category": "ssl_certificate",
+        "confidence_level": "High",
+        "plain_language_explanation": "echallan-pay-02.example (domain) and CERT-103 (certificate) are connected via 'uses_certificate' with confidence 0.90 (high). Supporting evidence: echallan-pay-02.example uses certificate CERT-103. Included at traversal depth 3 because confidence 0.90 meets the minimum threshold 0.80 for 'uses_certificate'.",
+        "evidence": "echallan-pay-02.example uses certificate CERT-103"
+      },
+      {
+        "step_number": 12,
+        "from_indicator": "challan-settle-14.example",
+        "from_category": "domain",
+        "relationship_type": "uses_phishing_kit",
+        "to_indicator": "KIT-ECHALLAN",
+        "to_category": "phishing_kit",
+        "confidence_level": "High",
+        "plain_language_explanation": "challan-settle-14.example (domain) and KIT-ECHALLAN (phishing_kit) are connected via 'uses_phishing_kit' with confidence 0.85 (high). Supporting evidence: challan-settle-14.example uses phishing kit KIT-ECHALLAN. Included at traversal depth 3 because confidence 0.85 meets the minimum threshold 0.80 for 'uses_phishing_kit'.",
+        "evidence": "challan-settle-14.example uses phishing kit KIT-ECHALLAN"
+      },
+      {
+        "step_number": 13,
+        "from_indicator": "challan-settle-16.example",
+        "from_category": "domain",
+        "relationship_type": "uses_certificate",
+        "to_indicator": "CERT-103",
+        "to_category": "ssl_certificate",
+        "confidence_level": "High",
+        "plain_language_explanation": "challan-settle-16.example (domain) and CERT-103 (certificate) are connected via 'uses_certificate' with confidence 0.90 (high). Supporting evidence: challan-settle-16.example uses certificate CERT-103. Included at traversal depth 3 because confidence 0.90 meets the minimum threshold 0.80 for 'uses_certificate'.",
+        "evidence": "challan-settle-16.example uses certificate CERT-103"
+      },
+      {
+        "step_number": 14,
+        "from_indicator": "challan-settle-15.example",
+        "from_category": "domain",
+        "relationship_type": "references_upi",
+        "to_indicator": "parivahanpay03@upi.example",
+        "to_category": "upi_id",
+        "confidence_level": "High",
+        "plain_language_explanation": "challan-settle-15.example (domain) and parivahanpay03@upi.example (upi) are connected via 'references_upi' with confidence 0.92 (high). Supporting evidence: challan-settle-15.example references UPI ID parivahanpay03@upi.example. Included at traversal depth 3 because confidence 0.92 meets the minimum threshold 0.85 for 'references_upi'.",
+        "evidence": "challan-settle-15.example references UPI ID parivahanpay03@upi.example"
+      },
+      {
+        "step_number": 15,
+        "from_indicator": "challan-settle-16.example",
+        "from_category": "domain",
+        "relationship_type": "contains_tracking_id",
+        "to_indicator": "TRACK-101",
+        "to_category": "tracking_id",
+        "confidence_level": "High",
+        "plain_language_explanation": "challan-settle-16.example (domain) and TRACK-101 (tracking_id) are connected via 'contains_tracking_id' with confidence 0.88 (high). Supporting evidence: challan-settle-16.example contains tracking ID TRACK-101. Included at traversal depth 3 because confidence 0.88 meets the minimum threshold 0.80 for 'contains_tracking_id'.",
+        "evidence": "challan-settle-16.example contains tracking ID TRACK-101"
+      },
+      {
+        "step_number": 16,
+        "from_indicator": "motor-fine-desk-17.example",
+        "from_category": "domain",
+        "relationship_type": "references_upi",
+        "to_indicator": "roadfine04@upi.example",
+        "to_category": "upi_id",
+        "confidence_level": "High",
+        "plain_language_explanation": "motor-fine-desk-17.example (domain) and roadfine04@upi.example (upi) are connected via 'references_upi' with confidence 0.92 (high). Supporting evidence: motor-fine-desk-17.example references UPI ID roadfine04@upi.example. Included at traversal depth 3 because confidence 0.92 meets the minimum threshold 0.85 for 'references_upi'.",
+        "evidence": "motor-fine-desk-17.example references UPI ID roadfine04@upi.example"
+      },
+      {
+        "step_number": 17,
+        "from_indicator": "motor-fine-desk-18.example",
+        "from_category": "domain",
+        "relationship_type": "references_phone",
+        "to_indicator": "+91-0000000104",
+        "to_category": "phone_number",
+        "confidence_level": "High",
+        "plain_language_explanation": "motor-fine-desk-18.example (domain) and +91-0000000104 (phone) are connected via 'references_phone' with confidence 0.84 (high). Supporting evidence: motor-fine-desk-18.example references phone number +91-0000000104. Included at traversal depth 3 because confidence 0.84 meets the minimum threshold 0.80 for 'references_phone'.",
+        "evidence": "motor-fine-desk-18.example references phone number +91-0000000104"
+      },
+      {
+        "step_number": 18,
+        "from_indicator": "echallan-pay-03.example",
+        "from_category": "domain",
+        "relationship_type": "uses_certificate",
+        "to_indicator": "CERT-103",
+        "to_category": "ssl_certificate",
+        "confidence_level": "High",
+        "plain_language_explanation": "echallan-pay-03.example (domain) and CERT-103 (certificate) are connected via 'uses_certificate' with confidence 0.90 (high). Supporting evidence: echallan-pay-03.example uses certificate CERT-103. Included at traversal depth 4 because confidence 0.90 meets the minimum threshold 0.80 for 'uses_certificate'.",
+        "evidence": "echallan-pay-03.example uses certificate CERT-103"
+      },
+      {
+        "step_number": 19,
+        "from_indicator": "echallan-pay-03.example",
+        "from_category": "domain",
+        "relationship_type": "contains_tracking_id",
+        "to_indicator": "TRACK-101",
+        "to_category": "tracking_id",
+        "confidence_level": "High",
+        "plain_language_explanation": "echallan-pay-03.example (domain) and TRACK-101 (tracking_id) are connected via 'contains_tracking_id' with confidence 0.88 (high). Supporting evidence: echallan-pay-03.example contains tracking ID TRACK-101. Included at traversal depth 4 because confidence 0.88 meets the minimum threshold 0.80 for 'contains_tracking_id'.",
+        "evidence": "echallan-pay-03.example contains tracking ID TRACK-101"
+      },
+      {
+        "step_number": 20,
+        "from_indicator": "echallan-pay-04.example",
+        "from_category": "domain",
+        "relationship_type": "contains_tracking_id",
+        "to_indicator": "TRACK-101",
+        "to_category": "tracking_id",
+        "confidence_level": "High",
+        "plain_language_explanation": "echallan-pay-04.example (domain) and TRACK-101 (tracking_id) are connected via 'contains_tracking_id' with confidence 0.88 (high). Supporting evidence: echallan-pay-04.example contains tracking ID TRACK-101. Included at traversal depth 4 because confidence 0.88 meets the minimum threshold 0.80 for 'contains_tracking_id'.",
+        "evidence": "echallan-pay-04.example contains tracking ID TRACK-101"
+      },
+      {
+        "step_number": 21,
+        "from_indicator": "parivahan-fine-08.example",
+        "from_category": "domain",
+        "relationship_type": "references_upi",
+        "to_indicator": "parivahanpay03@upi.example",
+        "to_category": "upi_id",
+        "confidence_level": "High",
+        "plain_language_explanation": "parivahan-fine-08.example (domain) and parivahanpay03@upi.example (upi) are connected via 'references_upi' with confidence 0.92 (high). Supporting evidence: parivahan-fine-08.example references UPI ID parivahanpay03@upi.example. Included at traversal depth 4 because confidence 0.92 meets the minimum threshold 0.85 for 'references_upi'.",
+        "evidence": "parivahan-fine-08.example references UPI ID parivahanpay03@upi.example"
+      },
+      {
+        "step_number": 22,
+        "from_indicator": "traffic-notice-09.example",
+        "from_category": "domain",
+        "relationship_type": "references_upi",
+        "to_indicator": "parivahanpay03@upi.example",
+        "to_category": "upi_id",
+        "confidence_level": "High",
+        "plain_language_explanation": "traffic-notice-09.example (domain) and parivahanpay03@upi.example (upi) are connected via 'references_upi' with confidence 0.92 (high). Supporting evidence: traffic-notice-09.example references UPI ID parivahanpay03@upi.example. Included at traversal depth 4 because confidence 0.92 meets the minimum threshold 0.85 for 'references_upi'.",
+        "evidence": "traffic-notice-09.example references UPI ID parivahanpay03@upi.example"
+      },
+      {
+        "step_number": 23,
+        "from_indicator": "motor-fine-desk-19.example",
+        "from_category": "domain",
+        "relationship_type": "uses_certificate",
+        "to_indicator": "CERT-103",
+        "to_category": "ssl_certificate",
+        "confidence_level": "High",
+        "plain_language_explanation": "motor-fine-desk-19.example (domain) and CERT-103 (certificate) are connected via 'uses_certificate' with confidence 0.90 (high). Supporting evidence: motor-fine-desk-19.example uses certificate CERT-103. Included at traversal depth 4 because confidence 0.90 meets the minimum threshold 0.80 for 'uses_certificate'.",
+        "evidence": "motor-fine-desk-19.example uses certificate CERT-103"
+      },
+      {
+        "step_number": 24,
+        "from_indicator": "motor-fine-desk-19.example",
+        "from_category": "domain",
+        "relationship_type": "references_upi",
+        "to_indicator": "parivahanpay03@upi.example",
+        "to_category": "upi_id",
+        "confidence_level": "High",
+        "plain_language_explanation": "motor-fine-desk-19.example (domain) and parivahanpay03@upi.example (upi) are connected via 'references_upi' with confidence 0.92 (high). Supporting evidence: motor-fine-desk-19.example references UPI ID parivahanpay03@upi.example. Included at traversal depth 4 because confidence 0.92 meets the minimum threshold 0.85 for 'references_upi'.",
+        "evidence": "motor-fine-desk-19.example references UPI ID parivahanpay03@upi.example"
+      },
+      {
+        "step_number": 25,
+        "from_indicator": "motor-fine-desk-20.example",
+        "from_category": "domain",
+        "relationship_type": "contains_tracking_id",
+        "to_indicator": "TRACK-101",
+        "to_category": "tracking_id",
+        "confidence_level": "High",
+        "plain_language_explanation": "motor-fine-desk-20.example (domain) and TRACK-101 (tracking_id) are connected via 'contains_tracking_id' with confidence 0.88 (high). Supporting evidence: motor-fine-desk-20.example contains tracking ID TRACK-101. Included at traversal depth 4 because confidence 0.88 meets the minimum threshold 0.80 for 'contains_tracking_id'.",
+        "evidence": "motor-fine-desk-20.example contains tracking ID TRACK-101"
+      }
+    ],
+    "weak_contextual_links_summary": "9 weak contextual link(s) (shared hosting IP or hosting provider) were retained for reference without pivoting outward into co-hosted third-party websites. Recorded phishing kit KIT-ECHALLAN without bridging outward across domains (kit reuse alone does not prove common campaign ownership). Excluded 9 weak or below-threshold relationship(s) from outward expansion (shared IP/provider links do not establish common campaign ownership)."
+  },
+  "investigation_graph": {
+    "graph": {
+      "nodes": [
+        {
+          "id": "IND-0001",
+          "label": "echallan-pay-01.example",
+          "category": "domain",
+          "is_seed": true,
+          "hop_distance": 0,
+          "confidence_level": "High",
+          "metadata": {
+            "brand": "State Traffic Challan Portal",
+            "registrar": "ExampleReg-IN"
+          }
+        },
+        {
+          "id": "IND-0021",
+          "label": "CERT-101",
+          "category": "ssl_certificate",
+          "is_seed": false,
+          "hop_distance": 1,
+          "confidence_level": "High",
+          "metadata": {
+            "issuer": "ExampleTLS-CA"
+          }
+        },
+        {
+          "id": "IND-0022",
+          "label": "CERT-102",
+          "category": "ssl_certificate",
+          "is_seed": false,
+          "hop_distance": 1,
+          "confidence_level": "High",
+          "metadata": {
+            "issuer": "ExampleTLS-CA"
+          }
+        },
+        {
+          "id": "IND-0024",
+          "label": "KIT-ECHALLAN",
+          "category": "phishing_kit",
+          "is_seed": false,
+          "hop_distance": 1,
+          "confidence_level": "High",
+          "metadata": {
+            "template_family": "KIT-ECHALLAN"
+          }
+        },
+        {
+          "id": "IND-0038",
+          "label": "192.0.2.11",
+          "category": "ip_address",
+          "is_seed": false,
+          "hop_distance": 1,
+          "confidence_level": "Low",
+          "metadata": {
+            "subnet": "192.0.2.0/24"
+          }
+        },
+        {
+          "id": "IND-0121",
+          "label": "PROV-BHARATCLOUD",
+          "category": "hosting_provider",
+          "is_seed": false,
+          "hop_distance": 1,
+          "confidence_level": "Very Low",
+          "metadata": {
+            "asn": "AS64512"
+          }
+        },
+        {
+          "id": "IND-0002",
+          "label": "echallan-pay-02.example",
+          "category": "domain",
+          "is_seed": false,
+          "hop_distance": 2,
+          "confidence_level": "High",
+          "metadata": {
+            "brand": "Parivahan Fine Settlement",
+            "registrar": "BharatNames-Example"
+          }
+        },
+        {
+          "id": "IND-0014",
+          "label": "challan-settle-14.example",
+          "category": "domain",
+          "is_seed": false,
+          "hop_distance": 2,
+          "confidence_level": "High",
+          "metadata": {
+            "brand": "Parivahan Fine Settlement",
+            "registrar": "BharatNames-Example"
+          }
+        },
+        {
+          "id": "IND-0015",
+          "label": "challan-settle-15.example",
+          "category": "domain",
+          "is_seed": false,
+          "hop_distance": 2,
+          "confidence_level": "High",
+          "metadata": {
+            "brand": "City E-Challan Desk",
+            "registrar": "ExampleReg-IN"
+          }
+        },
+        {
+          "id": "IND-0016",
+          "label": "challan-settle-16.example",
+          "category": "domain",
+          "is_seed": false,
+          "hop_distance": 2,
+          "confidence_level": "High",
+          "metadata": {
+            "brand": "State Traffic Challan Portal",
+            "registrar": "BharatNames-Example"
+          }
+        },
+        {
+          "id": "IND-0017",
+          "label": "motor-fine-desk-17.example",
+          "category": "domain",
+          "is_seed": false,
+          "hop_distance": 2,
+          "confidence_level": "High",
+          "metadata": {
+            "brand": "Parivahan Fine Settlement",
+            "registrar": "ExampleReg-IN"
+          }
+        },
+        {
+          "id": "IND-0018",
+          "label": "motor-fine-desk-18.example",
+          "category": "domain",
+          "is_seed": false,
+          "hop_distance": 2,
+          "confidence_level": "High",
+          "metadata": {
+            "brand": "City E-Challan Desk",
+            "registrar": "BharatNames-Example"
+          }
+        },
+        {
+          "id": "IND-0023",
+          "label": "CERT-103",
+          "category": "ssl_certificate",
+          "is_seed": false,
+          "hop_distance": 3,
+          "confidence_level": "High",
+          "metadata": {
+            "issuer": "ExampleTLS-CA"
+          }
+        },
+        {
+          "id": "IND-0025",
+          "label": "TRACK-101",
+          "category": "tracking_id",
+          "is_seed": false,
+          "hop_distance": 3,
+          "confidence_level": "High",
+          "metadata": {
+            "vendor": "ExampleMetrics"
+          }
+        },
+        {
+          "id": "IND-0030",
+          "label": "parivahanpay03@upi.example",
+          "category": "upi_id",
+          "is_seed": false,
+          "hop_distance": 3,
+          "confidence_level": "High",
+          "metadata": {
+            "psp": "upi.example"
+          }
+        },
+        {
+          "id": "IND-0031",
+          "label": "roadfine04@upi.example",
+          "category": "upi_id",
+          "is_seed": false,
+          "hop_distance": 3,
+          "confidence_level": "High",
+          "metadata": {
+            "psp": "upi.example"
+          }
+        },
+        {
+          "id": "IND-0035",
+          "label": "+91-0000000104",
+          "category": "phone_number",
+          "is_seed": false,
+          "hop_distance": 3,
+          "confidence_level": "High",
+          "metadata": {
+            "contact_type": "helpline"
+          }
+        },
+        {
+          "id": "IND-0039",
+          "label": "192.0.2.12",
+          "category": "ip_address",
+          "is_seed": false,
+          "hop_distance": 3,
+          "confidence_level": "Low",
+          "metadata": {
+            "subnet": "192.0.2.0/24"
+          }
+        },
+        {
+          "id": "IND-0003",
+          "label": "echallan-pay-03.example",
+          "category": "domain",
+          "is_seed": false,
+          "hop_distance": 4,
+          "confidence_level": "High",
+          "metadata": {
+            "brand": "City E-Challan Desk",
+            "registrar": "ExampleReg-IN"
+          }
+        },
+        {
+          "id": "IND-0004",
+          "label": "echallan-pay-04.example",
+          "category": "domain",
+          "is_seed": false,
+          "hop_distance": 4,
+          "confidence_level": "High",
+          "metadata": {
+            "brand": "State Traffic Challan Portal",
+            "registrar": "BharatNames-Example"
+          }
+        },
+        {
+          "id": "IND-0008",
+          "label": "parivahan-fine-08.example",
+          "category": "domain",
+          "is_seed": false,
+          "hop_distance": 4,
+          "confidence_level": "High",
+          "metadata": {
+            "brand": "Parivahan Fine Settlement",
+            "registrar": "BharatNames-Example"
+          }
+        },
+        {
+          "id": "IND-0009",
+          "label": "traffic-notice-09.example",
+          "category": "domain",
+          "is_seed": false,
+          "hop_distance": 4,
+          "confidence_level": "High",
+          "metadata": {
+            "brand": "City E-Challan Desk",
+            "registrar": "ExampleReg-IN"
+          }
+        },
+        {
+          "id": "IND-0019",
+          "label": "motor-fine-desk-19.example",
+          "category": "domain",
+          "is_seed": false,
+          "hop_distance": 4,
+          "confidence_level": "High",
+          "metadata": {
+            "brand": "State Traffic Challan Portal",
+            "registrar": "ExampleReg-IN"
+          }
+        },
+        {
+          "id": "IND-0020",
+          "label": "motor-fine-desk-20.example",
+          "category": "domain",
+          "is_seed": false,
+          "hop_distance": 4,
+          "confidence_level": "High",
+          "metadata": {
+            "brand": "Parivahan Fine Settlement",
+            "registrar": "BharatNames-Example"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "REL-0001",
+          "source": "IND-0001",
+          "target": "IND-0021",
+          "relationship_type": "uses_certificate",
+          "confidence_level": "High",
+          "confidence_score": 0.9,
+          "pivot_followed": true,
+          "label": "uses_certificate (High)",
+          "evidence": "echallan-pay-01.example uses certificate CERT-101"
+        },
+        {
+          "id": "REL-0002",
+          "source": "IND-0001",
+          "target": "IND-0022",
+          "relationship_type": "uses_certificate",
+          "confidence_level": "High",
+          "confidence_score": 0.9,
+          "pivot_followed": true,
+          "label": "uses_certificate (High)",
+          "evidence": "echallan-pay-01.example uses certificate CERT-102"
+        },
+        {
+          "id": "REL-0033",
+          "source": "IND-0001",
+          "target": "IND-0024",
+          "relationship_type": "uses_phishing_kit",
+          "confidence_level": "High",
+          "confidence_score": 0.85,
+          "pivot_followed": true,
+          "label": "uses_phishing_kit (High)",
+          "evidence": "echallan-pay-01.example uses phishing kit KIT-ECHALLAN"
+        },
+        {
+          "id": "REL-0003",
+          "source": "IND-0002",
+          "target": "IND-0022",
+          "relationship_type": "uses_certificate",
+          "confidence_level": "High",
+          "confidence_score": 0.9,
+          "pivot_followed": true,
+          "label": "uses_certificate (High)",
+          "evidence": "echallan-pay-02.example uses certificate CERT-102"
+        },
+        {
+          "id": "REL-0028",
+          "source": "IND-0014",
+          "target": "IND-0021",
+          "relationship_type": "uses_certificate",
+          "confidence_level": "High",
+          "confidence_score": 0.9,
+          "pivot_followed": true,
+          "label": "uses_certificate (High)",
+          "evidence": "challan-settle-14.example uses certificate CERT-101"
+        },
+        {
+          "id": "REL-0029",
+          "source": "IND-0015",
+          "target": "IND-0021",
+          "relationship_type": "uses_certificate",
+          "confidence_level": "High",
+          "confidence_score": 0.9,
+          "pivot_followed": true,
+          "label": "uses_certificate (High)",
+          "evidence": "challan-settle-15.example uses certificate CERT-101"
+        },
+        {
+          "id": "REL-0030",
+          "source": "IND-0015",
+          "target": "IND-0022",
+          "relationship_type": "uses_certificate",
+          "confidence_level": "High",
+          "confidence_score": 0.9,
+          "pivot_followed": true,
+          "label": "uses_certificate (High)",
+          "evidence": "challan-settle-15.example uses certificate CERT-102"
+        },
+        {
+          "id": "REL-0031",
+          "source": "IND-0016",
+          "target": "IND-0022",
+          "relationship_type": "uses_certificate",
+          "confidence_level": "High",
+          "confidence_score": 0.9,
+          "pivot_followed": true,
+          "label": "uses_certificate (High)",
+          "evidence": "challan-settle-16.example uses certificate CERT-102"
+        },
+        {
+          "id": "REL-0041",
+          "source": "IND-0017",
+          "target": "IND-0021",
+          "relationship_type": "uses_certificate",
+          "confidence_level": "High",
+          "confidence_score": 0.9,
+          "pivot_followed": true,
+          "label": "uses_certificate (High)",
+          "evidence": "motor-fine-desk-17.example uses certificate CERT-101"
+        },
+        {
+          "id": "REL-0043",
+          "source": "IND-0018",
+          "target": "IND-0022",
+          "relationship_type": "uses_certificate",
+          "confidence_level": "High",
+          "confidence_score": 0.9,
+          "pivot_followed": true,
+          "label": "uses_certificate (High)",
+          "evidence": "motor-fine-desk-18.example uses certificate CERT-102"
+        },
+        {
+          "id": "REL-0004",
+          "source": "IND-0002",
+          "target": "IND-0023",
+          "relationship_type": "uses_certificate",
+          "confidence_level": "High",
+          "confidence_score": 0.9,
+          "pivot_followed": true,
+          "label": "uses_certificate (High)",
+          "evidence": "echallan-pay-02.example uses certificate CERT-103"
+        },
+        {
+          "id": "REL-0027",
+          "source": "IND-0014",
+          "target": "IND-0024",
+          "relationship_type": "uses_phishing_kit",
+          "confidence_level": "High",
+          "confidence_score": 0.85,
+          "pivot_followed": true,
+          "label": "uses_phishing_kit (High)",
+          "evidence": "challan-settle-14.example uses phishing kit KIT-ECHALLAN"
+        },
+        {
+          "id": "REL-0032",
+          "source": "IND-0016",
+          "target": "IND-0023",
+          "relationship_type": "uses_certificate",
+          "confidence_level": "High",
+          "confidence_score": 0.9,
+          "pivot_followed": true,
+          "label": "uses_certificate (High)",
+          "evidence": "challan-settle-16.example uses certificate CERT-103"
+        },
+        {
+          "id": "REL-0038",
+          "source": "IND-0015",
+          "target": "IND-0030",
+          "relationship_type": "references_upi",
+          "confidence_level": "High",
+          "confidence_score": 0.92,
+          "pivot_followed": true,
+          "label": "references_upi (High)",
+          "evidence": "challan-settle-15.example references UPI ID parivahanpay03@upi.example"
+        },
+        {
+          "id": "REL-0039",
+          "source": "IND-0016",
+          "target": "IND-0025",
+          "relationship_type": "contains_tracking_id",
+          "confidence_level": "High",
+          "confidence_score": 0.88,
+          "pivot_followed": true,
+          "label": "contains_tracking_id (High)",
+          "evidence": "challan-settle-16.example contains tracking ID TRACK-101"
+        },
+        {
+          "id": "REL-0042",
+          "source": "IND-0017",
+          "target": "IND-0031",
+          "relationship_type": "references_upi",
+          "confidence_level": "High",
+          "confidence_score": 0.92,
+          "pivot_followed": true,
+          "label": "references_upi (High)",
+          "evidence": "motor-fine-desk-17.example references UPI ID roadfine04@upi.example"
+        },
+        {
+          "id": "REL-0044",
+          "source": "IND-0018",
+          "target": "IND-0035",
+          "relationship_type": "references_phone",
+          "confidence_level": "High",
+          "confidence_score": 0.84,
+          "pivot_followed": true,
+          "label": "references_phone (High)",
+          "evidence": "motor-fine-desk-18.example references phone number +91-0000000104"
+        },
+        {
+          "id": "REL-0005",
+          "source": "IND-0003",
+          "target": "IND-0023",
+          "relationship_type": "uses_certificate",
+          "confidence_level": "High",
+          "confidence_score": 0.9,
+          "pivot_followed": true,
+          "label": "uses_certificate (High)",
+          "evidence": "echallan-pay-03.example uses certificate CERT-103"
+        },
+        {
+          "id": "REL-0006",
+          "source": "IND-0003",
+          "target": "IND-0025",
+          "relationship_type": "contains_tracking_id",
+          "confidence_level": "High",
+          "confidence_score": 0.88,
+          "pivot_followed": true,
+          "label": "contains_tracking_id (High)",
+          "evidence": "echallan-pay-03.example contains tracking ID TRACK-101"
+        },
+        {
+          "id": "REL-0007",
+          "source": "IND-0004",
+          "target": "IND-0025",
+          "relationship_type": "contains_tracking_id",
+          "confidence_level": "High",
+          "confidence_score": 0.88,
+          "pivot_followed": true,
+          "label": "contains_tracking_id (High)",
+          "evidence": "echallan-pay-04.example contains tracking ID TRACK-101"
+        },
+        {
+          "id": "REL-0016",
+          "source": "IND-0008",
+          "target": "IND-0030",
+          "relationship_type": "references_upi",
+          "confidence_level": "High",
+          "confidence_score": 0.92,
+          "pivot_followed": true,
+          "label": "references_upi (High)",
+          "evidence": "parivahan-fine-08.example references UPI ID parivahanpay03@upi.example"
+        },
+        {
+          "id": "REL-0017",
+          "source": "IND-0009",
+          "target": "IND-0030",
+          "relationship_type": "references_upi",
+          "confidence_level": "High",
+          "confidence_score": 0.92,
+          "pivot_followed": true,
+          "label": "references_upi (High)",
+          "evidence": "traffic-notice-09.example references UPI ID parivahanpay03@upi.example"
+        },
+        {
+          "id": "REL-0045",
+          "source": "IND-0019",
+          "target": "IND-0023",
+          "relationship_type": "uses_certificate",
+          "confidence_level": "High",
+          "confidence_score": 0.9,
+          "pivot_followed": true,
+          "label": "uses_certificate (High)",
+          "evidence": "motor-fine-desk-19.example uses certificate CERT-103"
+        },
+        {
+          "id": "REL-0046",
+          "source": "IND-0019",
+          "target": "IND-0030",
+          "relationship_type": "references_upi",
+          "confidence_level": "High",
+          "confidence_score": 0.92,
+          "pivot_followed": true,
+          "label": "references_upi (High)",
+          "evidence": "motor-fine-desk-19.example references UPI ID parivahanpay03@upi.example"
+        },
+        {
+          "id": "REL-0047",
+          "source": "IND-0020",
+          "target": "IND-0025",
+          "relationship_type": "contains_tracking_id",
+          "confidence_level": "High",
+          "confidence_score": 0.88,
+          "pivot_followed": true,
+          "label": "contains_tracking_id (High)",
+          "evidence": "motor-fine-desk-20.example contains tracking ID TRACK-101"
+        },
+        {
+          "id": "REL-0049",
+          "source": "IND-0001",
+          "target": "IND-0038",
+          "relationship_type": "hosted_on_ip",
+          "confidence_level": "Low",
+          "confidence_score": 0.3,
+          "pivot_followed": false,
+          "label": "hosted_on_ip (Low)",
+          "evidence": "echallan-pay-01.example is hosted on IP 192.0.2.11"
+        },
+        {
+          "id": "REL-0523",
+          "source": "IND-0001",
+          "target": "IND-0121",
+          "relationship_type": "uses_hosting_provider",
+          "confidence_level": "Very Low",
+          "confidence_score": 0.15,
+          "pivot_followed": false,
+          "label": "uses_hosting_provider (Very Low)",
+          "evidence": "echallan-pay-01.example is hosted by provider PROV-BHARATCLOUD"
+        },
+        {
+          "id": "REL-0050",
+          "source": "IND-0002",
+          "target": "IND-0039",
+          "relationship_type": "hosted_on_ip",
+          "confidence_level": "Low",
+          "confidence_score": 0.3,
+          "pivot_followed": false,
+          "label": "hosted_on_ip (Low)",
+          "evidence": "echallan-pay-02.example is hosted on IP 192.0.2.12"
+        },
+        {
+          "id": "REL-0062",
+          "source": "IND-0014",
+          "target": "IND-0038",
+          "relationship_type": "hosted_on_ip",
+          "confidence_level": "Low",
+          "confidence_score": 0.3,
+          "pivot_followed": false,
+          "label": "hosted_on_ip (Low)",
+          "evidence": "challan-settle-14.example is hosted on IP 192.0.2.11"
+        },
+        {
+          "id": "REL-0063",
+          "source": "IND-0015",
+          "target": "IND-0038",
+          "relationship_type": "hosted_on_ip",
+          "confidence_level": "Low",
+          "confidence_score": 0.3,
+          "pivot_followed": false,
+          "label": "hosted_on_ip (Low)",
+          "evidence": "challan-settle-15.example is hosted on IP 192.0.2.11"
+        },
+        {
+          "id": "REL-0064",
+          "source": "IND-0016",
+          "target": "IND-0038",
+          "relationship_type": "hosted_on_ip",
+          "confidence_level": "Low",
+          "confidence_score": 0.3,
+          "pivot_followed": false,
+          "label": "hosted_on_ip (Low)",
+          "evidence": "challan-settle-16.example is hosted on IP 192.0.2.11"
+        },
+        {
+          "id": "REL-0065",
+          "source": "IND-0017",
+          "target": "IND-0038",
+          "relationship_type": "hosted_on_ip",
+          "confidence_level": "Low",
+          "confidence_score": 0.3,
+          "pivot_followed": false,
+          "label": "hosted_on_ip (Low)",
+          "evidence": "motor-fine-desk-17.example is hosted on IP 192.0.2.11"
+        },
+        {
+          "id": "REL-0066",
+          "source": "IND-0018",
+          "target": "IND-0039",
+          "relationship_type": "hosted_on_ip",
+          "confidence_level": "Low",
+          "confidence_score": 0.3,
+          "pivot_followed": false,
+          "label": "hosted_on_ip (Low)",
+          "evidence": "motor-fine-desk-18.example is hosted on IP 192.0.2.12"
+        },
+        {
+          "id": "REL-0524",
+          "source": "IND-0002",
+          "target": "IND-0121",
+          "relationship_type": "uses_hosting_provider",
+          "confidence_level": "Very Low",
+          "confidence_score": 0.15,
+          "pivot_followed": false,
+          "label": "uses_hosting_provider (Very Low)",
+          "evidence": "echallan-pay-02.example is hosted by provider PROV-BHARATCLOUD"
+        }
+      ]
+    },
+    "category_legend": {
+      "domain": "Website Domain (#2563EB Blue)",
+      "upi_id": "Synthetic UPI Payment ID (#059669 Emerald)",
+      "phone_number": "Contact Phone Number (#D97706 Amber)",
+      "ssl_certificate": "SSL/TLS Certificate (#7C3AED Violet)",
+      "phishing_kit": "Phishing Kit / Template (#DC2626 Red)",
+      "tracking_id": "Analytics / Tracking ID (#0891B2 Cyan)",
+      "email": "Contact Email Address (#EA580C Orange)",
+      "ip_address": "Hosting IP Address - Contextual (#64748B Slate)",
+      "hosting_provider": "Hosting Provider - Contextual (#94A3B8 Light Slate)"
+    },
+    "visual_caption": "Solid lines indicate strong/corroborating technical pivots traversed during investigation; dashed lines indicate low-confidence hosting context where expansion stopped."
+  },
+  "timeline": [
+    {
+      "event_date": "2026-11-15T13:39:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0001",
+      "indicator_value": "echallan-pay-01.example",
+      "event_description": "DOMAIN 'echallan-pay-01.example' first recorded in synthetic dataset.",
+      "supporting_record_id": "IND-0001"
+    },
+    {
+      "event_date": "2026-11-15T23:43:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0021",
+      "indicator_value": "CERT-101",
+      "event_description": "SSL CERTIFICATE 'CERT-101' first recorded in synthetic dataset.",
+      "supporting_record_id": "IND-0021"
+    },
+    {
+      "event_date": "2026-11-17T07:58:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0003",
+      "indicator_value": "echallan-pay-03.example",
+      "event_description": "DOMAIN 'echallan-pay-03.example' first recorded in synthetic dataset.",
+      "supporting_record_id": "IND-0003"
+    },
+    {
+      "event_date": "2026-11-18T15:11:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0014",
+      "indicator_value": "challan-settle-14.example",
+      "event_description": "DOMAIN 'challan-settle-14.example' first recorded in synthetic dataset.",
+      "supporting_record_id": "IND-0014"
+    },
+    {
+      "event_date": "2026-11-18T17:14:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0038",
+      "indicator_value": "192.0.2.11",
+      "event_description": "IP ADDRESS '192.0.2.11' first recorded in synthetic dataset.",
+      "supporting_record_id": "IND-0038"
+    },
+    {
+      "event_date": "2026-11-19T21:35:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0016",
+      "indicator_value": "challan-settle-16.example",
+      "event_description": "DOMAIN 'challan-settle-16.example' first recorded in synthetic dataset.",
+      "supporting_record_id": "IND-0016"
+    },
+    {
+      "event_date": "2026-11-20T07:08:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0030",
+      "indicator_value": "parivahanpay03@upi.example",
+      "event_description": "UPI ID 'parivahanpay03@upi.example' first recorded in synthetic dataset.",
+      "supporting_record_id": "IND-0030"
+    },
+    {
+      "event_date": "2026-11-20T07:55:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0001",
+      "indicator_value": "echallan-pay-01.example -> 192.0.2.11",
+      "event_description": "Observed 'hosted on ip' link: echallan-pay-01.example -> 192.0.2.11 (Low confidence).",
+      "supporting_record_id": "REL-0049"
+    },
+    {
+      "event_date": "2026-11-20T13:44:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0002",
+      "indicator_value": "echallan-pay-02.example",
+      "event_description": "DOMAIN 'echallan-pay-02.example' first recorded in synthetic dataset.",
+      "supporting_record_id": "IND-0002"
+    },
+    {
+      "event_date": "2026-11-20T22:42:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0014",
+      "indicator_value": "challan-settle-14.example -> 192.0.2.11",
+      "event_description": "Observed 'hosted on ip' link: challan-settle-14.example -> 192.0.2.11 (Low confidence).",
+      "supporting_record_id": "REL-0062"
+    },
+    {
+      "event_date": "2026-11-20T23:39:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0001",
+      "indicator_value": "echallan-pay-01.example -> CERT-101",
+      "event_description": "Observed 'uses certificate' link: echallan-pay-01.example -> CERT-101 (High confidence).",
+      "supporting_record_id": "REL-0001"
+    },
+    {
+      "event_date": "2026-11-21T02:31:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0019",
+      "indicator_value": "motor-fine-desk-19.example -> parivahanpay03@upi.example",
+      "event_description": "Observed 'references upi' link: motor-fine-desk-19.example -> parivahanpay03@upi.example (High confidence).",
+      "supporting_record_id": "REL-0046"
+    },
+    {
+      "event_date": "2026-11-21T03:25:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0039",
+      "indicator_value": "192.0.2.12",
+      "event_description": "IP ADDRESS '192.0.2.12' first recorded in synthetic dataset.",
+      "supporting_record_id": "IND-0039"
+    },
+    {
+      "event_date": "2026-11-22T15:49:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0017",
+      "indicator_value": "motor-fine-desk-17.example",
+      "event_description": "DOMAIN 'motor-fine-desk-17.example' first recorded in synthetic dataset.",
+      "supporting_record_id": "IND-0017"
+    },
+    {
+      "event_date": "2026-11-22T17:49:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0015",
+      "indicator_value": "challan-settle-15.example",
+      "event_description": "DOMAIN 'challan-settle-15.example' first recorded in synthetic dataset.",
+      "supporting_record_id": "IND-0015"
+    },
+    {
+      "event_date": "2026-11-23T14:43:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0023",
+      "indicator_value": "CERT-103",
+      "event_description": "SSL CERTIFICATE 'CERT-103' first recorded in synthetic dataset.",
+      "supporting_record_id": "IND-0023"
+    },
+    {
+      "event_date": "2026-11-23T15:29:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0018",
+      "indicator_value": "motor-fine-desk-18.example",
+      "event_description": "DOMAIN 'motor-fine-desk-18.example' first recorded in synthetic dataset.",
+      "supporting_record_id": "IND-0018"
+    },
+    {
+      "event_date": "2026-11-23T15:35:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0031",
+      "indicator_value": "roadfine04@upi.example",
+      "event_description": "UPI ID 'roadfine04@upi.example' first recorded in synthetic dataset.",
+      "supporting_record_id": "IND-0031"
+    },
+    {
+      "event_date": "2026-11-24T07:27:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0002",
+      "indicator_value": "echallan-pay-02.example -> 192.0.2.12",
+      "event_description": "Observed 'hosted on ip' link: echallan-pay-02.example -> 192.0.2.12 (Low confidence).",
+      "supporting_record_id": "REL-0050"
+    },
+    {
+      "event_date": "2026-11-24T19:46:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0016",
+      "indicator_value": "challan-settle-16.example -> CERT-103",
+      "event_description": "Observed 'uses certificate' link: challan-settle-16.example -> CERT-103 (High confidence).",
+      "supporting_record_id": "REL-0032"
+    },
+    {
+      "event_date": "2026-11-25T07:28:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0014",
+      "indicator_value": "challan-settle-14.example -> KIT-ECHALLAN",
+      "event_description": "Observed 'uses phishing kit' link: challan-settle-14.example -> KIT-ECHALLAN (High confidence).",
+      "supporting_record_id": "REL-0027"
+    },
+    {
+      "event_date": "2026-11-26T00:19:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0003",
+      "indicator_value": "echallan-pay-03.example -> CERT-103",
+      "event_description": "Observed 'uses certificate' link: echallan-pay-03.example -> CERT-103 (High confidence).",
+      "supporting_record_id": "REL-0005"
+    },
+    {
+      "event_date": "2026-11-26T11:16:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0017",
+      "indicator_value": "motor-fine-desk-17.example -> roadfine04@upi.example",
+      "event_description": "Observed 'references upi' link: motor-fine-desk-17.example -> roadfine04@upi.example (High confidence).",
+      "supporting_record_id": "REL-0042"
+    },
+    {
+      "event_date": "2026-11-27T04:51:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0022",
+      "indicator_value": "CERT-102",
+      "event_description": "SSL CERTIFICATE 'CERT-102' first recorded in synthetic dataset.",
+      "supporting_record_id": "IND-0022"
+    },
+    {
+      "event_date": "2026-11-27T09:13:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0002",
+      "indicator_value": "echallan-pay-02.example -> CERT-102",
+      "event_description": "Observed 'uses certificate' link: echallan-pay-02.example -> CERT-102 (High confidence).",
+      "supporting_record_id": "REL-0003"
+    },
+    {
+      "event_date": "2026-11-27T09:50:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0004",
+      "indicator_value": "echallan-pay-04.example",
+      "event_description": "DOMAIN 'echallan-pay-04.example' first recorded in synthetic dataset.",
+      "supporting_record_id": "IND-0004"
+    },
+    {
+      "event_date": "2026-11-27T12:29:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0001",
+      "indicator_value": "echallan-pay-01.example -> CERT-102",
+      "event_description": "Observed 'uses certificate' link: echallan-pay-01.example -> CERT-102 (High confidence).",
+      "supporting_record_id": "REL-0002"
+    },
+    {
+      "event_date": "2026-11-27T15:55:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0002",
+      "indicator_value": "echallan-pay-02.example -> PROV-BHARATCLOUD",
+      "event_description": "Observed 'uses hosting provider' link: echallan-pay-02.example -> PROV-BHARATCLOUD (Very Low confidence).",
+      "supporting_record_id": "REL-0524"
+    },
+    {
+      "event_date": "2026-11-28T01:56:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0001",
+      "indicator_value": "echallan-pay-01.example -> PROV-BHARATCLOUD",
+      "event_description": "Observed 'uses hosting provider' link: echallan-pay-01.example -> PROV-BHARATCLOUD (Very Low confidence).",
+      "supporting_record_id": "REL-0523"
+    },
+    {
+      "event_date": "2026-11-28T04:15:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0002",
+      "indicator_value": "echallan-pay-02.example -> CERT-103",
+      "event_description": "Observed 'uses certificate' link: echallan-pay-02.example -> CERT-103 (High confidence).",
+      "supporting_record_id": "REL-0004"
+    },
+    {
+      "event_date": "2026-11-28T04:25:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0017",
+      "indicator_value": "motor-fine-desk-17.example -> 192.0.2.11",
+      "event_description": "Observed 'hosted on ip' link: motor-fine-desk-17.example -> 192.0.2.11 (Low confidence).",
+      "supporting_record_id": "REL-0065"
+    },
+    {
+      "event_date": "2026-11-28T04:59:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0018",
+      "indicator_value": "motor-fine-desk-18.example -> 192.0.2.12",
+      "event_description": "Observed 'hosted on ip' link: motor-fine-desk-18.example -> 192.0.2.12 (Low confidence).",
+      "supporting_record_id": "REL-0066"
+    },
+    {
+      "event_date": "2026-11-28T05:14:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0016",
+      "indicator_value": "challan-settle-16.example -> CERT-102",
+      "event_description": "Observed 'uses certificate' link: challan-settle-16.example -> CERT-102 (High confidence).",
+      "supporting_record_id": "REL-0031"
+    },
+    {
+      "event_date": "2026-11-28T13:08:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0017",
+      "indicator_value": "motor-fine-desk-17.example -> CERT-101",
+      "event_description": "Observed 'uses certificate' link: motor-fine-desk-17.example -> CERT-101 (High confidence).",
+      "supporting_record_id": "REL-0041"
+    },
+    {
+      "event_date": "2026-11-28T16:46:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0008",
+      "indicator_value": "parivahan-fine-08.example",
+      "event_description": "DOMAIN 'parivahan-fine-08.example' first recorded in synthetic dataset.",
+      "supporting_record_id": "IND-0008"
+    },
+    {
+      "event_date": "2026-11-28T16:48:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0015",
+      "indicator_value": "challan-settle-15.example -> CERT-102",
+      "event_description": "Observed 'uses certificate' link: challan-settle-15.example -> CERT-102 (High confidence).",
+      "supporting_record_id": "REL-0030"
+    },
+    {
+      "event_date": "2026-11-28T17:42:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0020",
+      "indicator_value": "motor-fine-desk-20.example",
+      "event_description": "DOMAIN 'motor-fine-desk-20.example' first recorded in synthetic dataset.",
+      "supporting_record_id": "IND-0020"
+    },
+    {
+      "event_date": "2026-11-28T17:54:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0015",
+      "indicator_value": "challan-settle-15.example -> parivahanpay03@upi.example",
+      "event_description": "Observed 'references upi' link: challan-settle-15.example -> parivahanpay03@upi.example (High confidence).",
+      "supporting_record_id": "REL-0038"
+    },
+    {
+      "event_date": "2026-11-28T21:25:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0015",
+      "indicator_value": "challan-settle-15.example -> 192.0.2.11",
+      "event_description": "Observed 'hosted on ip' link: challan-settle-15.example -> 192.0.2.11 (Low confidence).",
+      "supporting_record_id": "REL-0063"
+    },
+    {
+      "event_date": "2026-11-28T22:58:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0008",
+      "indicator_value": "parivahan-fine-08.example -> parivahanpay03@upi.example",
+      "event_description": "Observed 'references upi' link: parivahan-fine-08.example -> parivahanpay03@upi.example (High confidence).",
+      "supporting_record_id": "REL-0016"
+    },
+    {
+      "event_date": "2026-11-28T22:58:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0014",
+      "indicator_value": "challan-settle-14.example -> CERT-101",
+      "event_description": "Observed 'uses certificate' link: challan-settle-14.example -> CERT-101 (High confidence).",
+      "supporting_record_id": "REL-0028"
+    },
+    {
+      "event_date": "2026-11-29T03:00:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0018",
+      "indicator_value": "motor-fine-desk-18.example -> CERT-102",
+      "event_description": "Observed 'uses certificate' link: motor-fine-desk-18.example -> CERT-102 (High confidence).",
+      "supporting_record_id": "REL-0043"
+    },
+    {
+      "event_date": "2026-11-29T07:19:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0025",
+      "indicator_value": "TRACK-101",
+      "event_description": "TRACKING ID 'TRACK-101' first recorded in synthetic dataset.",
+      "supporting_record_id": "IND-0025"
+    },
+    {
+      "event_date": "2026-11-29T10:13:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0001",
+      "indicator_value": "echallan-pay-01.example -> KIT-ECHALLAN",
+      "event_description": "Observed 'uses phishing kit' link: echallan-pay-01.example -> KIT-ECHALLAN (High confidence).",
+      "supporting_record_id": "REL-0033"
+    },
+    {
+      "event_date": "2026-11-29T11:20:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0020",
+      "indicator_value": "motor-fine-desk-20.example -> TRACK-101",
+      "event_description": "Observed 'contains tracking id' link: motor-fine-desk-20.example -> TRACK-101 (High confidence).",
+      "supporting_record_id": "REL-0047"
+    },
+    {
+      "event_date": "2026-11-29T21:02:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0016",
+      "indicator_value": "challan-settle-16.example -> TRACK-101",
+      "event_description": "Observed 'contains tracking id' link: challan-settle-16.example -> TRACK-101 (High confidence).",
+      "supporting_record_id": "REL-0039"
+    },
+    {
+      "event_date": "2026-11-30T02:16:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0009",
+      "indicator_value": "traffic-notice-09.example -> parivahanpay03@upi.example",
+      "event_description": "Observed 'references upi' link: traffic-notice-09.example -> parivahanpay03@upi.example (High confidence).",
+      "supporting_record_id": "REL-0017"
+    },
+    {
+      "event_date": "2026-11-30T04:47:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0004",
+      "indicator_value": "echallan-pay-04.example -> TRACK-101",
+      "event_description": "Observed 'contains tracking id' link: echallan-pay-04.example -> TRACK-101 (High confidence).",
+      "supporting_record_id": "REL-0007"
+    },
+    {
+      "event_date": "2026-11-30T07:24:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0019",
+      "indicator_value": "motor-fine-desk-19.example -> CERT-103",
+      "event_description": "Observed 'uses certificate' link: motor-fine-desk-19.example -> CERT-103 (High confidence).",
+      "supporting_record_id": "REL-0045"
+    },
+    {
+      "event_date": "2026-11-30T10:32:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0016",
+      "indicator_value": "challan-settle-16.example -> 192.0.2.11",
+      "event_description": "Observed 'hosted on ip' link: challan-settle-16.example -> 192.0.2.11 (Low confidence).",
+      "supporting_record_id": "REL-0064"
+    },
+    {
+      "event_date": "2026-11-30T13:18:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0035",
+      "indicator_value": "+91-0000000104",
+      "event_description": "PHONE NUMBER '+91-0000000104' first recorded in synthetic dataset.",
+      "supporting_record_id": "IND-0035"
+    },
+    {
+      "event_date": "2026-11-30T22:02:00Z",
+      "date_status": "recorded",
+      "indicator_id": "IND-0003",
+      "indicator_value": "echallan-pay-03.example -> TRACK-101",
+      "event_description": "Observed 'contains tracking id' link: echallan-pay-03.example -> TRACK-101 (High confidence).",
+      "supporting_record_id": "REL-0006"
+    },
+    {
+      "event_date": null,
+      "date_status": "Date not available in dataset",
+      "indicator_id": "IND-0009",
+      "indicator_value": "traffic-notice-09.example",
+      "event_description": "DOMAIN 'traffic-notice-09.example' present in dataset (observation date not available).",
+      "supporting_record_id": "IND-0009"
+    },
+    {
+      "event_date": null,
+      "date_status": "Date not available in dataset",
+      "indicator_id": "IND-0019",
+      "indicator_value": "motor-fine-desk-19.example",
+      "event_description": "DOMAIN 'motor-fine-desk-19.example' present in dataset (observation date not available).",
+      "supporting_record_id": "IND-0019"
+    },
+    {
+      "event_date": null,
+      "date_status": "Date not available in dataset",
+      "indicator_id": "IND-0024",
+      "indicator_value": "KIT-ECHALLAN",
+      "event_description": "PHISHING KIT 'KIT-ECHALLAN' present in dataset (observation date not available).",
+      "supporting_record_id": "IND-0024"
+    },
+    {
+      "event_date": null,
+      "date_status": "Date not available in dataset",
+      "indicator_id": "IND-0121",
+      "indicator_value": "PROV-BHARATCLOUD",
+      "event_description": "HOSTING PROVIDER 'PROV-BHARATCLOUD' present in dataset (observation date not available).",
+      "supporting_record_id": "IND-0121"
+    },
+    {
+      "event_date": null,
+      "date_status": "Date not available in dataset",
+      "indicator_id": "IND-0015",
+      "indicator_value": "challan-settle-15.example -> CERT-101",
+      "event_description": "Observed 'uses certificate' link: challan-settle-15.example -> CERT-101 (High confidence).",
+      "supporting_record_id": "REL-0029"
+    },
+    {
+      "event_date": null,
+      "date_status": "Date not available in dataset",
+      "indicator_id": "IND-0018",
+      "indicator_value": "motor-fine-desk-18.example -> +91-0000000104",
+      "event_description": "Observed 'references phone' link: motor-fine-desk-18.example -> +91-0000000104 (High confidence).",
+      "supporting_record_id": "REL-0044"
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "ACT-01",
+      "finding_basis": "Observed 2 synthetic UPI payment identifier(s): parivahanpay03@upi.example, roadfine04@upi.example.",
+      "recommended_action": "Review and preserve transaction metadata for the referenced synthetic UPI identifier.",
+      "suggested_recipient": "Relevant Bank / PSP Fraud & Payment Investigation Team",
+      "priority": "High",
+      "supporting_indicator_ids": [
+        "IND-0030",
+        "IND-0031"
+      ]
+    },
+    {
+      "action_id": "ACT-02",
+      "finding_basis": "Identified 13 potentially related suspicious domain(s) linked via technical artifacts.",
+      "recommended_action": "Evaluate connected suspicious domains sharing high-confidence fingerprints for takedown review.",
+      "suggested_recipient": "Cybercrime Nodal Cell / Domain Takedown Authority",
+      "priority": "High",
+      "supporting_indicator_ids": [
+        "IND-0001",
+        "IND-0002",
+        "IND-0014",
+        "IND-0015",
+        "IND-0016",
+        "IND-0017",
+        "IND-0018",
+        "IND-0003",
+        "IND-0004",
+        "IND-0008",
+        "IND-0009",
+        "IND-0019",
+        "IND-0020"
+      ]
+    },
+    {
+      "action_id": "ACT-03",
+      "finding_basis": "Detected 1 reusable phishing kit signature(s) (KIT-ECHALLAN).",
+      "recommended_action": "Preserve phishing kit template fingerprints and page artifacts for cross-case technical correlation.",
+      "suggested_recipient": "Digital Forensics & Threat Intelligence Unit",
+      "priority": "Medium",
+      "supporting_indicator_ids": [
+        "IND-0024"
+      ]
+    },
+    {
+      "action_id": "ACT-04",
+      "finding_basis": "Observed 1 associated contact phone placeholder(s) across connected portals.",
+      "recommended_action": "Log associated contact number as a corroborating investigative indicator for verification.",
+      "suggested_recipient": "Telecom / Cybercrime Verification Desk",
+      "priority": "Medium",
+      "supporting_indicator_ids": [
+        "IND-0035"
+      ]
+    },
+    {
+      "action_id": "ACT-05",
+      "finding_basis": "Recorded 2 contextual hosting IP address(es) supporting connected domain(s).",
+      "recommended_action": "Share contextual abuse notice for hosting IP while noting shared hosting alone is non-attributable.",
+      "suggested_recipient": "Hosting Infrastructure Provider Abuse Desk",
+      "priority": "Contextual",
+      "supporting_indicator_ids": [
+        "IND-0038",
+        "IND-0039"
+      ]
+    }
+  ],
+  "limitations_and_confidence": {
+    "indicators_discovered_summary": "Discovered 24 indicator(s) and 34 relationship(s) starting from echallan-pay-01.example.",
+    "strong_evidence_summary": "25 relationship(s) carry High or Medium confidence based on exact technical matches (SSL/TLS certificates, phishing kits, tracking IDs, UPI IDs, or contact details).",
+    "weak_evidence_summary": "9 relationship(s) are Low or Very Low confidence (shared IP address or hosting provider) and are presented strictly as contextual evidence.",
+    "unverified_information": [
+      "Actual domain registrant or payment account ownership cannot be verified inside the synthetic dataset.",
+      "Live website content, active takedown status, and financial transaction logs are outside dataset scope.",
+      "6 timeline record(s) have no timestamp in the dataset and are marked 'Date not available in dataset'."
+    ],
+    "non_attributable_conclusions": [
+      "This report maps technical infrastructure only and never identifies, locates, or profiles individuals.",
+      "Shared hosting IP addresses or commercial hosting providers do not establish that co-hosted websites belong to the same scam operation.",
+      "Reusing an off-the-shelf phishing kit or common tracking tag indicates technical similarity and does not by itself prove single-operator control."
+    ]
+  }
+}

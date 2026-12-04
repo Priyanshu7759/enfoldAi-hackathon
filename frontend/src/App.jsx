@@ -18,6 +18,7 @@ export default function App() {
   const [suggestions, setSuggestions] = useState([]);
   const [investigation, setInvestigation] = useState(null);
   const [caseFile, setCaseFile] = useState(null);
+  const [selectedIndicatorId, setSelectedIndicatorId] = useState('IND-0001');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -69,6 +70,33 @@ export default function App() {
     }
   };
 
+  const handleQuickGenerateFromSeed = async (seed) => {
+    setError('');
+    setIsLoading(true);
+    try {
+      const invRes = await investigateIndicator({
+        indicator: seed.value,
+        indicator_type: seed.type,
+        max_depth: 4,
+        include_weak_context: true,
+      });
+      setInvestigation(invRes.data);
+      setApiMode(invRes.mode);
+      const caseRes = await generateCaseFile(invRes.data);
+      setCaseFile(caseRes.data);
+      setActivePage('case-file');
+    } catch (err) {
+      setError(err.message || 'Failed to generate case file.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleInspectIndicator = (indicatorId) => {
+    setSelectedIndicatorId(indicatorId);
+    setActivePage('dataset');
+  };
+
   return (
     <Layout
       activePage={activePage}
@@ -83,6 +111,7 @@ export default function App() {
           health={health}
           suggestions={suggestions}
           onInvestigate={handleInvestigate}
+          onInspectIndicator={handleInspectIndicator}
           isLoading={isLoading}
           error={error}
         />
@@ -94,6 +123,7 @@ export default function App() {
           onInvestigate={handleInvestigate}
           onGenerateCaseFile={handleGenerateCaseFile}
           isLoading={isLoading}
+          error={error}
         />
       )}
 
@@ -102,12 +132,19 @@ export default function App() {
           caseFile={caseFile}
           investigation={investigation}
           onGenerateCaseFile={handleGenerateCaseFile}
+          onQuickGenerateFromSeed={handleQuickGenerateFromSeed}
           onBackToGraph={() => setActivePage('investigation')}
+          onStartNewSearch={() => setActivePage('dashboard')}
+          isLoading={isLoading}
         />
       )}
 
       {activePage === 'dataset' && (
-        <DatasetOverviewPage onInvestigate={handleInvestigate} />
+        <DatasetOverviewPage
+          selectedIndicatorId={selectedIndicatorId}
+          onSelectIndicatorId={setSelectedIndicatorId}
+          onInvestigate={handleInvestigate}
+        />
       )}
     </Layout>
   );

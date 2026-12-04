@@ -1,20 +1,94 @@
-"""Pydantic request and response schemas shared across Backend, Pivot Engine, Case File Generator, and Frontend."""
+"""Unified Pydantic schemas shared by Dataset Validation, Pivot Engine (Part A), Case File Generator (Part C), and FastAPI."""
 
+from __future__ import annotations
+
+from datetime import datetime
 from enum import Enum
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Literal, Optional
+
 from pydantic import BaseModel, Field
+
+
+# ---------------------------------------------------------------------------
+# Dataset Enums & Records (used by backend/engine/graph_builder.py)
+# ---------------------------------------------------------------------------
 
 
 class IndicatorType(str, Enum):
     DOMAIN = "domain"
+    IP = "ip"
+    UPI = "upi"
+    PHONE = "phone"
+    CERTIFICATE = "certificate"
+    TRACKING_ID = "tracking_id"
+    PHISHING_KIT = "phishing_kit"
+    EMAIL = "email"
+    PROVIDER = "provider"
+
+
+class DatasetRelationshipType(str, Enum):
+    USES_CERTIFICATE = "uses_certificate"
+    USES_PHISHING_KIT = "uses_phishing_kit"
+    CONTAINS_TRACKING_ID = "contains_tracking_id"
+    REFERENCES_UPI = "references_upi"
+    REFERENCES_PHONE = "references_phone"
+    REFERENCES_EMAIL = "references_email"
+    HOSTED_ON_IP = "hosted_on_ip"
+    HOSTED_BY_PROVIDER = "hosted_by_provider"
+    USES_HOSTING_PROVIDER = "uses_hosting_provider"
+
+
+class DatasetConfidenceLevel(str, Enum):
+    HIGH = "high"
+    MEDIUM = "medium"
+    LOW = "low"
+    VERY_LOW = "very_low"
+
+
+class IndicatorRecord(BaseModel):
+    """Single digital indicator stored in data/world.json."""
+
+    id: str = Field(..., description="Unique internal ID, e.g. IND-0001")
+    type: IndicatorType
+    value: str = Field(..., description="Fictional indicator value")
+    first_seen: Optional[str] = None
+    last_seen: Optional[str] = None
+    metadata: Dict[str, Any] = Field(default_factory=dict)
+
+
+class RelationshipRecord(BaseModel):
+    """Single relationship edge stored in data/relationships.json."""
+
+    id: str = Field(..., description="Unique relationship ID, e.g. REL-0001")
+    source: str
+    target: str
+    type: DatasetRelationshipType
+    confidence: DatasetConfidenceLevel
+    evidence: str
+    observed_at: Optional[str] = None
+
+
+# ---------------------------------------------------------------------------
+# Part C & API Normalized Enums (used by backend/reports/*)
+# ---------------------------------------------------------------------------
+
+
+class IndicatorCategory(str, Enum):
+    DOMAIN = "domain"
     IP_ADDRESS = "ip_address"
     UPI_ID = "upi_id"
-    PHONE = "phone"
-    SSL_CERT = "ssl_cert"
+    PHONE_NUMBER = "phone_number"
+    SSL_CERTIFICATE = "ssl_certificate"
     TRACKING_ID = "tracking_id"
     PHISHING_KIT = "phishing_kit"
     EMAIL = "email"
     HOSTING_PROVIDER = "hosting_provider"
+
+
+class SeedInputCategory(str, Enum):
+    DOMAIN = "domain"
+    UPI_ID = "upi_id"
+    PHONE_NUMBER = "phone_number"
 
 
 class SeedIndicatorType(str, Enum):
@@ -30,162 +104,47 @@ class ConfidenceLevel(str, Enum):
     VERY_LOW = "Very Low"
 
 
-class IndicatorRecord(BaseModel):
-    id: str = Field(..., description="Unique internal indicator ID, e.g., IND-001")
-    type: IndicatorType
-    value: str = Field(..., description="Fictional indicator value, e.g., echallan-pay.example")
-    label: str = Field(..., description="Human-readable label for UI & reports")
-    first_seen: Optional[str] = Field(None, description="ISO-8601 date/timestamp when first recorded in synthetic world")
-    metadata: Dict[str, Any] = Field(default_factory=dict)
+class RelationshipType(str, Enum):
+    USES_CERTIFICATE = "uses_certificate"
+    HOSTED_ON_IP = "hosted_on_ip"
+    USES_PHISHING_KIT = "uses_phishing_kit"
+    CONTAINS_TRACKING_ID = "contains_tracking_id"
+    REFERENCES_UPI = "references_upi"
+    REFERENCES_PHONE = "references_phone"
+    REFERENCES_EMAIL = "references_email"
+    USES_HOSTING_PROVIDER = "uses_hosting_provider"
+    HOSTED_BY_PROVIDER = "hosted_by_provider"
 
 
-class DiscoveredIndicator(IndicatorRecord):
-    hop_distance: int = Field(..., ge=0, description="Shortest relevant hop count from seed indicator (0 = seed)")
-    attribution_strength: ConfidenceLevel = Field(..., description="Highest confidence path reaching this indicator")
-    is_contextual_only: bool = Field(False, description="True if connected only via weak hosting/provider edges")
-
-
-class RelationshipRecord(BaseModel):
-    id: str = Field(..., description="Unique relationship ID, e.g., REL-001")
-    source_id: str
-    target_id: str
-    source_value: str
-    target_value: str
-    relationship_type: str = Field(..., description="e.g., uses_certificate, hosted_on_ip, references_upi")
-    confidence_score: float = Field(..., ge=0.0, le=1.0)
-    confidence_level: ConfidenceLevel
-    is_weak_context: bool = Field(False, description="True for weak edges (shared IP / hosting provider) that must not trigger uncontrolled pivot expansion")
-    evidence: str = Field(..., description="Human-readable evidence explanation backed by synthetic dataset records")
-    observed_at: Optional[str] = None
-
-
-class GraphNode(BaseModel):
-    id: str
-    type: IndicatorType
-    value: str
-    label: str
-    is_seed: bool = False
-    hop_distance: int = 0
-    attribution_strength: ConfidenceLevel = ConfidenceLevel.HIGH
-    is_contextual_only: bool = False
-    first_seen: Optional[str] = None
-    metadata: Dict[str, Any] = Field(default_factory=dict)
-
-
-class GraphEdge(BaseModel):
-    id: str
-    source: str
-    target: str
-    relationship_type: str
-    confidence_score: float
-    confidence_level: ConfidenceLevel
-    is_weak_context: bool = False
-    evidence: str
-    observed_at: Optional[str] = None
-
-
-class InvestigationGraph(BaseModel):
-    nodes: List[GraphNode]
-    edges: List[GraphEdge]
-
-
-class ConnectionChain(BaseModel):
-    chain_id: str
-    summary: str
-    confidence_level: ConfidenceLevel
-    steps: List[str] = Field(..., description="Ordered human-readable steps explaining how the seed connects to discovered indicators")
-
-
-class InvestigationStats(BaseModel):
-    total_indicators: int
-    total_relationships: int
-    strong_connections: int
-    weak_connections: int
-    category_counts: Dict[str, int]
+# ---------------------------------------------------------------------------
+# FastAPI Request / Lookup Models
+# ---------------------------------------------------------------------------
 
 
 class InvestigateRequest(BaseModel):
-    indicator: str = Field(..., min_length=1, description="Suspicious domain, UPI ID, or phone number (treated strictly as untrusted data)")
-    indicator_type: Optional[SeedIndicatorType] = Field(None, description="Optional explicit seed type; auto-detected if omitted")
-    max_depth: int = Field(4, ge=1, le=8, description="Maximum pivot depth across strong relationships")
-    include_weak_context: bool = Field(True, description="Include directly attached weak contextual links without pivoting through them")
-
-
-class InvestigateResponse(BaseModel):
-    investigation_id: str
-    investigated_at: str
-    elapsed_ms: float
-    seed_indicator: IndicatorRecord
-    summary_stats: InvestigationStats
-    discovered_indicators: List[DiscoveredIndicator]
-    relationships: List[RelationshipRecord]
-    graph: InvestigationGraph
-    connection_chains: List[ConnectionChain]
-
-
-class EvidenceTableRow(BaseModel):
-    indicator_id: str
-    indicator_value: str
-    indicator_type: IndicatorType
-    relationship_summary: str
-    supporting_evidence: str
-    confidence_level: ConfidenceLevel
-    is_weak_context: bool = False
-
-
-class TimelineEvent(BaseModel):
-    date: str
-    indicator_id: str
-    indicator_value: str
-    event_description: str
-    source_record_id: str
-
-
-class RecommendedAction(BaseModel):
-    action_id: str
-    title: str
-    recipient: str
-    rationale: str
-    supporting_indicators: List[str]
-    priority: str = Field(..., description="High | Medium | Low")
-
-
-class CaseFileOverview(BaseModel):
-    case_id: str
-    investigation_id: str
-    seed_indicator: str
-    seed_category: IndicatorType
-    generated_at: str
-    total_discovered_indicators: int
-    total_discovered_relationships: int
-    infrastructure_categories: List[str]
-
-
-class CaseFileLimitations(BaseModel):
-    strong_evidence_summary: List[str]
-    weak_evidence_summary: List[str]
-    unverified_items: List[str]
-    cannot_conclude: List[str]
-
-
-class CaseFileRequest(BaseModel):
-    investigation_id: Optional[str] = None
-    indicator: Optional[str] = None
-    investigation_result: Optional[InvestigateResponse] = Field(
-        None,
-        description="Optional cached investigation result so report generation does not re-run the Pivot Engine unnecessarily",
+    indicator: Optional[str] = Field(
+        default=None,
+        description="Seed domain, UPI ID, or phone number (untrusted data string)",
     )
+    indicator_value: Optional[str] = Field(
+        default=None,
+        description="Alias for indicator",
+    )
+    indicator_type: Optional[str] = Field(
+        default=None,
+        description="Optional explicit seed type (domain, upi_id/upi, phone/phone_number)",
+    )
+    max_depth: int = Field(default=4, ge=1, le=8)
+    include_weak_context: bool = Field(default=True)
+    algorithm: Literal["bfs", "dfs"] = Field(default="bfs")
 
 
-class CaseFileResponse(BaseModel):
-    overview: CaseFileOverview
-    executive_summary: str
-    evidence_table: List[EvidenceTableRow]
-    relationship_analysis: List[str]
-    graph_snapshot: InvestigationGraph
-    timeline: List[TimelineEvent]
-    recommended_actions: List[RecommendedAction]
-    limitations_and_confidence: CaseFileLimitations
+class CaseFileGenerateRequest(BaseModel):
+    investigation_id: Optional[str] = None
+    indicator_value: Optional[str] = None
+    indicator_category: Optional[SeedInputCategory] = None
+    investigator_note: Optional[str] = Field(default=None, max_length=500)
+    include_graph_snapshot: bool = True
 
 
 class HealthResponse(BaseModel):
@@ -194,11 +153,208 @@ class HealthResponse(BaseModel):
     total_indicators: int
     total_relationships: int
     supported_seed_types: List[SeedIndicatorType]
+    engine_ready: bool = True
 
 
 class IndicatorSuggestion(BaseModel):
     id: str
-    type: IndicatorType
+    type: str
     value: str
     label: str
     first_seen: Optional[str] = None
+
+
+# ---------------------------------------------------------------------------
+# Pivot Engine Normalized Response Models (shared with Case File Builder)
+# ---------------------------------------------------------------------------
+
+
+class DiscoveredIndicator(BaseModel):
+    id: str
+    category: IndicatorCategory
+    value: str
+    first_seen: Optional[str] = None
+    last_seen: Optional[str] = None
+    metadata: Dict[str, Any] = Field(default_factory=dict)
+    hop_distance: int = Field(..., ge=0)
+    is_seed: bool = False
+    max_path_confidence: ConfidenceLevel
+    attribution_note: str = ""
+
+
+class DiscoveredRelationship(BaseModel):
+    id: str
+    source_id: str
+    target_id: str
+    source_value: str
+    target_value: str
+    source_category: IndicatorCategory
+    target_category: IndicatorCategory
+    relationship_type: RelationshipType
+    confidence_score: float = Field(..., ge=0.0, le=1.0)
+    confidence_level: ConfidenceLevel
+    evidence: str
+    explanation: str
+    pivot_followed: bool
+    observed_at: Optional[str] = None
+
+
+class GraphNode(BaseModel):
+    id: str
+    label: str
+    category: IndicatorCategory
+    is_seed: bool = False
+    hop_distance: int = 0
+    confidence_level: ConfidenceLevel
+    metadata: Dict[str, Any] = Field(default_factory=dict)
+
+
+class GraphEdge(BaseModel):
+    id: str
+    source: str
+    target: str
+    relationship_type: RelationshipType
+    confidence_level: ConfidenceLevel
+    confidence_score: float
+    pivot_followed: bool
+    label: str
+    evidence: str
+
+
+class InvestigationGraph(BaseModel):
+    nodes: List[GraphNode]
+    edges: List[GraphEdge]
+
+
+class InvestigationStats(BaseModel):
+    total_discovered_indicators: int
+    total_relationships: int
+    strong_relationships_count: int
+    weak_contextual_count: int
+    categories_breakdown: Dict[str, int]
+    execution_time_ms: float
+
+
+class InvestigationResponse(BaseModel):
+    investigation_id: str
+    investigated_at: datetime
+    seed_indicator: DiscoveredIndicator
+    discovered_indicators: List[DiscoveredIndicator]
+    relationships: List[DiscoveredRelationship]
+    graph: InvestigationGraph
+    summary_stats: InvestigationStats
+    expansion_boundaries: List[str] = Field(default_factory=list)
+
+
+# ---------------------------------------------------------------------------
+# Case File & Report Section Models (Sections A - H)
+# ---------------------------------------------------------------------------
+
+
+class ExecutiveSummarySection(BaseModel):
+    headline: str
+    plain_language_summary: str
+    seed_description: str
+    key_fingerprints_found: List[str]
+    overall_assessment: str
+    key_limitation_note: str
+
+
+class InvestigationOverviewSection(BaseModel):
+    case_id: str
+    investigation_id: str
+    seed_indicator: str
+    seed_category: IndicatorCategory
+    investigation_datetime: datetime
+    total_discovered_indicators: int
+    total_discovered_relationships: int
+    infrastructure_categories: Dict[str, int]
+    overall_confidence: ConfidenceLevel = ConfidenceLevel.MEDIUM
+    investigator_note: Optional[str] = None
+
+
+class EvidenceTableRow(BaseModel):
+    indicator_id: str
+    indicator_value: str
+    category: IndicatorCategory
+    relationship_type: RelationshipType
+    evidence_summary: str
+    supporting_relationship_id: str
+    confidence_level: ConfidenceLevel
+    confidence_score: float
+    is_weak_context: bool = False
+    classification: str
+
+
+class RelationshipChainStep(BaseModel):
+    step_number: int
+    from_indicator: str
+    from_category: IndicatorCategory
+    relationship_type: RelationshipType
+    to_indicator: str
+    to_category: IndicatorCategory
+    confidence_level: ConfidenceLevel
+    plain_language_explanation: str
+    evidence: str
+
+
+class RelationshipAnalysisSection(BaseModel):
+    narrative: str
+    pivot_chains: List[RelationshipChainStep]
+    weak_contextual_links_summary: str
+
+
+class InvestigationGraphSection(BaseModel):
+    graph: InvestigationGraph
+    category_legend: Dict[str, str]
+    visual_caption: str
+
+
+class TimelineEvent(BaseModel):
+    event_date: Optional[str] = None
+    date_status: str
+    indicator_id: str
+    indicator_value: str
+    event_description: str
+    supporting_record_id: str
+
+
+class RecommendedActionItem(BaseModel):
+    action_id: str
+    finding_basis: str
+    recommended_action: str
+    suggested_recipient: str
+    priority: str
+    supporting_indicator_ids: List[str]
+
+
+class LimitationsAndConfidenceSection(BaseModel):
+    indicators_discovered_summary: str
+    strong_evidence_summary: str
+    weak_evidence_summary: str
+    unverified_information: List[str]
+    non_attributable_conclusions: List[str]
+
+
+class CaseFileReport(BaseModel):
+    schema_version: str = "1.0.0"
+    synthetic_world_notice: str = (
+        "Generated strictly from fictional synthetic dataset records. "
+        "No real individuals, live infrastructure, or external lookups were used."
+    )
+    executive_summary: ExecutiveSummarySection
+    investigation_overview: InvestigationOverviewSection
+    evidence_table: List[EvidenceTableRow]
+    relationship_analysis: RelationshipAnalysisSection
+    investigation_graph: InvestigationGraphSection
+    timeline: List[TimelineEvent]
+    recommended_actions: List[RecommendedActionItem]
+    limitations_and_confidence: LimitationsAndConfidenceSection
+
+
+class CaseFileResponse(BaseModel):
+    case_id: str
+    investigation_id: str
+    generated_at: datetime
+    export_urls: Dict[str, str]
+    case_file: CaseFileReport

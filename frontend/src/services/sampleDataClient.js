@@ -1,12 +1,60 @@
 import worldData from '@sample-data/world.json';
 import relationshipsData from '@sample-data/relationships.json';
-import { normalizeSeedInput } from '../utils/indicatorConfig';
+import {
+  defaultConfidenceScore,
+  normalizeConfidenceLevel,
+  normalizeIndicatorType,
+  normalizeSeedInput,
+} from '../utils/indicatorConfig';
 
-const indicators = worldData.indicators || [];
-const rawRelationships = relationshipsData.relationships || [];
+const WEAK_REL_TYPES = new Set([
+  'hosted_on_ip',
+  'uses_hosting_provider',
+  'hosted_by_provider',
+]);
+
+const indicators = (worldData.indicators || []).map((ind) => ({
+  ...ind,
+  type: normalizeIndicatorType(ind.type || ind.category),
+  label: ind.label || ind.value,
+  first_seen: ind.first_seen ?? null,
+  last_seen: ind.last_seen ?? null,
+  metadata: ind.metadata || {},
+}));
 
 const byId = new Map(indicators.map((ind) => [ind.id, ind]));
 const byValue = new Map(indicators.map((ind) => [ind.value.toLowerCase(), ind]));
+
+const rawRelationships = (relationshipsData.relationships || []).map((rel) => {
+  const sourceId = rel.source_id || rel.source;
+  const targetId = rel.target_id || rel.target;
+  const relType = rel.relationship_type || rel.type || 'related_to';
+  const confLevel = normalizeConfidenceLevel(
+    rel.confidence_level || rel.confidence || 'Low'
+  );
+  const confScore =
+    typeof rel.confidence_score === 'number'
+      ? rel.confidence_score
+      : defaultConfidenceScore(confLevel);
+  const isWeak =
+    typeof rel.is_weak_context === 'boolean'
+      ? rel.is_weak_context
+      : WEAK_REL_TYPES.has(relType) || confLevel === 'Low' || confLevel === 'Very Low';
+
+  return {
+    ...rel,
+    source_id: sourceId,
+    target_id: targetId,
+    source_value: rel.source_value || byId.get(sourceId)?.value || sourceId,
+    target_value: rel.target_value || byId.get(targetId)?.value || targetId,
+    relationship_type: relType,
+    confidence_level: confLevel,
+    confidence_score: confScore,
+    is_weak_context: isWeak,
+    evidence: rel.evidence || rel.explanation || 'Recorded in synthetic dataset.',
+    observed_at: rel.observed_at ?? null,
+  };
+});
 
 const CONFIDENCE_RANK = { High: 4, Medium: 3, Low: 2, 'Very Low': 1 };
 
@@ -25,15 +73,68 @@ export function getSampleHealth() {
 }
 
 export function getSampleWorldOverview() {
+  const relCountByInd = new Map();
+  const strongCountByInd = new Map();
+  for (const rel of rawRelationships) {
+    relCountByInd.set(rel.source_id, (relCountByInd.get(rel.source_id) || 0) + 1);
+    relCountByInd.set(rel.target_id, (relCountByInd.get(rel.target_id) || 0) + 1);
+    if (!rel.is_weak_context) {
+      strongCountByInd.set(
+        rel.source_id,
+        (strongCountByInd.get(rel.source_id) || 0) + 1
+      );
+      strongCountByInd.set(
+        rel.target_id,
+        (strongCountByInd.get(rel.target_id) || 0) + 1
+      );
+    }
+  }
+
   return {
-    dataset_version: worldData.dataset_version,
-    description: worldData.description,
-    indicators,
-    relationships: rawRelationships.map((rel) => ({
-      ...rel,
-      source_value: byId.get(rel.source_id)?.value || rel.source_id,
-      target_value: byId.get(rel.target_id)?.value || rel.target_id,
+    dataset_version: worldData.dataset_version || 'sample-v1',
+    description:
+      worldData.description ||
+      'Synthetic cybercrime infrastructure dataset (strictly fictional indicators).',
+    indicators: indicators.map((ind) => ({
+      ...ind,
+      relationship_count: relCountByInd.get(ind.id) || 0,
+      strong_relationship_count: strongCountByInd.get(ind.id) || 0,
     })),
+    relationships: rawRelationships,
+  };
+}
+
+export function getSampleIndicatorDetails(idOrValue) {
+  if (!idOrValue) return null;
+  const indicator =
+    byId.get(idOrValue) || byValue.get(String(idOrValue).toLowerCase());
+  if (!indicator) return null;
+
+  const connected = rawRelationships
+    .filter((r) => r.source_id === indicator.id || r.target_id === indicator.id)
+    .map((r) => {
+      const isOutgoing = r.source_id === indicator.id;
+      const peerId = isOutgoing ? r.target_id : r.source_id;
+      const peer = byId.get(peerId) || {
+        id: peerId,
+        type: 'domain',
+        value: isOutgoing ? r.target_value : r.source_value,
+        label: isOutgoing ? r.target_value : r.source_value,
+        first_seen: null,
+        metadata: {},
+      };
+      return {
+        relationship: r,
+        direction: isOutgoing ? 'outgoing' : 'incoming',
+        peer,
+      };
+    });
+
+  return {
+    indicator,
+    connections: connected,
+    strong_count: connected.filter((c) => !c.relationship.is_weak_context).length,
+    weak_count: connected.filter((c) => c.relationship.is_weak_context).length,
   };
 }
 

@@ -1,31 +1,62 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import {
   Activity,
   AlertCircle,
   ArrowRight,
   Database,
+  Eye,
   FileCheck2,
   GitFork,
   Globe,
+  Link2,
   Phone,
   ShieldCheck,
   Wallet,
 } from 'lucide-react';
 import SearchBar from '../components/SearchBar';
-import { INDICATOR_META } from '../utils/indicatorConfig';
+import { getWorldOverviewLocal } from '../services/api';
+import { INDICATOR_META, formatDatasetDate } from '../utils/indicatorConfig';
 
 export default function DashboardPage({
   health,
   suggestions = [],
   onInvestigate,
+  onInspectIndicator,
   isLoading,
   error,
 }) {
-  const groupedSuggestions = {
-    domain: suggestions.filter((s) => s.type === 'domain'),
-    upi_id: suggestions.filter((s) => s.type === 'upi_id'),
-    phone: suggestions.filter((s) => s.type === 'phone'),
-  };
+  const world = useMemo(() => getWorldOverviewLocal(), []);
+
+  const featuredIndicators = useMemo(() => {
+    const preferredValues = [
+      'echallan-pay-01.example',
+      'fast-kyc-01.example',
+      'parcel-track-01.example',
+      'trafficfine01@upi.example',
+      '+91-0000000101',
+      'citybookshop.example',
+    ];
+    const byVal = new Map(world.indicators.map((i) => [i.value.toLowerCase(), i]));
+    const picked = preferredValues
+      .map((val) => byVal.get(val.toLowerCase()))
+      .filter(Boolean);
+    return picked.length > 0 ? picked : world.indicators.slice(0, 6);
+  }, [world.indicators]);
+
+  const groupedSuggestions = useMemo(() => {
+    const pickItems = (typeName) => {
+      const fromApi = suggestions.filter((s) => s.type === typeName);
+      if (fromApi.length > 0) return fromApi.slice(0, 8);
+      return world.indicators
+        .filter((i) => i.type === typeName)
+        .slice(0, 8);
+    };
+    return {
+      domain: pickItems('domain'),
+      upi_id: pickItems('upi_id'),
+      phone: pickItems('phone'),
+    };
+  }, [suggestions, world.indicators]);
 
   return (
     <div className="max-w-6xl mx-auto space-y-6">
@@ -67,7 +98,7 @@ export default function DashboardPage({
             {health?.total_indicators ?? '—'}
           </div>
           <div className="text-[11px] text-slate-500">
-            Fictional sample world loaded
+            Synthetic world dataset loaded
           </div>
         </div>
 
@@ -89,7 +120,7 @@ export default function DashboardPage({
             <span>Decoy Protection</span>
             <ShieldCheck className="w-4 h-4 text-amber-400" />
           </div>
-          <div className="text-2xl font-bold text-white">3 Types</div>
+          <div className="text-2xl font-bold text-white">4 Types</div>
           <div className="text-[11px] text-slate-500">
             Weak IP/provider links gated
           </div>
@@ -107,15 +138,140 @@ export default function DashboardPage({
         </div>
       </section>
 
+      {/* Featured Sample Indicators & Details */}
+      <section className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-base font-semibold text-white">
+              Featured Seed Indicators
+            </h2>
+            <p className="text-xs text-slate-400">
+              Preview synthetic indicator metadata, link counts, and observation
+              dates from <code className="text-slate-300">world.json</code>.
+            </p>
+          </div>
+          {onInspectIndicator && (
+            <button
+              type="button"
+              onClick={() =>
+                onInspectIndicator(featuredIndicators[0]?.id || 'IND-0001')
+              }
+              className="text-xs font-medium text-sky-400 hover:text-sky-300 inline-flex items-center gap-1"
+            >
+              Browse all {world.indicators.length} indicators
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          )}
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {featuredIndicators.map((ind) => {
+            const meta = INDICATOR_META[ind.type] || INDICATOR_META.domain;
+            const isSeedable = ['domain', 'upi_id', 'phone'].includes(ind.type);
+            const themeOrContext =
+              ind.metadata?.impersonated_theme ||
+              ind.metadata?.brand ||
+              ind.metadata?.site_category ||
+              ind.metadata?.observed_context ||
+              ind.metadata?.issuer ||
+              (ind.metadata?.psp ? `PSP Handle: ${ind.metadata.psp}` : null) ||
+              (ind.metadata?.contact_type
+                ? `Channel: ${ind.metadata.contact_type}`
+                : null) ||
+              'Synthetic indicator';
+            const detailNote =
+              ind.metadata?.risk_signal ||
+              ind.metadata?.note ||
+              (ind.metadata?.registrar
+                ? `Registrar: ${ind.metadata.registrar}`
+                : null) ||
+              ind.metadata?.sha256_fingerprint ||
+              ind.metadata?.psp_handle ||
+              'Traceable dataset record';
+
+            return (
+              <div
+                key={ind.id}
+                className="rounded-xl bg-slate-900/70 border border-slate-800 p-4 flex flex-col justify-between gap-3"
+              >
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className={`px-2 py-0.5 rounded text-[10px] font-semibold border ${meta.badgeClass}`}
+                    >
+                      {meta.label}
+                    </span>
+                    <span className="text-[11px] font-mono text-slate-500">
+                      {ind.id}
+                    </span>
+                  </div>
+
+                  <div className="font-mono text-sm font-semibold text-white break-all">
+                    {ind.value}
+                  </div>
+
+                  <div className="text-xs text-slate-300 font-medium">
+                    {themeOrContext}
+                  </div>
+                  <p className="text-xs text-slate-400 leading-relaxed">
+                    {detailNote}
+                  </p>
+                </div>
+
+                <div className="pt-3 border-t border-slate-800/80 space-y-2.5">
+                  <div className="flex items-center justify-between text-[11px] text-slate-400">
+                    <span className="inline-flex items-center gap-1">
+                      <Link2 className="w-3 h-3 text-sky-400" />
+                      {ind.strong_relationship_count} strong /{' '}
+                      {ind.relationship_count} total links
+                    </span>
+                    <span className="font-mono text-slate-500">
+                      {formatDatasetDate(ind.first_seen)}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => onInspectIndicator?.(ind.id)}
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-700 text-xs text-slate-200 font-medium transition-colors"
+                    >
+                      <Eye className="w-3.5 h-3.5 text-sky-400" />
+                      Details
+                    </button>
+                    {isSeedable && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onInvestigate({
+                            indicator: ind.value,
+                            indicator_type: ind.type,
+                            max_depth: 4,
+                            include_weak_context: true,
+                          })
+                        }
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-xs text-sky-300 font-semibold transition-colors"
+                      >
+                        Pivot →
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
       {/* Quick Seed Directory */}
       <section className="space-y-3">
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-base font-semibold text-white">
-              Available Sample Seed Indicators
+              Seed Indicator Directory
             </h2>
             <p className="text-xs text-slate-400">
-              Click any supported seed indicator to launch a pivot investigation.
+              Inspect details or launch a pivot investigation from any seed.
             </p>
           </div>
         </div>
@@ -155,35 +311,42 @@ export default function DashboardPage({
 
                 <div className="space-y-1.5">
                   {group.items.map((item) => (
-                    <button
+                    <div
                       key={item.id}
-                      type="button"
-                      onClick={() =>
-                        onInvestigate({
-                          indicator: item.value,
-                          indicator_type: item.type,
-                          max_depth: 4,
-                          include_weak_context: true,
-                        })
-                      }
-                      className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-slate-950/80 hover:bg-slate-800 border border-slate-800/90 text-left transition-colors group"
+                      className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-slate-950/80 border border-slate-800/90"
                     >
                       <div className="min-w-0">
-                        <div className="text-xs font-mono text-slate-200 truncate group-hover:text-sky-300">
+                        <div className="text-xs font-mono text-slate-200 truncate">
                           {item.value}
                         </div>
-                        {item.first_seen && (
-                          <div className="text-[11px] text-slate-500">
-                            First seen {item.first_seen}
-                          </div>
-                        )}
+                        <div className="text-[11px] text-slate-500">
+                          {formatDatasetDate(item.first_seen)}
+                        </div>
                       </div>
-                      <span
-                        className={`shrink-0 px-1.5 py-0.5 rounded text-[10px] border ${meta.badgeClass}`}
-                      >
-                        Pivot
-                      </span>
-                    </button>
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => onInspectIndicator?.(item.id)}
+                          className="px-2 py-1 rounded text-[10px] bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700"
+                        >
+                          Details
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onInvestigate({
+                              indicator: item.value,
+                              indicator_type: item.type,
+                              max_depth: 4,
+                              include_weak_context: true,
+                            })
+                          }
+                          className={`px-2 py-1 rounded text-[10px] border ${meta.badgeClass}`}
+                        >
+                          Pivot
+                        </button>
+                      </div>
+                    </div>
                   ))}
                 </div>
               </div>

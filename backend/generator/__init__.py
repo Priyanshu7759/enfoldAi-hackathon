@@ -1,1 +1,1 @@
-"""Synthetic world, campaign, and decoy generation package."""
+"""Synthetic world, campaign, and decoy dataset generators."""
