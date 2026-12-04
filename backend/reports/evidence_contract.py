@@ -4,7 +4,7 @@ This module defines the normalized evidence bundle expected by the report
 generator and provides a read-only auditor to verify whether a dataset
 contains sufficient evidence to generate all Case File sections (A-H).
 
-Operational rule: never imports or accesses ``evaluation/answer_key.json``.
+Operational rule: never imports or accesses ground-truth evaluation files.
 """
 
 from __future__ import annotations

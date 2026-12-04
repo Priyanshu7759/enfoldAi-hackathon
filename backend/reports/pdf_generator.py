@@ -66,14 +66,21 @@ def render_investigation_graph_png(graph_section: InvestigationGraphSection) -> 
             pivot_followed=edge.pivot_followed,
         )
 
-    fig, ax = plt.subplots(figsize=(8.0, 4.8), dpi=160)
+    node_count = g.number_of_nodes()
+    fig_height = 5.4 if node_count > 18 else 4.8
+    fig, ax = plt.subplots(figsize=(8.6, fig_height), dpi=170)
     ax.set_facecolor("#F8FAFC")
 
-    if g.number_of_nodes() == 0:
+    if node_count == 0:
         ax.text(0.5, 0.5, "No graph nodes available", ha="center", va="center", fontsize=11)
         ax.axis("off")
     else:
-        pos = nx.spring_layout(g, seed=42, k=1.4 / max(1.0, g.number_of_nodes() ** 0.5))
+        pos = nx.spring_layout(
+            g,
+            seed=42,
+            k=2.1 / max(1.0, node_count ** 0.5),
+            iterations=80,
+        )
 
         strong_edges = [(u, v) for u, v, d in g.edges(data=True) if d.get("pivot_followed", True)]
         weak_edges = [(u, v) for u, v, d in g.edges(data=True) if not d.get("pivot_followed", True)]
@@ -81,29 +88,56 @@ def render_investigation_graph_png(graph_section: InvestigationGraphSection) -> 
         if strong_edges:
             nx.draw_networkx_edges(
                 g, pos, edgelist=strong_edges, ax=ax,
-                edge_color="#1E293B", width=1.6, arrows=True, arrowsize=12,
+                edge_color="#1E293B", width=1.4, alpha=0.82, arrows=True, arrowsize=11,
             )
         if weak_edges:
             nx.draw_networkx_edges(
                 g, pos, edgelist=weak_edges, ax=ax,
-                edge_color="#94A3B8", width=1.2, style="dashed", arrows=True, arrowsize=10,
+                edge_color="#94A3B8", width=1.1, style="dashed", alpha=0.85, arrows=True, arrowsize=9,
             )
 
         node_colors: List[str] = []
         node_sizes: List[int] = []
         labels: Dict[str, str] = {}
+        present_cats: set[str] = set()
         for nid, attrs in g.nodes(data=True):
             cat = attrs.get("category", "domain")
+            present_cats.add(cat)
             node_colors.append(CATEGORY_COLORS.get(cat, "#334155"))
-            node_sizes.append(620 if attrs.get("is_seed") else 360)
+            node_sizes.append(560 if attrs.get("is_seed") else (280 if node_count > 22 else 360))
             raw_lbl = str(attrs.get("label", nid))
-            labels[nid] = raw_lbl if len(raw_lbl) <= 24 else raw_lbl[:21] + "..."
+            labels[nid] = raw_lbl if len(raw_lbl) <= 22 else raw_lbl[:19] + "..."
 
         nx.draw_networkx_nodes(
             g, pos, ax=ax, node_color=node_colors, node_size=node_sizes,
-            edgecolors="#0F172A", linewidths=1.2,
+            edgecolors="#0F172A", linewidths=1.1,
         )
-        nx.draw_networkx_labels(g, pos, labels=labels, ax=ax, font_size=6.8, font_weight="bold")
+        font_sz = 5.6 if node_count > 24 else 6.8
+        nx.draw_networkx_labels(
+            g,
+            pos,
+            labels=labels,
+            ax=ax,
+            font_size=font_sz,
+            font_weight="bold",
+            bbox=dict(boxstyle="round,pad=0.14", fc="#FFFFFF", ec="none", alpha=0.82),
+        )
+        legend_handles = [
+            plt.Line2D(
+                [0], [0], marker="o", color="w", label=cat.replace("_", " ").title(),
+                markerfacecolor=CATEGORY_COLORS.get(cat, "#334155"), markersize=6.5,
+            )
+            for cat in sorted(present_cats)
+        ]
+        if legend_handles:
+            ax.legend(
+                handles=legend_handles,
+                loc="upper center",
+                bbox_to_anchor=(0.5, -0.02),
+                ncol=min(5, len(legend_handles)),
+                fontsize=6.5,
+                frameon=False,
+            )
         ax.set_title("Discovered Infrastructure Network (Solid = Pivot, Dashed = Contextual)", fontsize=9.5, pad=8)
         ax.axis("off")
 
@@ -185,7 +219,11 @@ def export_case_file_pdf(
     # Section A: Executive Summary
     story.append(_safe_p("A. Executive Summary", h2_style))
     story.append(_safe_p(report.executive_summary.headline, ParagraphStyle("BoldBody", parent=body_style, fontName="Helvetica-Bold")))
+    story.append(_safe_p(report.executive_summary.seed_description, body_style))
     story.append(_safe_p(report.executive_summary.plain_language_summary, body_style))
+    if report.executive_summary.key_fingerprints_found:
+        fps = ", ".join(report.executive_summary.key_fingerprints_found)
+        story.append(_safe_p(f"Key Technical Fingerprints: {fps}", body_style))
     story.append(_safe_p(f"Assessment: {report.executive_summary.overall_assessment}", body_style))
     story.append(_safe_p(f"Key Limitation: {report.executive_summary.key_limitation_note}", body_style))
 
@@ -248,11 +286,17 @@ def export_case_file_pdf(
     # Section D: Infrastructure Relationship Analysis
     story.append(_safe_p("D. Infrastructure Relationship Analysis", h2_style))
     story.append(_safe_p(report.relationship_analysis.narrative, body_style))
-    for step in report.relationship_analysis.pivot_chains[:25]:
+    chains = report.relationship_analysis.pivot_chains
+    for step in chains[:25]:
         story.append(_safe_p(
             f"{step.step_number}. [{step.confidence_level.value}] {step.from_indicator} -> {step.to_indicator}: "
             f"{step.plain_language_explanation}",
             body_style,
+        ))
+    if len(chains) > 25:
+        story.append(_safe_p(
+            f"... plus {len(chains) - 25} additional relationship step(s) documented in Section C (Evidence Table) and the JSON export.",
+            sub_style,
         ))
     story.append(_safe_p(f"Contextual Boundaries: {report.relationship_analysis.weak_contextual_links_summary}", body_style))
 
@@ -296,11 +340,13 @@ def export_case_file_pdf(
             _safe_p("Indicators", cell_bold),
         ]]
         for act in report.recommended_actions:
+            ids = act.supporting_indicator_ids
+            ids_preview = ", ".join(ids[:6]) + (f" (+{len(ids) - 6} more)" if len(ids) > 6 else "")
             act_data.append([
                 _safe_p(f"{act.action_id}\n({act.priority})", cell_style),
                 _safe_p(act.suggested_recipient, cell_style),
                 _safe_p(f"{act.finding_basis}\nAction: {act.recommended_action}", cell_style),
-                _safe_p(", ".join(act.supporting_indicator_ids[:6]), cell_style),
+                _safe_p(ids_preview, cell_style),
             ])
         act_table = Table(act_data, colWidths=[0.85 * inch, 1.65 * inch, 3.1 * inch, 1.3 * inch], repeatRows=1)
         act_table.setStyle(TableStyle([

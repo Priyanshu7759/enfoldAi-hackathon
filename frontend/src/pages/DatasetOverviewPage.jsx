@@ -101,7 +101,7 @@ export default function DatasetOverviewPage({
             Indicators • {world.relationships.length} Relationships
           </div>
           <h1 className="text-xl font-bold text-white">
-            Sample Indicators & Infrastructure Details
+            Dataset Explorer & Infrastructure Details
           </h1>
           <p className="text-xs text-slate-400 max-w-2xl">
             Browse every fictional indicator in the agreed{' '}
@@ -234,6 +234,12 @@ export default function DatasetOverviewPage({
                   ind.metadata?.observed_context ||
                   ind.metadata?.provider_type ||
                   ind.metadata?.site_category ||
+                  ind.metadata?.psp ||
+                  ind.metadata?.contact_type ||
+                  ind.metadata?.issuer ||
+                  ind.metadata?.vendor ||
+                  ind.metadata?.asn ||
+                  ind.metadata?.subnet ||
                   ind.metadata?.note ||
                   'Synthetic indicator record';
 

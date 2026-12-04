@@ -98,7 +98,7 @@ export default function DashboardPage({
             {health?.total_indicators ?? '—'}
           </div>
           <div className="text-[11px] text-slate-500">
-            Fictional sample world loaded
+            Synthetic world dataset loaded
           </div>
         </div>
 
@@ -120,7 +120,7 @@ export default function DashboardPage({
             <span>Decoy Protection</span>
             <ShieldCheck className="w-4 h-4 text-amber-400" />
           </div>
-          <div className="text-2xl font-bold text-white">3 Types</div>
+          <div className="text-2xl font-bold text-white">4 Types</div>
           <div className="text-[11px] text-slate-500">
             Weak IP/provider links gated
           </div>
@@ -143,10 +143,10 @@ export default function DashboardPage({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-base font-semibold text-white">
-              Sample Indicators Spotlight
+              Featured Seed Indicators
             </h2>
             <p className="text-xs text-slate-400">
-              Preview sample indicator metadata, link counts, and observation
+              Preview synthetic indicator metadata, link counts, and observation
               dates from <code className="text-slate-300">world.json</code>.
             </p>
           </div>
@@ -154,7 +154,7 @@ export default function DashboardPage({
             <button
               type="button"
               onClick={() =>
-                onInspectIndicator(featuredIndicators[0]?.id || 'IND-001')
+                onInspectIndicator(featuredIndicators[0]?.id || 'IND-0001')
               }
               className="text-xs font-medium text-sky-400 hover:text-sky-300 inline-flex items-center gap-1"
             >
@@ -170,13 +170,21 @@ export default function DashboardPage({
             const isSeedable = ['domain', 'upi_id', 'phone'].includes(ind.type);
             const themeOrContext =
               ind.metadata?.impersonated_theme ||
+              ind.metadata?.brand ||
               ind.metadata?.site_category ||
               ind.metadata?.observed_context ||
               ind.metadata?.issuer ||
+              (ind.metadata?.psp ? `PSP Handle: ${ind.metadata.psp}` : null) ||
+              (ind.metadata?.contact_type
+                ? `Channel: ${ind.metadata.contact_type}`
+                : null) ||
               'Synthetic indicator';
             const detailNote =
               ind.metadata?.risk_signal ||
               ind.metadata?.note ||
+              (ind.metadata?.registrar
+                ? `Registrar: ${ind.metadata.registrar}`
+                : null) ||
               ind.metadata?.sha256_fingerprint ||
               ind.metadata?.psp_handle ||
               'Traceable dataset record';
@@ -260,7 +268,7 @@ export default function DashboardPage({
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-base font-semibold text-white">
-              Available Sample Seed Indicators
+              Seed Indicator Directory
             </h2>
             <p className="text-xs text-slate-400">
               Inspect details or launch a pivot investigation from any seed.

@@ -10,7 +10,7 @@ import {
 
 const NAV_ITEMS = [
   { id: 'dashboard', label: 'Investigation Hub', icon: LayoutDashboard },
-  { id: 'dataset', label: 'Sample Indicators', icon: Database },
+  { id: 'dataset', label: 'Dataset Explorer', icon: Database },
   { id: 'investigation', label: 'Pivot Graph & Analysis', icon: GitBranch },
   { id: 'case-file', label: 'Automated Case File', icon: FileText },
 ];
@@ -136,7 +136,7 @@ export default function Layout({
               title={
                 apiMode === 'live'
                   ? 'Connected to FastAPI backend'
-                  : 'Running against local sample dataset while backend engines are being integrated'
+                  : 'Offline fallback mode (FastAPI backend unreachable)'
               }
             >
               <span
@@ -144,7 +144,7 @@ export default function Layout({
                   apiMode === 'live' ? 'bg-emerald-400' : 'bg-amber-400'
                 }`}
               />
-              {apiMode === 'live' ? 'Live FastAPI' : 'Sample Dataset Mode'}
+              {apiMode === 'live' ? 'Live FastAPI' : 'Offline Fallback'}
             </span>
           </div>
         </header>

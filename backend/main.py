@@ -83,7 +83,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Cached runtime state (never touches evaluation/answer_key.json)
+# Cached runtime state (strictly isolated from evaluation ground-truth files)
 _ENGINE: Optional[GraphInvestigationEngine] = None
 _WORLD_RAW: List[dict] = []
 _WORLD_BY_ID: Dict[str, dict] = {}
@@ -447,7 +447,7 @@ def list_indicator_suggestions(
 
 @app.get("/api/world/overview")
 def get_world_overview() -> Dict[str, Any]:
-    """Return indexed world indicators and relationships without answer_key.json."""
+    """Return indexed world indicators and relationships without ground-truth evaluation files."""
     _load_runtime_state()
     rel_counts: Dict[str, int] = {}
     strong_counts: Dict[str, int] = {}
