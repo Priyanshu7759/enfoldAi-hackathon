@@ -6,21 +6,27 @@ cd "$ROOT_DIR"
 
 echo "Starting Scam Intelligence & Investigation Platform..."
 
-# Resolve Python interpreter (prefer local .venv, create if missing and no uvicorn found)
 PYTHON_BIN=""
 if [ -x "$ROOT_DIR/.venv/bin/python" ]; then
   PYTHON_BIN="$ROOT_DIR/.venv/bin/python"
 elif [ -x "$ROOT_DIR/.venv/Scripts/python.exe" ]; then
   PYTHON_BIN="$ROOT_DIR/.venv/Scripts/python.exe"
 else
-  SYS_PY="$(command -v python3 || command -v python || true)"
-  if [ -z "$SYS_PY" ]; then
-    echo "Error: Python 3.10+ is required." >&2
-    exit 1
-  fi
-  if "$SYS_PY" -c "import uvicorn, fastapi, networkx, reportlab" >/dev/null 2>&1; then
-    PYTHON_BIN="$SYS_PY"
-  else
+  # Prefer an existing Python interpreter that already has backend dependencies installed.
+  for candidate in python python3; do
+    SYS_PY="$(command -v "$candidate" 2>/dev/null || true)"
+    if [ -n "$SYS_PY" ] && "$SYS_PY" -c "import uvicorn, fastapi, networkx, reportlab, matplotlib" >/dev/null 2>&1; then
+      PYTHON_BIN="$SYS_PY"
+      break
+    fi
+  done
+
+  if [ -z "$PYTHON_BIN" ]; then
+    SYS_PY="$(command -v python 2>/dev/null || command -v python3 2>/dev/null || true)"
+    if [ -z "$SYS_PY" ]; then
+      echo "Error: Python 3.10+ is required." >&2
+      exit 1
+    fi
     echo "[Setup] Creating .venv and installing requirements.txt..."
     "$SYS_PY" -m venv "$ROOT_DIR/.venv"
     if [ -x "$ROOT_DIR/.venv/bin/python" ]; then
