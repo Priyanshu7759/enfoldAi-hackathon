@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 import json
 from pathlib import Path
 
@@ -17,6 +18,7 @@ from backend.engine import (
     investigate_dfs,
     load_dataset,
     lookup_indicator,
+    validate_investigation_result,
 )
 
 
@@ -285,3 +287,165 @@ def test_custom_confidence_policy_overrides() -> None:
     res = investigate_bfs(inv_graph, "seed.example", confidence_policy=strict_policy)
     assert res.discovered_entities == []
     assert len(res.rejected_relationships) == 4
+
+
+def test_repeated_executions_are_byte_identical_and_validated() -> None:
+    engine = GraphInvestigationEngine.from_files()
+    runs_bfs = [
+        json.dumps(engine.investigate("echallan-pay-01.example", algorithm="bfs", max_depth=3).to_dict(), sort_keys=True)
+        for _ in range(3)
+    ]
+    runs_dfs = [
+        json.dumps(engine.investigate("echallan-pay-01.example", algorithm="dfs", max_depth=3).to_dict(), sort_keys=True)
+        for _ in range(3)
+    ]
+    assert len(set(runs_bfs)) == 1
+    assert len(set(runs_dfs)) == 1
+
+    res = engine.investigate("echallan-pay-01.example", algorithm="bfs", max_depth=3)
+    report = validate_investigation_result(res, inv_graph=engine.inv_graph, strict_evidence=True)
+    assert report.is_valid, f"Validation errors: {report.errors}"
+    assert report.errors == []
+
+
+def test_duplicate_relationships_merge_evidence_without_confidence_inflation() -> None:
+    indicators = [
+        {"id": "IND-1", "type": "domain", "value": "dup-seed.example"},
+        {"id": "IND-2", "type": "certificate", "value": "CERT-777"},
+    ]
+    relationships = [
+        {
+            "id": "REL-A",
+            "source": "IND-1",
+            "target": "IND-2",
+            "type": "uses_certificate",
+            "confidence": 0.88,
+            "evidence": {
+                "summary": "dup-seed.example serves CERT-777 in morning scan",
+                "observation_source": "tls_scanner_1",
+                "artifact_ref": "scan/01.json",
+            },
+            "observed_at": "2026-11-18T08:00:00Z",
+        },
+        {
+            "id": "REL-B",
+            "source": "IND-1",
+            "target": "IND-2",
+            "type": "uses_certificate",
+            "confidence": 0.88,
+            "evidence": {
+                "summary": "dup-seed.example serves CERT-777 in evening scan",
+                "observation_source": "tls_scanner_2",
+                "artifact_ref": "scan/02.json",
+            },
+            "observed_at": "2026-11-19T08:00:00Z",
+        },
+    ]
+    inv_graph = build_graph(indicators, relationships)
+    res = investigate_bfs(inv_graph, "dup-seed.example", max_depth=2)
+
+    assert len(res.discovered_relationships) == 1
+    assert res.duplicate_relationships_merged_count == 1
+    rel = res.discovered_relationships[0]
+    assert rel.relationship_ids == ["REL-A", "REL-B"]
+    assert rel.confidence_score == 0.88  # Never inflated above single-record score
+    assert len(rel.supporting_evidence) == 2
+    assert {ev.observation_source for ev in rel.supporting_evidence} == {
+        "tls_scanner_1",
+        "tls_scanner_2",
+    }
+    assert rel.evidence_status == "verified"
+
+    report = validate_investigation_result(res, inv_graph=inv_graph, strict_evidence=True)
+    assert report.is_valid
+
+
+def test_missing_malformed_and_inconsistent_evidence_handling() -> None:
+    indicators = [
+        {"id": "IND-1", "type": "domain", "value": "ev-test.example"},
+        {"id": "IND-2", "type": "certificate", "value": "CERT-101"},
+        {"id": "IND-3", "type": "tracking_id", "value": "TRACK-202"},
+        {"id": "IND-4", "type": "upi", "value": "pay@upi.example"},
+        {"id": "IND-5", "type": "phone", "value": "+91-0000000101"},
+    ]
+    relationships = [
+        {"id": "REL-MISS", "source": "IND-1", "target": "IND-2", "type": "uses_certificate", "confidence": "high", "evidence": ""},
+        {"id": "REL-MAL", "source": "IND-1", "target": "IND-3", "type": "contains_tracking_id", "confidence": "high", "evidence": {"bad": 1}},
+        {"id": "REL-INC", "source": "IND-1", "target": "IND-4", "type": "references_upi", "confidence": "high", "evidence": "unrelated-site.example uses certificate CERT-999"},
+        {
+            "id": "REL-MULTI",
+            "source": "IND-1",
+            "target": "IND-5",
+            "type": "references_phone",
+            "confidence": "high",
+            "evidence": [
+                {"summary": "ev-test.example lists helpline +91-0000000101", "observation_source": "dom_parser", "artifact_ref": "dom/1.json"},
+                {"summary": "ev-test.example footer shows +91-0000000101", "observation_source": "ocr_snapshot", "artifact_ref": "img/1.png"},
+            ],
+        },
+    ]
+    inv_graph = build_graph(indicators, relationships)
+    res = investigate_bfs(inv_graph, "ev-test.example", max_depth=2)
+    by_id = {r.id: r for r in res.discovered_relationships}
+
+    assert by_id["REL-MISS"].evidence_status == "missing"
+    assert by_id["REL-MISS"].evidence == ""
+    assert "not verified" in by_id["REL-MISS"].explanation.lower()
+
+    assert by_id["REL-MAL"].evidence_status == "malformed"
+    assert "not verified" in by_id["REL-MAL"].explanation.lower()
+
+    assert by_id["REL-INC"].evidence_status == "inconsistent"
+    assert "not verified" in by_id["REL-INC"].explanation.lower()
+
+    assert by_id["REL-MULTI"].evidence_status == "verified"
+    assert len(by_id["REL-MULTI"].supporting_evidence) == 2
+
+    # Non-strict structural validation passes because unverified statuses are honestly disclosed
+    report = validate_investigation_result(res, inv_graph=inv_graph, strict_evidence=False)
+    assert report.is_valid
+    assert len(report.warnings) == 3
+
+    # Strict evidence validation flags the 3 unverified edges
+    strict_report = validate_investigation_result(res, inv_graph=inv_graph, strict_evidence=True)
+    assert not strict_report.is_valid
+    assert len(strict_report.errors) == 3
+
+
+def test_invalid_confidence_values_flagged_and_rejected() -> None:
+    indicators = [
+        {"id": "IND-1", "type": "domain", "value": "conf-test.example"},
+        {"id": "IND-2", "type": "certificate", "value": "CERT-101"},
+        {"id": "IND-3", "type": "certificate", "value": "CERT-102"},
+        {"id": "IND-4", "type": "certificate", "value": "CERT-103"},
+    ]
+    relationships = [
+        {"id": "REL-NEG", "source": "IND-1", "target": "IND-2", "type": "uses_certificate", "confidence": -0.2, "evidence": "conf-test.example uses CERT-101"},
+        {"id": "REL-HIGH", "source": "IND-1", "target": "IND-3", "type": "uses_certificate", "confidence": 1.5, "evidence": "conf-test.example uses CERT-102"},
+        {"id": "REL-NAN", "source": "IND-1", "target": "IND-4", "type": "uses_certificate", "confidence": float("nan"), "evidence": "conf-test.example uses CERT-103"},
+    ]
+    inv_graph = build_graph(indicators, relationships)
+    assert len(inv_graph.warnings) == 3
+
+    res = investigate_bfs(inv_graph, "conf-test.example", max_depth=2)
+    assert res.discovered_entities == []
+    assert len(res.rejected_relationships) == 3
+    assert all(not r.confidence_valid and r.confidence_score == 0.0 for r in res.rejected_relationships)
+
+
+def test_output_validation_catches_unsupported_explanation_and_graph_mismatch() -> None:
+    indicators, relationships = _sample_records()
+    inv_graph = build_graph(indicators, relationships)
+    res = investigate_bfs(inv_graph, "seed.example", max_depth=2)
+
+    tampered_rel = replace(
+        res.discovered_relationships[0],
+        explanation="Fabricated causal claim without mentioning endpoints or score.",
+    )
+    tampered_res = replace(
+        res,
+        discovered_relationships=[tampered_rel] + res.discovered_relationships[1:],
+    )
+    report = validate_investigation_result(tampered_res, inv_graph=inv_graph)
+    assert not report.is_valid
+    assert any("explanation" in err.lower() for err in report.errors)
