@@ -1,12 +1,24 @@
-"""Graph-based BFS/DFS investigation engine with confidence-gated expansion."""
+"""Graph-based BFS/DFS investigation engine with deterministic, evidence-validated output."""
 
 from __future__ import annotations
 
-from collections import deque
+from collections import defaultdict, deque
 from dataclasses import dataclass, field
+import math
 from typing import Any, Literal
 
-from backend.engine.confidence_engine import ConfidencePolicy, EdgeConfidenceDecision
+from backend.engine.confidence_engine import (
+    ConfidencePolicy,
+    EdgeConfidenceDecision,
+    select_canonical_decision,
+    validate_confidence_score,
+)
+from backend.engine.evidence_engine import (
+    EvidenceRecordItem,
+    EvidenceStatus,
+    build_relationship_explanation,
+    validate_relationship_evidence,
+)
 from backend.engine.graph_builder import (
     InvestigationGraph,
     MatchedIndicator,
@@ -15,6 +27,7 @@ from backend.engine.graph_builder import (
 )
 
 TraversalAlgorithm = Literal["bfs", "dfs"]
+RESULT_SCHEMA_VERSION = "1.1.0"
 
 
 @dataclass(frozen=True)
@@ -29,6 +42,7 @@ class PathStep:
     target_value: str
     confidence_score: float
     evidence: str
+    evidence_status: EvidenceStatus = "verified"
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -40,6 +54,7 @@ class PathStep:
             "target_value": self.target_value,
             "confidence_score": self.confidence_score,
             "evidence": self.evidence,
+            "evidence_status": self.evidence_status,
         }
 
 
@@ -75,25 +90,43 @@ class QualifyingRelationship:
     type: str
     source_id: str
     target_id: str
+    source_type: str
+    target_type: str
     source_value: str
     target_value: str
     confidence: Any
     confidence_score: float
+    confidence_valid: bool
+    threshold_required: float
     evidence: str
+    evidence_status: EvidenceStatus
+    supporting_evidence: list[EvidenceRecordItem]
+    evidence_issues: list[str]
+    explanation: str
     observed_at: str | None
     traversal_depth: int
+    relationship_ids: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return {
             "id": self.id,
+            "relationship_ids": list(self.relationship_ids) or [self.id],
             "type": self.type,
             "source": self.source_id,
             "target": self.target_id,
+            "source_type": self.source_type,
+            "target_type": self.target_type,
             "source_value": self.source_value,
             "target_value": self.target_value,
             "confidence": self.confidence,
             "confidence_score": self.confidence_score,
+            "confidence_valid": self.confidence_valid,
+            "threshold_required": self.threshold_required,
             "evidence": self.evidence,
+            "evidence_status": self.evidence_status,
+            "supporting_evidence": [item.to_dict() for item in self.supporting_evidence],
+            "evidence_issues": list(self.evidence_issues),
+            "explanation": self.explanation,
             "observed_at": self.observed_at,
             "traversal_depth": self.traversal_depth,
         }
@@ -107,29 +140,61 @@ class RejectedRelationship:
     type: str
     source_id: str
     target_id: str
+    source_type: str
+    target_type: str
     source_value: str
     target_value: str
     confidence: Any
     confidence_score: float
+    confidence_valid: bool
     threshold_required: float
     evidence: str
+    evidence_status: EvidenceStatus
+    supporting_evidence: list[EvidenceRecordItem]
+    evidence_issues: list[str]
+    explanation: str
     rejection_reason: str
     traversal_depth: int
+    relationship_ids: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return {
             "id": self.id,
+            "relationship_ids": list(self.relationship_ids) or [self.id],
             "type": self.type,
             "source": self.source_id,
             "target": self.target_id,
+            "source_type": self.source_type,
+            "target_type": self.target_type,
             "source_value": self.source_value,
             "target_value": self.target_value,
             "confidence": self.confidence,
             "confidence_score": self.confidence_score,
+            "confidence_valid": self.confidence_valid,
             "threshold_required": self.threshold_required,
             "evidence": self.evidence,
+            "evidence_status": self.evidence_status,
+            "supporting_evidence": [item.to_dict() for item in self.supporting_evidence],
+            "evidence_issues": list(self.evidence_issues),
+            "explanation": self.explanation,
             "rejection_reason": self.rejection_reason,
             "traversal_depth": self.traversal_depth,
+        }
+
+
+@dataclass(frozen=True)
+class OutputValidationReport:
+    """Validation status for an InvestigationResult payload."""
+
+    is_valid: bool
+    errors: list[str] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "is_valid": self.is_valid,
+            "errors": list(self.errors),
+            "warnings": list(self.warnings),
         }
 
 
@@ -146,6 +211,8 @@ class InvestigationResult:
     discovered_relationships: list[QualifyingRelationship]
     rejected_relationships: list[RejectedRelationship]
     warnings: list[str] = field(default_factory=list)
+    duplicate_relationships_merged_count: int = 0
+    schema_version: str = RESULT_SCHEMA_VERSION
 
     @property
     def summary(self) -> dict[str, Any]:
@@ -153,17 +220,25 @@ class InvestigationResult:
             (entity.traversal_depth for entity in self.discovered_entities),
             default=0,
         )
+        verified_ev = sum(
+            1 for rel in self.discovered_relationships if rel.evidence_status == "verified"
+        )
+        unverified_ev = len(self.discovered_relationships) - verified_ev
         return {
             "matched_count": len(self.matched_nodes),
             "discovered_entities_count": len(self.discovered_entities),
             "discovered_relationships_count": len(self.discovered_relationships),
             "rejected_relationships_count": len(self.rejected_relationships),
+            "duplicate_relationships_merged_count": self.duplicate_relationships_merged_count,
+            "verified_evidence_count": verified_ev,
+            "unverified_evidence_count": unverified_ev,
             "max_depth_reached": max_reached,
         }
 
     def to_dict(self) -> dict[str, Any]:
         """Serialize investigation output into plain JSON-safe primitives."""
         return {
+            "schema_version": self.schema_version,
             "starting_indicator": self.starting_indicator,
             "algorithm": self.algorithm,
             "max_depth": self.max_depth,
@@ -175,96 +250,191 @@ class InvestigationResult:
             "rejected_relationships": [rel.to_dict() for rel in self.rejected_relationships],
             "investigation_paths": {
                 entity.id: [step.to_dict() for step in entity.investigation_path]
-                for entity in self.discovered_entities
+                for entity in sorted(self.discovered_entities, key=lambda e: e.id)
             },
             "warnings": list(self.warnings),
         }
 
 
-def _iter_incident_edges(
+def _iter_incident_edge_groups(
     inv_graph: InvestigationGraph,
     node_id: str,
-) -> list[tuple[str, str, dict[str, Any]]]:
-    """Return deterministic sorted list of (neighbor_id, edge_id, edge_attrs)."""
+) -> list[tuple[str, tuple[str, str, str], list[dict[str, Any]]]]:
+    """Return sorted grouped incident edges as (neighbor_id, (src, tgt, type), [attrs...])."""
     graph = inv_graph.graph
-    edges: list[tuple[str, str, dict[str, Any]]] = []
+    grouped: dict[tuple[str, str, str, str], list[dict[str, Any]]] = defaultdict(list)
 
     for _, target_id, _key, attrs in graph.out_edges(node_id, keys=True, data=True):
-        edges.append((target_id, str(attrs.get("id", "")), attrs))
+        triple = (attrs["source"], attrs["target"], attrs["type"])
+        grouped[(target_id, *triple)].append(attrs)
 
     for source_id, _, _key, attrs in graph.in_edges(node_id, keys=True, data=True):
-        # Avoid duplicating self-loops already collected from out_edges
         if source_id != node_id:
-            edges.append((source_id, str(attrs.get("id", "")), attrs))
+            triple = (attrs["source"], attrs["target"], attrs["type"])
+            grouped[(source_id, *triple)].append(attrs)
 
-    edges.sort(key=lambda item: (item[1], item[0]))
-    return edges
+    result: list[tuple[str, tuple[str, str, str], list[dict[str, Any]]]] = []
+    for (neighbor_id, src_id, tgt_id, rel_type), attrs_list in grouped.items():
+        attrs_list.sort(key=lambda item: str(item.get("id", "")))
+        result.append((neighbor_id, (src_id, tgt_id, rel_type), attrs_list))
+
+    result.sort(key=lambda item: (str(item[2][0].get("id", "")), item[0], item[1][2]))
+    return result
 
 
-def _make_qualifying_rel(
+def _dedupe_warnings(warnings: list[str]) -> list[str]:
+    seen: set[str] = set()
+    ordered: list[str] = []
+    for item in warnings:
+        if item not in seen:
+            seen.add(item)
+            ordered.append(item)
+    return ordered
+
+
+def _evaluate_edge_group(
     inv_graph: InvestigationGraph,
-    attrs: dict[str, Any],
-    decision: EdgeConfidenceDecision,
+    attrs_list: list[dict[str, Any]],
+    policy: ConfidencePolicy,
     depth: int,
-) -> QualifyingRelationship:
-    src_id = attrs["source"]
-    tgt_id = attrs["target"]
-    return QualifyingRelationship(
-        id=attrs["id"],
-        type=attrs["type"],
+    warnings: list[str],
+) -> tuple[
+    EdgeConfidenceDecision,
+    QualifyingRelationship | RejectedRelationship,
+    PathStep,
+]:
+    primary = attrs_list[0]
+    src_id = primary["source"]
+    tgt_id = primary["target"]
+    rel_type = primary.get("type", "")
+    src_node = inv_graph.graph.nodes[src_id]
+    tgt_node = inv_graph.graph.nodes[tgt_id]
+    src_val = src_node["value"]
+    tgt_val = tgt_node["value"]
+    src_type = src_node["type"]
+    tgt_type = tgt_node["type"]
+
+    decisions = [
+        policy.evaluate_edge(rel_type, attrs.get("confidence"))
+        for attrs in attrs_list
+    ]
+    canonical_decision, has_conf_conflict = select_canonical_decision(decisions)
+    rel_ids = [str(attrs.get("id", "")) for attrs in attrs_list]
+
+    if len(attrs_list) > 1:
+        warnings.append(
+            f"Merged {len(attrs_list)} duplicate/parallel records for ({src_id} -> {tgt_id}, {rel_type}): "
+            f"{', '.join(rel_ids)}."
+        )
+    if has_conf_conflict:
+        warnings.append(
+            f"Conflicting confidence values observed across {rel_ids}; "
+            f"retained {canonical_decision.confidence_score:.2f} without score inflation."
+        )
+
+    # Pick deterministic matching raw confidence label from the canonical decision's record
+    canonical_attrs = next(
+        (attrs for attrs, dec in zip(attrs_list, decisions) if dec == canonical_decision),
+        primary,
+    )
+
+    evidence_entries = [
+        (str(attrs.get("id", "")), attrs.get("evidence"), attrs.get("observed_at"))
+        for attrs in attrs_list
+    ]
+    ev_summary = validate_relationship_evidence(
+        evidence_entries,
+        rel_type=rel_type,
         source_id=src_id,
         target_id=tgt_id,
-        source_value=inv_graph.graph.nodes[src_id]["value"],
-        target_value=inv_graph.graph.nodes[tgt_id]["value"],
-        confidence=attrs.get("confidence"),
-        confidence_score=decision.confidence_score,
-        evidence=attrs.get("evidence", ""),
-        observed_at=attrs.get("observed_at"),
+        source_value=src_val,
+        target_value=tgt_val,
+    )
+    if not ev_summary.is_valid:
+        warnings.append(
+            f"Unverified evidence ({ev_summary.status}) on {rel_ids[0]} ({src_val} -> {tgt_val}): "
+            f"{'; '.join(ev_summary.issues)}"
+        )
+
+    observed_dates = sorted(
+        {attrs["observed_at"] for attrs in attrs_list if attrs.get("observed_at")}
+    )
+    observed_at = observed_dates[0] if observed_dates else None
+
+    explanation = build_relationship_explanation(
+        source_value=src_val,
+        source_type=src_type,
+        target_value=tgt_val,
+        target_type=tgt_type,
+        rel_type=rel_type,
+        confidence_score=canonical_decision.confidence_score,
+        confidence_level=canonical_decision.confidence_level,
+        threshold_required=canonical_decision.threshold_required,
         traversal_depth=depth,
+        evidence_summary=ev_summary,
+        included=canonical_decision.qualifies,
     )
 
-
-def _make_rejected_rel(
-    inv_graph: InvestigationGraph,
-    attrs: dict[str, Any],
-    decision: EdgeConfidenceDecision,
-    depth: int,
-) -> RejectedRelationship:
-    src_id = attrs["source"]
-    tgt_id = attrs["target"]
-    return RejectedRelationship(
-        id=attrs["id"],
-        type=attrs["type"],
+    step = PathStep(
+        relationship_id=rel_ids[0],
+        relationship_type=rel_type,
         source_id=src_id,
         target_id=tgt_id,
-        source_value=inv_graph.graph.nodes[src_id]["value"],
-        target_value=inv_graph.graph.nodes[tgt_id]["value"],
-        confidence=attrs.get("confidence"),
-        confidence_score=decision.confidence_score,
-        threshold_required=decision.threshold_required,
-        evidence=attrs.get("evidence", ""),
-        rejection_reason=decision.reason,
-        traversal_depth=depth,
+        source_value=src_val,
+        target_value=tgt_val,
+        confidence_score=canonical_decision.confidence_score,
+        evidence=ev_summary.primary_text,
+        evidence_status=ev_summary.status,
     )
 
+    if canonical_decision.qualifies:
+        rel_obj: QualifyingRelationship | RejectedRelationship = QualifyingRelationship(
+            id=rel_ids[0],
+            relationship_ids=rel_ids,
+            type=rel_type,
+            source_id=src_id,
+            target_id=tgt_id,
+            source_type=src_type,
+            target_type=tgt_type,
+            source_value=src_val,
+            target_value=tgt_val,
+            confidence=canonical_attrs.get("confidence"),
+            confidence_score=canonical_decision.confidence_score,
+            confidence_valid=canonical_decision.is_valid_confidence,
+            threshold_required=canonical_decision.threshold_required,
+            evidence=ev_summary.primary_text,
+            evidence_status=ev_summary.status,
+            supporting_evidence=ev_summary.records,
+            evidence_issues=ev_summary.issues,
+            explanation=explanation,
+            observed_at=observed_at,
+            traversal_depth=depth,
+        )
+    else:
+        rel_obj = RejectedRelationship(
+            id=rel_ids[0],
+            relationship_ids=rel_ids,
+            type=rel_type,
+            source_id=src_id,
+            target_id=tgt_id,
+            source_type=src_type,
+            target_type=tgt_type,
+            source_value=src_val,
+            target_value=tgt_val,
+            confidence=canonical_attrs.get("confidence"),
+            confidence_score=canonical_decision.confidence_score,
+            confidence_valid=canonical_decision.is_valid_confidence,
+            threshold_required=canonical_decision.threshold_required,
+            evidence=ev_summary.primary_text,
+            evidence_status=ev_summary.status,
+            supporting_evidence=ev_summary.records,
+            evidence_issues=ev_summary.issues,
+            explanation=explanation,
+            rejection_reason=canonical_decision.reason,
+            traversal_depth=depth,
+        )
 
-def _build_path_step(
-    inv_graph: InvestigationGraph,
-    attrs: dict[str, Any],
-    decision: EdgeConfidenceDecision,
-) -> PathStep:
-    src_id = attrs["source"]
-    tgt_id = attrs["target"]
-    return PathStep(
-        relationship_id=attrs["id"],
-        relationship_type=attrs["type"],
-        source_id=src_id,
-        target_id=tgt_id,
-        source_value=inv_graph.graph.nodes[src_id]["value"],
-        target_value=inv_graph.graph.nodes[tgt_id]["value"],
-        confidence_score=decision.confidence_score,
-        evidence=attrs.get("evidence", ""),
-    )
+    return canonical_decision, rel_obj, step
 
 
 def investigate(
@@ -283,6 +453,7 @@ def investigate(
         raise ValueError(f"max_depth must be >= 0, got {max_depth}")
 
     policy = confidence_policy or ConfidencePolicy()
+    warnings: list[str] = list(inv_graph.warnings)
 
     if inv_graph.node_count == 0:
         return InvestigationResult(
@@ -294,13 +465,12 @@ def investigate(
             discovered_entities=[],
             discovered_relationships=[],
             rejected_relationships=[],
-            warnings=list(inv_graph.warnings),
+            warnings=_dedupe_warnings(warnings),
         )
 
-    matched_nodes = lookup_indicator(
-        inv_graph,
-        indicator_value,
-        indicator_type=indicator_type,
+    matched_nodes = sorted(
+        lookup_indicator(inv_graph, indicator_value, indicator_type=indicator_type),
+        key=lambda node: node.id,
     )
     if not matched_nodes:
         return InvestigationResult(
@@ -312,20 +482,20 @@ def investigate(
             discovered_entities=[],
             discovered_relationships=[],
             rejected_relationships=[],
-            warnings=list(inv_graph.warnings),
+            warnings=_dedupe_warnings(warnings),
         )
 
     visited: set[str] = {node.id for node in matched_nodes}
-    seen_edge_ids: set[str] = set()
+    seen_triples: set[tuple[str, str, str]] = set()
     discovered_entities: list[DiscoveredEntity] = []
     discovered_relationships: list[QualifyingRelationship] = []
     rejected_relationships: list[RejectedRelationship] = []
+    merged_duplicates_count = 0
 
     frontier: deque[tuple[str, int, list[PathStep]]] | list[tuple[str, int, list[PathStep]]]
     if algorithm == "bfs":
         frontier = deque((node.id, 0, []) for node in matched_nodes)
     else:
-        # Push in reverse order so popping yields matched nodes in sorted ID order.
         frontier = [(node.id, 0, []) for node in reversed(matched_nodes)]
 
     while frontier:
@@ -340,31 +510,35 @@ def investigate(
             continue
 
         next_items: list[tuple[str, int, list[PathStep]]] = []
-        for neighbor_id, edge_id, edge_attrs in _iter_incident_edges(inv_graph, current_id):
-            if edge_id in seen_edge_ids:
+        for neighbor_id, triple, attrs_list in _iter_incident_edge_groups(inv_graph, current_id):
+            if triple in seen_triples:
                 continue
-            seen_edge_ids.add(edge_id)
+            seen_triples.add(triple)
 
-            decision = policy.evaluate_edge(
-                edge_attrs.get("type", ""),
-                edge_attrs.get("confidence"),
-            )
+            if len(attrs_list) > 1:
+                merged_duplicates_count += len(attrs_list) - 1
+
             next_depth = current_depth + 1
+            decision, rel_obj, step = _evaluate_edge_group(
+                inv_graph,
+                attrs_list,
+                policy,
+                next_depth,
+                warnings,
+            )
 
             if not decision.qualifies:
-                rejected_relationships.append(
-                    _make_rejected_rel(inv_graph, edge_attrs, decision, next_depth)
-                )
+                assert isinstance(rel_obj, RejectedRelationship)
+                rejected_relationships.append(rel_obj)
                 continue
 
-            discovered_relationships.append(
-                _make_qualifying_rel(inv_graph, edge_attrs, decision, next_depth)
-            )
+            assert isinstance(rel_obj, QualifyingRelationship)
+            discovered_relationships.append(rel_obj)
 
             # Confidence filtering happens strictly before adding neighbor to visited/frontier.
             if neighbor_id not in visited:
                 visited.add(neighbor_id)
-                new_path = current_path + [_build_path_step(inv_graph, edge_attrs, decision)]
+                new_path = current_path + [step]
                 node_attrs = inv_graph.graph.nodes[neighbor_id]
                 discovered_entities.append(
                     DiscoveredEntity(
@@ -386,6 +560,11 @@ def investigate(
             assert isinstance(frontier, list)
             frontier.extend(reversed(next_items))
 
+    # Guarantee canonical deterministic ordering across repeated runs
+    discovered_entities.sort(key=lambda item: (item.traversal_depth, item.id))
+    discovered_relationships.sort(key=lambda item: (item.traversal_depth, item.id))
+    rejected_relationships.sort(key=lambda item: (item.traversal_depth, item.id))
+
     return InvestigationResult(
         starting_indicator=indicator_value,
         algorithm=algorithm,
@@ -395,7 +574,118 @@ def investigate(
         discovered_entities=discovered_entities,
         discovered_relationships=discovered_relationships,
         rejected_relationships=rejected_relationships,
-        warnings=list(inv_graph.warnings),
+        warnings=_dedupe_warnings(warnings),
+        duplicate_relationships_merged_count=merged_duplicates_count,
+    )
+
+
+def validate_investigation_result(
+    result: InvestigationResult,
+    *,
+    inv_graph: InvestigationGraph | None = None,
+    strict_evidence: bool = False,
+) -> OutputValidationReport:
+    """Validate structural integrity, determinism, evidence grounding, and confidence bounds."""
+    errors: list[str] = []
+    warnings: list[str] = []
+
+    if result.algorithm not in ("bfs", "dfs"):
+        errors.append(f"Invalid algorithm: {result.algorithm!r}")
+    if result.max_depth < 0:
+        errors.append(f"Invalid max_depth: {result.max_depth}")
+    if result.status not in ("ok", "not_found", "empty_dataset"):
+        errors.append(f"Invalid status: {result.status!r}")
+
+    # Check deterministic ordering of entities and relationships
+    entity_keys = [(e.traversal_depth, e.id) for e in result.discovered_entities]
+    if entity_keys != sorted(entity_keys):
+        errors.append("discovered_entities is not deterministically ordered by (traversal_depth, id).")
+
+    rel_keys = [(r.traversal_depth, r.id) for r in result.discovered_relationships]
+    if rel_keys != sorted(rel_keys):
+        errors.append("discovered_relationships is not deterministically ordered by (traversal_depth, id).")
+
+    rej_keys = [(r.traversal_depth, r.id) for r in result.rejected_relationships]
+    if rej_keys != sorted(rej_keys):
+        errors.append("rejected_relationships is not deterministically ordered by (traversal_depth, id).")
+
+    # Check uniqueness of discovered entities and relationship triples
+    entity_ids = [e.id for e in result.discovered_entities]
+    if len(entity_ids) != len(set(entity_ids)):
+        errors.append("Duplicate entity IDs found in discovered_entities.")
+
+    seen_qual_triples: set[tuple[str, str, str]] = set()
+    for rel in result.discovered_relationships:
+        triple = (rel.source_id, rel.target_id, rel.type)
+        if triple in seen_qual_triples:
+            errors.append(f"Duplicate qualifying relationship triple {triple}.")
+        seen_qual_triples.add(triple)
+
+        if not validate_confidence_score(rel.confidence_score) or not rel.confidence_valid:
+            errors.append(f"Qualifying relationship {rel.id} has invalid confidence {rel.confidence_score!r}.")
+        elif rel.confidence_score < rel.threshold_required:
+            errors.append(
+                f"Qualifying relationship {rel.id} score {rel.confidence_score:.2f} "
+                f"is below threshold {rel.threshold_required:.2f}."
+            )
+
+        # Evidence provenance & consistency validation
+        known_rel_ids = set(rel.relationship_ids or [rel.id])
+        for ev_item in rel.supporting_evidence:
+            if ev_item.source_relationship_id not in known_rel_ids:
+                errors.append(
+                    f"Evidence provenance '{ev_item.source_relationship_id}' not in relationship_ids {known_rel_ids}."
+                )
+        if rel.evidence_status == "verified":
+            if not rel.evidence.strip():
+                errors.append(f"Relationship {rel.id} marked verified with empty evidence.")
+        else:
+            msg = f"Relationship {rel.id} has unverified evidence status '{rel.evidence_status}'."
+            if strict_evidence:
+                errors.append(msg)
+            else:
+                warnings.append(msg)
+            if "not verified" not in rel.explanation.lower():
+                errors.append(
+                    f"Relationship {rel.id} explanation does not disclose unverified evidence."
+                )
+
+        # Explanation grounding checks
+        expl_lower = rel.explanation.lower()
+        for expected in (rel.source_value.lower(), rel.target_value.lower(), rel.type.lower()):
+            if expected not in expl_lower:
+                errors.append(f"Relationship {rel.id} explanation missing '{expected}'.")
+        if f"{rel.confidence_score:.2f}" not in rel.explanation:
+            errors.append(f"Relationship {rel.id} explanation missing confidence score.")
+
+        # Graph consistency check if graph provided
+        if inv_graph is not None:
+            if not inv_graph.graph.has_node(rel.source_id) or not inv_graph.graph.has_node(rel.target_id):
+                errors.append(f"Relationship {rel.id} references nodes missing from graph.")
+            elif not inv_graph.graph.has_edge(rel.source_id, rel.target_id, key=rel.id):
+                errors.append(f"Relationship {rel.id} missing from underlying NetworkX graph.")
+
+    for rej in result.rejected_relationships:
+        if not math.isfinite(rej.confidence_score) or not (0.0 <= rej.confidence_score <= 1.0):
+            errors.append(f"Rejected relationship {rej.id} has out-of-range score {rej.confidence_score!r}.")
+        if rej.confidence_valid and rej.confidence_score >= rej.threshold_required:
+            errors.append(
+                f"Rejected relationship {rej.id} unexpectedly met threshold "
+                f"({rej.confidence_score:.2f} >= {rej.threshold_required:.2f})."
+            )
+
+    # Ensure serialized output contains no NetworkX Graph instances
+    serialized = result.to_dict()
+    if any(
+        "networkx" in type(val).__module__
+        for val in serialized.values()
+    ):
+        errors.append("Serialized output leaked an internal NetworkX object.")
+
+    return OutputValidationReport(
+        is_valid=len(errors) == 0,
+        errors=errors,
+        warnings=warnings,
     )
 
 

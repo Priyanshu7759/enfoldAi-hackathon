@@ -183,3 +183,30 @@ class ConfidencePolicy:
                 f"{threshold:.2f} for relationship type '{rel_type}'."
             ),
         )
+
+
+def validate_confidence_score(score: Any) -> bool:
+    """Return True only if score is a finite float/int within [0.0, 1.0]."""
+    if isinstance(score, bool) or not isinstance(score, (int, float)):
+        return False
+    val = float(score)
+    return not math.isnan(val) and not math.isinf(val) and 0.0 <= val <= 1.0
+
+
+def select_canonical_decision(
+    decisions: list[EdgeConfidenceDecision],
+) -> tuple[EdgeConfidenceDecision, bool]:
+    """Select a deterministic confidence decision across duplicate edge records.
+
+    Never boosts or sums confidence across multiple records; returns the canonical
+    decision and whether any conflicting scores were detected.
+    """
+    if not decisions:
+        raise ValueError("decisions must not be empty")
+    valid = [d for d in decisions if d.is_valid_confidence]
+    pool = valid if valid else decisions
+    # Pick highest valid single-record score (tie-broken by level/type), never inflating above it.
+    best = max(pool, key=lambda d: (d.confidence_score, d.qualifies))
+    distinct_scores = {round(d.confidence_score, 6) for d in valid}
+    has_conflict = len(distinct_scores) > 1
+    return best, has_conflict

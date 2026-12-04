@@ -1,4 +1,4 @@
-"""Graph builder, pivot, confidence, and policy modules for Part A."""
+"""Graph builder, pivot, confidence, evidence, and policy modules for Part A."""
 
 from backend.engine.confidence_engine import (
     CONFIDENCE_LEVEL_SCORES,
@@ -7,6 +7,15 @@ from backend.engine.confidence_engine import (
     ConfidencePolicy,
     EdgeConfidenceDecision,
     resolve_confidence,
+    select_canonical_decision,
+    validate_confidence_score,
+)
+from backend.engine.evidence_engine import (
+    EvidenceRecordItem,
+    EvidenceStatus,
+    EvidenceValidationSummary,
+    build_relationship_explanation,
+    validate_relationship_evidence,
 )
 from backend.engine.graph_builder import (
     InvestigationGraph,
@@ -18,15 +27,18 @@ from backend.engine.graph_builder import (
     normalize_indicator_value,
 )
 from backend.engine.pivot_engine import (
+    RESULT_SCHEMA_VERSION,
     DiscoveredEntity,
     GraphInvestigationEngine,
     InvestigationResult,
+    OutputValidationReport,
     PathStep,
     QualifyingRelationship,
     RejectedRelationship,
     investigate,
     investigate_bfs,
     investigate_dfs,
+    validate_investigation_result,
 )
 from backend.engine.policy import POLICY, STRONG_RELATIONSHIP_TYPES, WEAK_RELATIONSHIP_TYPES
 
@@ -37,18 +49,24 @@ __all__ = [
     "DEFAULT_RELATIONSHIP_THRESHOLDS",
     "DiscoveredEntity",
     "EdgeConfidenceDecision",
+    "EvidenceRecordItem",
+    "EvidenceStatus",
+    "EvidenceValidationSummary",
     "GraphInvestigationEngine",
     "InvestigationGraph",
     "InvestigationResult",
     "MatchedIndicator",
+    "OutputValidationReport",
     "POLICY",
     "PathStep",
     "QualifyingRelationship",
+    "RESULT_SCHEMA_VERSION",
     "RejectedRelationship",
     "STRONG_RELATIONSHIP_TYPES",
     "WEAK_RELATIONSHIP_TYPES",
     "build_graph",
     "build_graph_from_files",
+    "build_relationship_explanation",
     "investigate",
     "investigate_bfs",
     "investigate_dfs",
@@ -56,4 +74,8 @@ __all__ = [
     "lookup_indicator",
     "normalize_indicator_value",
     "resolve_confidence",
+    "select_canonical_decision",
+    "validate_confidence_score",
+    "validate_investigation_result",
+    "validate_relationship_evidence",
 ]

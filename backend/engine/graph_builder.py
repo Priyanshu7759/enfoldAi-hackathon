@@ -233,10 +233,15 @@ def build_graph(
 
         seen_rel_ids.add(rel_id)
         raw_confidence = raw.get("confidence")
-        score, resolved_level, _ = resolve_confidence(raw_confidence, relationship_type=rel_type)
+        score, resolved_level, conf_valid = resolve_confidence(
+            raw_confidence, relationship_type=rel_type
+        )
+        if not conf_valid:
+            warnings.append(
+                f"Relationship '{rel_id}' ({source_id} -> {target_id}, {rel_type}) "
+                f"has missing or invalid confidence ({raw_confidence!r})."
+            )
         evidence = raw.get("evidence")
-        if not isinstance(evidence, str):
-            evidence = "" if evidence is None else str(evidence)
         observed_at = raw.get("observed_at")
         if observed_at is not None and not isinstance(observed_at, str):
             observed_at = str(observed_at)
@@ -252,6 +257,7 @@ def build_graph(
             confidence=raw_confidence,
             confidence_level=resolved_level,
             confidence_score=score,
+            confidence_valid=conf_valid,
             evidence=evidence,
             observed_at=observed_at,
         )
