@@ -17,10 +17,12 @@ import sys
 import tempfile
 from typing import Callable
 
+REPO_ROOT = Path(__file__).resolve().parent.parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
 from backend.engine.policy import POLICY, STRONG_RELATIONSHIP_TYPES
 from backend.generator.world_generator import write_world_files
-
-REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 
 ALLOWED_IP_NETS = (
     ipaddress.ip_network("192.0.2.0/24"),
