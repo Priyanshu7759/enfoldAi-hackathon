@@ -209,8 +209,9 @@ Expected result: `vite build` succeeds cleanly with `0` errors.
 
 ---
 
-## Application Screenshots
+## Application Screenshots & Walkthrough Video
 
+- **End-to-End Walkthrough Video (Single Test Case `echallan-pay-01.example`)**: [`docs/assets/demo_walkthrough.mp4`](docs/assets/demo_walkthrough.mp4) (`31.9s`, `1440×900`)
 - **Investigation Hub (Main Interface)**: ![Investigation Hub](docs/assets/ui_dashboard.png)
 - **Pivot Graph & Infrastructure Analysis**: ![Pivot Graph](docs/assets/ui_investigation_graph.png)
 - **Automated Case File & Export View**: ![Automated Case File](docs/assets/ui_case_file.png)
