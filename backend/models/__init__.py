@@ -1,1 +1,1 @@
-"""Pydantic schemas for API and Case File models."""
+"""Pydantic request and response models for the platform API."""

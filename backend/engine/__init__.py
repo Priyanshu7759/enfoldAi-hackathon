@@ -1,1 +1,81 @@
-"""Graph builder, pivot traversal, confidence, and evidence engines."""
+"""Graph builder, pivot, confidence, evidence, and policy modules for Part A."""
+
+from backend.engine.confidence_engine import (
+    CONFIDENCE_LEVEL_SCORES,
+    DEFAULT_FALLBACK_THRESHOLD,
+    DEFAULT_RELATIONSHIP_THRESHOLDS,
+    ConfidencePolicy,
+    EdgeConfidenceDecision,
+    resolve_confidence,
+    select_canonical_decision,
+    validate_confidence_score,
+)
+from backend.engine.evidence_engine import (
+    EvidenceRecordItem,
+    EvidenceStatus,
+    EvidenceValidationSummary,
+    build_relationship_explanation,
+    validate_relationship_evidence,
+)
+from backend.engine.graph_builder import (
+    InvestigationGraph,
+    MatchedIndicator,
+    build_graph,
+    build_graph_from_files,
+    load_dataset,
+    lookup_indicator,
+    normalize_indicator_value,
+)
+from backend.engine.pivot_engine import (
+    RESULT_SCHEMA_VERSION,
+    DiscoveredEntity,
+    GraphInvestigationEngine,
+    InvestigationResult,
+    OutputValidationReport,
+    PathStep,
+    QualifyingRelationship,
+    RejectedRelationship,
+    investigate,
+    investigate_bfs,
+    investigate_dfs,
+    validate_investigation_result,
+)
+from backend.engine.policy import POLICY, STRONG_RELATIONSHIP_TYPES, WEAK_RELATIONSHIP_TYPES
+
+__all__ = [
+    "CONFIDENCE_LEVEL_SCORES",
+    "ConfidencePolicy",
+    "DEFAULT_FALLBACK_THRESHOLD",
+    "DEFAULT_RELATIONSHIP_THRESHOLDS",
+    "DiscoveredEntity",
+    "EdgeConfidenceDecision",
+    "EvidenceRecordItem",
+    "EvidenceStatus",
+    "EvidenceValidationSummary",
+    "GraphInvestigationEngine",
+    "InvestigationGraph",
+    "InvestigationResult",
+    "MatchedIndicator",
+    "OutputValidationReport",
+    "POLICY",
+    "PathStep",
+    "QualifyingRelationship",
+    "RESULT_SCHEMA_VERSION",
+    "RejectedRelationship",
+    "STRONG_RELATIONSHIP_TYPES",
+    "WEAK_RELATIONSHIP_TYPES",
+    "build_graph",
+    "build_graph_from_files",
+    "build_relationship_explanation",
+    "investigate",
+    "investigate_bfs",
+    "investigate_dfs",
+    "load_dataset",
+    "lookup_indicator",
+    "normalize_indicator_value",
+    "resolve_confidence",
+    "select_canonical_decision",
+    "validate_confidence_score",
+    "validate_investigation_result",
+    "validate_relationship_evidence",
+]

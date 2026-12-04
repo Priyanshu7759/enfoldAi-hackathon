@@ -1,343 +1,4037 @@
 {
-  "dataset_info": {
-    "name": "scam-intelligence-sample-world",
-    "version": "1.0.0",
-    "description": "Small fictional sample dataset demonstrating E-Challan, Bank KYC, and Courier scam indicators plus 3 decoy patterns.",
-    "safety_notice": "100% synthetic data using .example domains, RFC 5737 IPs, and non-functional placeholder IDs."
-  },
+  "seed": 42,
   "indicators": [
     {
-      "id": "IND-DOM-001",
-      "category": "domain",
-      "value": "echallan-pay.example",
-      "first_seen": "2026-11-20",
-      "last_seen": "2026-11-29",
+      "id": "IND-0001",
+      "type": "domain",
+      "value": "echallan-pay-01.example",
+      "first_seen": "2026-11-15T13:39:00Z",
       "metadata": {
-        "claimed_brand": "State Traffic E-Challan Portal (Fictional)",
-        "page_title": "Online Traffic Fine Payment",
-        "registrar": "Synthetic Registrar Alpha"
+        "brand": "State Traffic Challan Portal",
+        "registrar": "ExampleReg-IN"
       }
     },
     {
-      "id": "IND-DOM-002",
-      "category": "domain",
-      "value": "parivahan-fine-pay.example",
-      "first_seen": "2026-11-22",
-      "last_seen": "2026-11-30",
+      "id": "IND-0002",
+      "type": "domain",
+      "value": "echallan-pay-02.example",
+      "first_seen": "2026-11-20T13:44:00Z",
       "metadata": {
-        "claimed_brand": "National Road Challan Desk (Fictional)",
-        "page_title": "Instant E-Challan Clearance",
-        "registrar": "Synthetic Registrar Alpha"
+        "brand": "Parivahan Fine Settlement",
+        "registrar": "BharatNames-Example"
       }
     },
     {
-      "id": "IND-DOM-003",
-      "category": "domain",
-      "value": "traffic-notice-portal.example",
-      "first_seen": "2026-11-25",
-      "last_seen": "2026-11-30",
+      "id": "IND-0003",
+      "type": "domain",
+      "value": "echallan-pay-03.example",
+      "first_seen": "2026-11-17T07:58:00Z",
       "metadata": {
-        "claimed_brand": "Metro Traffic Violation Cell (Fictional)",
-        "page_title": "Pending Challan Notice Verification",
-        "registrar": "Synthetic Registrar Beta"
+        "brand": "City E-Challan Desk",
+        "registrar": "ExampleReg-IN"
       }
     },
     {
-      "id": "IND-DOM-004",
-      "category": "domain",
-      "value": "fast-kyc-update.example",
-      "first_seen": "2026-11-18",
-      "last_seen": "2026-11-28",
+      "id": "IND-0004",
+      "type": "domain",
+      "value": "echallan-pay-04.example",
+      "first_seen": "2026-11-27T09:50:00Z",
       "metadata": {
-        "claimed_brand": "Metro National Bank KYC Desk (Fictional)",
-        "page_title": "Urgent Account KYC Re-Verification",
-        "registrar": "Synthetic Registrar Beta"
+        "brand": "State Traffic Challan Portal",
+        "registrar": "BharatNames-Example"
       }
     },
     {
-      "id": "IND-DOM-005",
-      "category": "domain",
-      "value": "bank-kyc-alert.example",
-      "first_seen": "2026-11-21",
-      "last_seen": "2026-11-29",
-      "metadata": {
-        "claimed_brand": "Metro National Bank Security (Fictional)",
-        "page_title": "Prevent Account Suspension - Update KYC",
-        "registrar": "Synthetic Registrar Beta"
-      }
-    },
-    {
-      "id": "IND-DOM-006",
-      "category": "domain",
-      "value": "express-parcel-fee.example",
-      "first_seen": "2026-11-23",
-      "last_seen": "2026-11-30",
-      "metadata": {
-        "claimed_brand": "RapidPost India Delivery (Fictional)",
-        "page_title": "Reschedule Failed Parcel Delivery",
-        "registrar": "Synthetic Registrar Gamma"
-      }
-    },
-    {
-      "id": "IND-DOM-007",
-      "category": "domain",
-      "value": "courier-redeliver.example",
-      "first_seen": "2026-11-26",
-      "last_seen": "2026-12-01",
-      "metadata": {
-        "claimed_brand": "RapidPost Express Hub (Fictional)",
-        "page_title": "Customs & Address Reconfirmation Fee",
-        "registrar": "Synthetic Registrar Gamma"
-      }
-    },
-    {
-      "id": "IND-DOM-901",
-      "category": "domain",
-      "value": "city-library-portal.example",
-      "first_seen": "2025-05-10",
-      "last_seen": "2026-12-01",
-      "metadata": {
-        "claimed_brand": "Municipal Public Library (Fictional Legitimate Site)",
-        "page_title": "Catalog and Membership Renewal",
-        "registrar": "Synthetic Civic Registrar"
-      }
-    },
-    {
-      "id": "IND-DOM-902",
-      "category": "domain",
-      "value": "local-bakery-shop.example",
-      "first_seen": "2025-08-14",
-      "last_seen": "2026-12-01",
-      "metadata": {
-        "claimed_brand": "Sunrise Artisan Bakery (Fictional Legitimate Site)",
-        "page_title": "Menu and Store Hours",
-        "registrar": "Synthetic Retail Registrar"
-      }
-    },
-    {
-      "id": "IND-DOM-903",
-      "category": "domain",
-      "value": "tech-blog-notes.example",
-      "first_seen": "2026-01-05",
-      "last_seen": "2026-12-01",
-      "metadata": {
-        "claimed_brand": "Open Source Engineering Notes (Fictional Legitimate Site)",
-        "page_title": "Weekly Systems Architecture Blog",
-        "registrar": "Synthetic Retail Registrar"
-      }
-    },
-    {
-      "id": "IND-IP-001",
-      "category": "ip_address",
-      "value": "192.0.2.10",
-      "first_seen": "2025-05-10",
-      "last_seen": "2026-12-01",
-      "metadata": {
-        "asn": "AS64496",
-        "network_type": "Shared Virtual Hosting (RFC 5737 Documentation Range)"
-      }
-    },
-    {
-      "id": "IND-IP-002",
-      "category": "ip_address",
-      "value": "198.51.100.25",
-      "first_seen": "2026-11-18",
-      "last_seen": "2026-11-30",
-      "metadata": {
-        "asn": "AS64497",
-        "network_type": "Cloud VPS Node (RFC 5737 Documentation Range)"
-      }
-    },
-    {
-      "id": "IND-IP-003",
-      "category": "ip_address",
-      "value": "203.0.113.42",
-      "first_seen": "2026-11-23",
-      "last_seen": "2026-12-01",
-      "metadata": {
-        "asn": "AS64498",
-        "network_type": "Shared Reverse Proxy (RFC 5737 Documentation Range)"
-      }
-    },
-    {
-      "id": "IND-PROV-001",
-      "category": "hosting_provider",
-      "value": "HOST-PROV-01",
-      "first_seen": "2024-01-01",
-      "last_seen": "2026-12-01",
-      "metadata": {
-        "provider_name": "CloudInfra India Synthetic Hosting Ltd.",
-        "notes": "Large multi-tenant provider serving thousands of unrelated sites"
-      }
-    },
-    {
-      "id": "IND-CERT-101",
-      "category": "ssl_certificate",
-      "value": "CERT-101",
-      "first_seen": "2026-11-19",
-      "last_seen": "2026-11-30",
-      "metadata": {
-        "sha256_fingerprint": "SYNTH-SHA256-CERT-101-0001",
-        "issuer": "Synthetic DV Authority"
-      }
-    },
-    {
-      "id": "IND-CERT-202",
-      "category": "ssl_certificate",
-      "value": "CERT-202",
-      "first_seen": "2026-11-18",
-      "last_seen": "2026-11-29",
-      "metadata": {
-        "sha256_fingerprint": "SYNTH-SHA256-CERT-202-0002",
-        "issuer": "Synthetic DV Authority"
-      }
-    },
-    {
-      "id": "IND-CERT-303",
-      "category": "ssl_certificate",
-      "value": "CERT-303",
-      "first_seen": "2026-11-23",
-      "last_seen": "2026-12-01",
-      "metadata": {
-        "sha256_fingerprint": "SYNTH-SHA256-CERT-303-0003",
-        "issuer": "Synthetic DV Authority"
-      }
-    },
-    {
-      "id": "IND-KIT-001",
-      "category": "phishing_kit",
-      "value": "KIT-ALPHA",
-      "first_seen": "2026-11-20",
-      "last_seen": "2026-11-30",
-      "metadata": {
-        "kit_hash": "SYNTH-KIT-HASH-ALPHA-991",
-        "template_family": "Challan-Form-v3"
-      }
-    },
-    {
-      "id": "IND-KIT-002",
-      "category": "phishing_kit",
-      "value": "KIT-SHARED-02",
-      "first_seen": "2026-11-15",
-      "last_seen": "2026-12-01",
-      "metadata": {
-        "kit_hash": "SYNTH-KIT-HASH-SHARED-442",
-        "template_family": "Generic-OTP-Collector-v2 (widely sold off-the-shelf kit)"
-      }
-    },
-    {
-      "id": "IND-TRK-501",
-      "category": "tracking_id",
-      "value": "TRACK-501",
-      "first_seen": "2026-11-20",
-      "last_seen": "2026-11-30",
-      "metadata": {
-        "analytics_platform": "Synthetic Tag Manager"
-      }
-    },
-    {
-      "id": "IND-TRK-602",
-      "category": "tracking_id",
-      "value": "TRACK-602",
-      "first_seen": "2026-11-18",
-      "last_seen": "2026-11-29",
-      "metadata": {
-        "analytics_platform": "Synthetic Tag Manager"
-      }
-    },
-    {
-      "id": "IND-UPI-001",
-      "category": "upi_id",
-      "value": "trafficfine@upi.example",
-      "first_seen": "2026-11-24",
-      "last_seen": "2026-11-30",
-      "metadata": {
-        "display_name": "E-Challan Dept Desk (Synthetic)",
-        "psp_handle": "@upi.example"
-      }
-    },
-    {
-      "id": "IND-UPI-002",
-      "category": "upi_id",
-      "value": "challanhelp@upi.example",
-      "first_seen": "2026-11-27",
-      "last_seen": "2026-11-30",
-      "metadata": {
-        "display_name": "Traffic Fine Collection (Synthetic)",
-        "psp_handle": "@upi.example"
-      }
-    },
-    {
-      "id": "IND-UPI-003",
-      "category": "upi_id",
-      "value": "kycverify@upi.example",
-      "first_seen": "2026-11-19",
-      "last_seen": "2026-11-29",
-      "metadata": {
-        "display_name": "KYC Fee Verification (Synthetic)",
-        "psp_handle": "@upi.example"
-      }
-    },
-    {
-      "id": "IND-UPI-004",
-      "category": "upi_id",
-      "value": "parcelpay@upi.example",
-      "first_seen": "2026-11-24",
-      "last_seen": "2026-12-01",
-      "metadata": {
-        "display_name": "Parcel Dispatch Fee (Synthetic)",
-        "psp_handle": "@upi.example"
-      }
-    },
-    {
-      "id": "IND-PHN-001",
-      "category": "phone_number",
-      "value": "+91-0000000101",
-      "first_seen": "2026-11-20",
-      "last_seen": "2026-11-30",
-      "metadata": {
-        "channel_role": "Supposed Traffic Helpline (Fictional Placeholder)"
-      }
-    },
-    {
-      "id": "IND-PHN-002",
-      "category": "phone_number",
-      "value": "+91-0000000201",
-      "first_seen": "2026-11-18",
-      "last_seen": "2026-11-29",
-      "metadata": {
-        "channel_role": "Supposed Bank KYC Support (Fictional Placeholder)"
-      }
-    },
-    {
-      "id": "IND-PHN-003",
-      "category": "phone_number",
-      "value": "+91-0000000301",
+      "id": "IND-0005",
+      "type": "domain",
+      "value": "parivahan-fine-05.example",
       "first_seen": null,
-      "last_seen": null,
       "metadata": {
-        "channel_role": "Supposed Courier Delivery Desk (Fictional Placeholder)",
-        "note": "Date intentionally unrecorded in sample dataset to test timeline handling"
+        "brand": "Parivahan Fine Settlement",
+        "registrar": "ExampleReg-IN"
       }
     },
     {
-      "id": "IND-EML-001",
-      "category": "email",
-      "value": "help@echallan-pay.example",
-      "first_seen": "2026-11-20",
-      "last_seen": "2026-11-29",
+      "id": "IND-0006",
+      "type": "domain",
+      "value": "parivahan-fine-06.example",
+      "first_seen": "2026-11-15T16:16:00Z",
       "metadata": {
-        "role": "Portal Contact Address"
+        "brand": "City E-Challan Desk",
+        "registrar": "BharatNames-Example"
       }
     },
     {
-      "id": "IND-EML-002",
-      "category": "email",
-      "value": "kyc-desk@fast-kyc-update.example",
-      "first_seen": "2026-11-18",
-      "last_seen": "2026-11-28",
+      "id": "IND-0007",
+      "type": "domain",
+      "value": "parivahan-fine-07.example",
+      "first_seen": null,
       "metadata": {
-        "role": "Portal Contact Address"
+        "brand": "State Traffic Challan Portal",
+        "registrar": "ExampleReg-IN"
+      }
+    },
+    {
+      "id": "IND-0008",
+      "type": "domain",
+      "value": "parivahan-fine-08.example",
+      "first_seen": "2026-11-28T16:46:00Z",
+      "metadata": {
+        "brand": "Parivahan Fine Settlement",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0009",
+      "type": "domain",
+      "value": "traffic-notice-09.example",
+      "first_seen": null,
+      "metadata": {
+        "brand": "City E-Challan Desk",
+        "registrar": "ExampleReg-IN"
+      }
+    },
+    {
+      "id": "IND-0010",
+      "type": "domain",
+      "value": "traffic-notice-10.example",
+      "first_seen": "2026-11-29T18:55:00Z",
+      "metadata": {
+        "brand": "State Traffic Challan Portal",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0011",
+      "type": "domain",
+      "value": "traffic-notice-11.example",
+      "first_seen": "2026-11-24T13:06:00Z",
+      "metadata": {
+        "brand": "Parivahan Fine Settlement",
+        "registrar": "ExampleReg-IN"
+      }
+    },
+    {
+      "id": "IND-0012",
+      "type": "domain",
+      "value": "traffic-notice-12.example",
+      "first_seen": "2026-11-28T09:49:00Z",
+      "metadata": {
+        "brand": "City E-Challan Desk",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0013",
+      "type": "domain",
+      "value": "challan-settle-13.example",
+      "first_seen": "2026-11-15T03:32:00Z",
+      "metadata": {
+        "brand": "State Traffic Challan Portal",
+        "registrar": "ExampleReg-IN"
+      }
+    },
+    {
+      "id": "IND-0014",
+      "type": "domain",
+      "value": "challan-settle-14.example",
+      "first_seen": "2026-11-18T15:11:00Z",
+      "metadata": {
+        "brand": "Parivahan Fine Settlement",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0015",
+      "type": "domain",
+      "value": "challan-settle-15.example",
+      "first_seen": "2026-11-22T17:49:00Z",
+      "metadata": {
+        "brand": "City E-Challan Desk",
+        "registrar": "ExampleReg-IN"
+      }
+    },
+    {
+      "id": "IND-0016",
+      "type": "domain",
+      "value": "challan-settle-16.example",
+      "first_seen": "2026-11-19T21:35:00Z",
+      "metadata": {
+        "brand": "State Traffic Challan Portal",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0017",
+      "type": "domain",
+      "value": "motor-fine-desk-17.example",
+      "first_seen": "2026-11-22T15:49:00Z",
+      "metadata": {
+        "brand": "Parivahan Fine Settlement",
+        "registrar": "ExampleReg-IN"
+      }
+    },
+    {
+      "id": "IND-0018",
+      "type": "domain",
+      "value": "motor-fine-desk-18.example",
+      "first_seen": "2026-11-23T15:29:00Z",
+      "metadata": {
+        "brand": "City E-Challan Desk",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0019",
+      "type": "domain",
+      "value": "motor-fine-desk-19.example",
+      "first_seen": null,
+      "metadata": {
+        "brand": "State Traffic Challan Portal",
+        "registrar": "ExampleReg-IN"
+      }
+    },
+    {
+      "id": "IND-0020",
+      "type": "domain",
+      "value": "motor-fine-desk-20.example",
+      "first_seen": "2026-11-28T17:42:00Z",
+      "metadata": {
+        "brand": "Parivahan Fine Settlement",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0021",
+      "type": "certificate",
+      "value": "CERT-101",
+      "first_seen": "2026-11-15T23:43:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0022",
+      "type": "certificate",
+      "value": "CERT-102",
+      "first_seen": "2026-11-27T04:51:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0023",
+      "type": "certificate",
+      "value": "CERT-103",
+      "first_seen": "2026-11-23T14:43:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0024",
+      "type": "phishing_kit",
+      "value": "KIT-ECHALLAN",
+      "first_seen": null,
+      "metadata": {
+        "template_family": "KIT-ECHALLAN"
+      }
+    },
+    {
+      "id": "IND-0025",
+      "type": "tracking_id",
+      "value": "TRACK-101",
+      "first_seen": "2026-11-29T07:19:00Z",
+      "metadata": {
+        "vendor": "ExampleMetrics"
+      }
+    },
+    {
+      "id": "IND-0026",
+      "type": "tracking_id",
+      "value": "TRACK-102",
+      "first_seen": "2026-11-23T05:30:00Z",
+      "metadata": {
+        "vendor": "ExampleMetrics"
+      }
+    },
+    {
+      "id": "IND-0027",
+      "type": "tracking_id",
+      "value": "TRACK-103",
+      "first_seen": "2026-11-16T13:59:00Z",
+      "metadata": {
+        "vendor": "ExampleMetrics"
+      }
+    },
+    {
+      "id": "IND-0028",
+      "type": "upi",
+      "value": "trafficfine01@upi.example",
+      "first_seen": null,
+      "metadata": {
+        "psp": "upi.example"
+      }
+    },
+    {
+      "id": "IND-0029",
+      "type": "upi",
+      "value": "echallandesk02@upi.example",
+      "first_seen": "2026-11-21T14:02:00Z",
+      "metadata": {
+        "psp": "upi.example"
+      }
+    },
+    {
+      "id": "IND-0030",
+      "type": "upi",
+      "value": "parivahanpay03@upi.example",
+      "first_seen": "2026-11-20T07:08:00Z",
+      "metadata": {
+        "psp": "upi.example"
+      }
+    },
+    {
+      "id": "IND-0031",
+      "type": "upi",
+      "value": "roadfine04@upi.example",
+      "first_seen": "2026-11-23T15:35:00Z",
+      "metadata": {
+        "psp": "upi.example"
+      }
+    },
+    {
+      "id": "IND-0032",
+      "type": "phone",
+      "value": "+91-0000000101",
+      "first_seen": "2026-11-29T11:10:00Z",
+      "metadata": {
+        "contact_type": "helpline"
+      }
+    },
+    {
+      "id": "IND-0033",
+      "type": "phone",
+      "value": "+91-0000000102",
+      "first_seen": "2026-11-18T16:49:00Z",
+      "metadata": {
+        "contact_type": "helpline"
+      }
+    },
+    {
+      "id": "IND-0034",
+      "type": "phone",
+      "value": "+91-0000000103",
+      "first_seen": "2026-11-19T18:25:00Z",
+      "metadata": {
+        "contact_type": "helpline"
+      }
+    },
+    {
+      "id": "IND-0035",
+      "type": "phone",
+      "value": "+91-0000000104",
+      "first_seen": "2026-11-30T13:18:00Z",
+      "metadata": {
+        "contact_type": "helpline"
+      }
+    },
+    {
+      "id": "IND-0036",
+      "type": "email",
+      "value": "help@challan-support.example",
+      "first_seen": "2026-11-28T20:40:00Z",
+      "metadata": {
+        "contact_type": "support"
+      }
+    },
+    {
+      "id": "IND-0037",
+      "type": "email",
+      "value": "notice@traffic-desk.example",
+      "first_seen": "2026-11-27T03:42:00Z",
+      "metadata": {
+        "contact_type": "support"
+      }
+    },
+    {
+      "id": "IND-0038",
+      "type": "ip",
+      "value": "192.0.2.11",
+      "first_seen": "2026-11-18T17:14:00Z",
+      "metadata": {
+        "subnet": "192.0.2.0/24"
+      }
+    },
+    {
+      "id": "IND-0039",
+      "type": "ip",
+      "value": "192.0.2.12",
+      "first_seen": "2026-11-21T03:25:00Z",
+      "metadata": {
+        "subnet": "192.0.2.0/24"
+      }
+    },
+    {
+      "id": "IND-0040",
+      "type": "ip",
+      "value": "192.0.2.13",
+      "first_seen": "2026-11-29T13:31:00Z",
+      "metadata": {
+        "subnet": "192.0.2.0/24"
+      }
+    },
+    {
+      "id": "IND-0041",
+      "type": "domain",
+      "value": "fast-kyc-01.example",
+      "first_seen": "2026-11-21T11:47:00Z",
+      "metadata": {
+        "brand": "Customer KYC Verification Desk",
+        "registrar": "ExampleCloudReg"
+      }
+    },
+    {
+      "id": "IND-0042",
+      "type": "domain",
+      "value": "fast-kyc-02.example",
+      "first_seen": "2026-11-27T15:31:00Z",
+      "metadata": {
+        "brand": "Digital Banking Re-KYC",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0043",
+      "type": "domain",
+      "value": "fast-kyc-03.example",
+      "first_seen": "2026-11-26T01:47:00Z",
+      "metadata": {
+        "brand": "Account Compliance Portal",
+        "registrar": "ExampleCloudReg"
+      }
+    },
+    {
+      "id": "IND-0044",
+      "type": "domain",
+      "value": "fast-kyc-04.example",
+      "first_seen": "2026-11-21T18:02:00Z",
+      "metadata": {
+        "brand": "Customer KYC Verification Desk",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0045",
+      "type": "domain",
+      "value": "bank-kyc-update-05.example",
+      "first_seen": "2026-11-16T07:56:00Z",
+      "metadata": {
+        "brand": "Digital Banking Re-KYC",
+        "registrar": "ExampleCloudReg"
+      }
+    },
+    {
+      "id": "IND-0046",
+      "type": "domain",
+      "value": "bank-kyc-update-06.example",
+      "first_seen": "2026-11-27T08:06:00Z",
+      "metadata": {
+        "brand": "Account Compliance Portal",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0047",
+      "type": "domain",
+      "value": "bank-kyc-update-07.example",
+      "first_seen": null,
+      "metadata": {
+        "brand": "Customer KYC Verification Desk",
+        "registrar": "ExampleCloudReg"
+      }
+    },
+    {
+      "id": "IND-0048",
+      "type": "domain",
+      "value": "bank-kyc-update-08.example",
+      "first_seen": "2026-11-16T03:23:00Z",
+      "metadata": {
+        "brand": "Digital Banking Re-KYC",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0049",
+      "type": "domain",
+      "value": "account-reverify-09.example",
+      "first_seen": "2026-11-26T10:37:00Z",
+      "metadata": {
+        "brand": "Account Compliance Portal",
+        "registrar": "ExampleCloudReg"
+      }
+    },
+    {
+      "id": "IND-0050",
+      "type": "domain",
+      "value": "account-reverify-10.example",
+      "first_seen": "2026-11-27T02:03:00Z",
+      "metadata": {
+        "brand": "Customer KYC Verification Desk",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0051",
+      "type": "domain",
+      "value": "account-reverify-11.example",
+      "first_seen": "2026-11-26T13:20:00Z",
+      "metadata": {
+        "brand": "Digital Banking Re-KYC",
+        "registrar": "ExampleCloudReg"
+      }
+    },
+    {
+      "id": "IND-0052",
+      "type": "domain",
+      "value": "account-reverify-12.example",
+      "first_seen": null,
+      "metadata": {
+        "brand": "Account Compliance Portal",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0053",
+      "type": "domain",
+      "value": "netbank-kyc-13.example",
+      "first_seen": "2026-11-28T12:58:00Z",
+      "metadata": {
+        "brand": "Customer KYC Verification Desk",
+        "registrar": "ExampleCloudReg"
+      }
+    },
+    {
+      "id": "IND-0054",
+      "type": "domain",
+      "value": "netbank-kyc-14.example",
+      "first_seen": null,
+      "metadata": {
+        "brand": "Digital Banking Re-KYC",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0055",
+      "type": "domain",
+      "value": "netbank-kyc-15.example",
+      "first_seen": "2026-11-24T04:30:00Z",
+      "metadata": {
+        "brand": "Account Compliance Portal",
+        "registrar": "ExampleCloudReg"
+      }
+    },
+    {
+      "id": "IND-0056",
+      "type": "domain",
+      "value": "netbank-kyc-16.example",
+      "first_seen": "2026-11-27T23:07:00Z",
+      "metadata": {
+        "brand": "Customer KYC Verification Desk",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0057",
+      "type": "domain",
+      "value": "kyc-alert-desk-17.example",
+      "first_seen": "2026-11-28T12:41:00Z",
+      "metadata": {
+        "brand": "Digital Banking Re-KYC",
+        "registrar": "ExampleCloudReg"
+      }
+    },
+    {
+      "id": "IND-0058",
+      "type": "domain",
+      "value": "kyc-alert-desk-18.example",
+      "first_seen": null,
+      "metadata": {
+        "brand": "Account Compliance Portal",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0059",
+      "type": "domain",
+      "value": "kyc-alert-desk-19.example",
+      "first_seen": null,
+      "metadata": {
+        "brand": "Customer KYC Verification Desk",
+        "registrar": "ExampleCloudReg"
+      }
+    },
+    {
+      "id": "IND-0060",
+      "type": "domain",
+      "value": "kyc-alert-desk-20.example",
+      "first_seen": "2026-11-27T20:41:00Z",
+      "metadata": {
+        "brand": "Digital Banking Re-KYC",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0061",
+      "type": "certificate",
+      "value": "CERT-201",
+      "first_seen": "2026-11-20T22:24:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0062",
+      "type": "certificate",
+      "value": "CERT-202",
+      "first_seen": "2026-11-22T03:35:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0063",
+      "type": "certificate",
+      "value": "CERT-203",
+      "first_seen": "2026-11-24T00:09:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0064",
+      "type": "phishing_kit",
+      "value": "KIT-BANKKYC",
+      "first_seen": "2026-11-29T16:31:00Z",
+      "metadata": {
+        "template_family": "KIT-BANKKYC"
+      }
+    },
+    {
+      "id": "IND-0065",
+      "type": "tracking_id",
+      "value": "TRACK-201",
+      "first_seen": "2026-11-22T04:40:00Z",
+      "metadata": {
+        "vendor": "ExampleMetrics"
+      }
+    },
+    {
+      "id": "IND-0066",
+      "type": "tracking_id",
+      "value": "TRACK-202",
+      "first_seen": "2026-11-16T15:37:00Z",
+      "metadata": {
+        "vendor": "ExampleMetrics"
+      }
+    },
+    {
+      "id": "IND-0067",
+      "type": "tracking_id",
+      "value": "TRACK-203",
+      "first_seen": null,
+      "metadata": {
+        "vendor": "ExampleMetrics"
+      }
+    },
+    {
+      "id": "IND-0068",
+      "type": "upi",
+      "value": "kycverify01@upi.example",
+      "first_seen": "2026-11-27T19:28:00Z",
+      "metadata": {
+        "psp": "upi.example"
+      }
+    },
+    {
+      "id": "IND-0069",
+      "type": "upi",
+      "value": "rekycportal02@upi.example",
+      "first_seen": "2026-11-16T16:00:00Z",
+      "metadata": {
+        "psp": "upi.example"
+      }
+    },
+    {
+      "id": "IND-0070",
+      "type": "upi",
+      "value": "bankkyc03@upi.example",
+      "first_seen": "2026-11-26T12:16:00Z",
+      "metadata": {
+        "psp": "upi.example"
+      }
+    },
+    {
+      "id": "IND-0071",
+      "type": "upi",
+      "value": "verifyfee04@upi.example",
+      "first_seen": "2026-11-22T22:36:00Z",
+      "metadata": {
+        "psp": "upi.example"
+      }
+    },
+    {
+      "id": "IND-0072",
+      "type": "phone",
+      "value": "+91-0000000201",
+      "first_seen": "2026-11-20T13:24:00Z",
+      "metadata": {
+        "contact_type": "helpline"
+      }
+    },
+    {
+      "id": "IND-0073",
+      "type": "phone",
+      "value": "+91-0000000202",
+      "first_seen": "2026-11-18T14:09:00Z",
+      "metadata": {
+        "contact_type": "helpline"
+      }
+    },
+    {
+      "id": "IND-0074",
+      "type": "phone",
+      "value": "+91-0000000203",
+      "first_seen": "2026-11-27T08:40:00Z",
+      "metadata": {
+        "contact_type": "helpline"
+      }
+    },
+    {
+      "id": "IND-0075",
+      "type": "phone",
+      "value": "+91-0000000204",
+      "first_seen": "2026-11-28T22:03:00Z",
+      "metadata": {
+        "contact_type": "helpline"
+      }
+    },
+    {
+      "id": "IND-0076",
+      "type": "email",
+      "value": "support@kyc-portal.example",
+      "first_seen": "2026-11-29T21:09:00Z",
+      "metadata": {
+        "contact_type": "support"
+      }
+    },
+    {
+      "id": "IND-0077",
+      "type": "email",
+      "value": "alerts@bank-verify.example",
+      "first_seen": "2026-11-30T04:44:00Z",
+      "metadata": {
+        "contact_type": "support"
+      }
+    },
+    {
+      "id": "IND-0078",
+      "type": "ip",
+      "value": "198.51.100.21",
+      "first_seen": "2026-11-21T19:30:00Z",
+      "metadata": {
+        "subnet": "198.51.100.0/24"
+      }
+    },
+    {
+      "id": "IND-0079",
+      "type": "ip",
+      "value": "198.51.100.22",
+      "first_seen": "2026-11-17T08:34:00Z",
+      "metadata": {
+        "subnet": "198.51.100.0/24"
+      }
+    },
+    {
+      "id": "IND-0080",
+      "type": "ip",
+      "value": "198.51.100.23",
+      "first_seen": "2026-11-18T01:20:00Z",
+      "metadata": {
+        "subnet": "198.51.100.0/24"
+      }
+    },
+    {
+      "id": "IND-0081",
+      "type": "domain",
+      "value": "parcel-track-01.example",
+      "first_seen": "2026-11-27T16:25:00Z",
+      "metadata": {
+        "brand": "Express Parcel Redelivery",
+        "registrar": "ExampleGlobalDNS"
+      }
+    },
+    {
+      "id": "IND-0082",
+      "type": "domain",
+      "value": "parcel-track-02.example",
+      "first_seen": "2026-11-17T18:16:00Z",
+      "metadata": {
+        "brand": "National Courier Dispatch",
+        "registrar": "ExampleReg-IN"
+      }
+    },
+    {
+      "id": "IND-0083",
+      "type": "domain",
+      "value": "parcel-track-03.example",
+      "first_seen": "2026-11-25T13:45:00Z",
+      "metadata": {
+        "brand": "Speed Parcel Address Desk",
+        "registrar": "ExampleGlobalDNS"
+      }
+    },
+    {
+      "id": "IND-0084",
+      "type": "domain",
+      "value": "parcel-track-04.example",
+      "first_seen": "2026-11-27T17:14:00Z",
+      "metadata": {
+        "brand": "Express Parcel Redelivery",
+        "registrar": "ExampleReg-IN"
+      }
+    },
+    {
+      "id": "IND-0085",
+      "type": "domain",
+      "value": "courier-reschedule-05.example",
+      "first_seen": "2026-11-25T01:42:00Z",
+      "metadata": {
+        "brand": "National Courier Dispatch",
+        "registrar": "ExampleGlobalDNS"
+      }
+    },
+    {
+      "id": "IND-0086",
+      "type": "domain",
+      "value": "courier-reschedule-06.example",
+      "first_seen": "2026-11-26T11:40:00Z",
+      "metadata": {
+        "brand": "Speed Parcel Address Desk",
+        "registrar": "ExampleReg-IN"
+      }
+    },
+    {
+      "id": "IND-0087",
+      "type": "domain",
+      "value": "courier-reschedule-07.example",
+      "first_seen": "2026-11-27T11:12:00Z",
+      "metadata": {
+        "brand": "Express Parcel Redelivery",
+        "registrar": "ExampleGlobalDNS"
+      }
+    },
+    {
+      "id": "IND-0088",
+      "type": "domain",
+      "value": "courier-reschedule-08.example",
+      "first_seen": "2026-11-18T14:55:00Z",
+      "metadata": {
+        "brand": "National Courier Dispatch",
+        "registrar": "ExampleReg-IN"
+      }
+    },
+    {
+      "id": "IND-0089",
+      "type": "domain",
+      "value": "delivery-fee-09.example",
+      "first_seen": "2026-11-25T19:14:00Z",
+      "metadata": {
+        "brand": "Speed Parcel Address Desk",
+        "registrar": "ExampleGlobalDNS"
+      }
+    },
+    {
+      "id": "IND-0090",
+      "type": "domain",
+      "value": "delivery-fee-10.example",
+      "first_seen": "2026-11-20T15:01:00Z",
+      "metadata": {
+        "brand": "Express Parcel Redelivery",
+        "registrar": "ExampleReg-IN"
+      }
+    },
+    {
+      "id": "IND-0091",
+      "type": "domain",
+      "value": "delivery-fee-11.example",
+      "first_seen": "2026-11-21T07:26:00Z",
+      "metadata": {
+        "brand": "National Courier Dispatch",
+        "registrar": "ExampleGlobalDNS"
+      }
+    },
+    {
+      "id": "IND-0092",
+      "type": "domain",
+      "value": "delivery-fee-12.example",
+      "first_seen": "2026-11-26T20:41:00Z",
+      "metadata": {
+        "brand": "Speed Parcel Address Desk",
+        "registrar": "ExampleReg-IN"
+      }
+    },
+    {
+      "id": "IND-0093",
+      "type": "domain",
+      "value": "express-dispatch-13.example",
+      "first_seen": "2026-11-20T10:39:00Z",
+      "metadata": {
+        "brand": "Express Parcel Redelivery",
+        "registrar": "ExampleGlobalDNS"
+      }
+    },
+    {
+      "id": "IND-0094",
+      "type": "domain",
+      "value": "express-dispatch-14.example",
+      "first_seen": "2026-11-16T18:18:00Z",
+      "metadata": {
+        "brand": "National Courier Dispatch",
+        "registrar": "ExampleReg-IN"
+      }
+    },
+    {
+      "id": "IND-0095",
+      "type": "domain",
+      "value": "express-dispatch-15.example",
+      "first_seen": "2026-11-20T08:03:00Z",
+      "metadata": {
+        "brand": "Speed Parcel Address Desk",
+        "registrar": "ExampleGlobalDNS"
+      }
+    },
+    {
+      "id": "IND-0096",
+      "type": "domain",
+      "value": "express-dispatch-16.example",
+      "first_seen": "2026-11-22T06:36:00Z",
+      "metadata": {
+        "brand": "Express Parcel Redelivery",
+        "registrar": "ExampleReg-IN"
+      }
+    },
+    {
+      "id": "IND-0097",
+      "type": "domain",
+      "value": "speedpost-confirm-17.example",
+      "first_seen": "2026-11-16T20:00:00Z",
+      "metadata": {
+        "brand": "National Courier Dispatch",
+        "registrar": "ExampleGlobalDNS"
+      }
+    },
+    {
+      "id": "IND-0098",
+      "type": "domain",
+      "value": "speedpost-confirm-18.example",
+      "first_seen": "2026-11-20T06:17:00Z",
+      "metadata": {
+        "brand": "Speed Parcel Address Desk",
+        "registrar": "ExampleReg-IN"
+      }
+    },
+    {
+      "id": "IND-0099",
+      "type": "domain",
+      "value": "speedpost-confirm-19.example",
+      "first_seen": "2026-11-18T11:27:00Z",
+      "metadata": {
+        "brand": "Express Parcel Redelivery",
+        "registrar": "ExampleGlobalDNS"
+      }
+    },
+    {
+      "id": "IND-0100",
+      "type": "domain",
+      "value": "speedpost-confirm-20.example",
+      "first_seen": "2026-11-16T11:04:00Z",
+      "metadata": {
+        "brand": "National Courier Dispatch",
+        "registrar": "ExampleReg-IN"
+      }
+    },
+    {
+      "id": "IND-0101",
+      "type": "certificate",
+      "value": "CERT-301",
+      "first_seen": "2026-11-22T12:42:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0102",
+      "type": "certificate",
+      "value": "CERT-302",
+      "first_seen": "2026-11-24T11:04:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0103",
+      "type": "certificate",
+      "value": "CERT-303",
+      "first_seen": null,
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0104",
+      "type": "phishing_kit",
+      "value": "KIT-COURIER",
+      "first_seen": "2026-11-23T20:42:00Z",
+      "metadata": {
+        "template_family": "KIT-COURIER"
+      }
+    },
+    {
+      "id": "IND-0105",
+      "type": "tracking_id",
+      "value": "TRACK-301",
+      "first_seen": "2026-11-28T06:59:00Z",
+      "metadata": {
+        "vendor": "ExampleMetrics"
+      }
+    },
+    {
+      "id": "IND-0106",
+      "type": "tracking_id",
+      "value": "TRACK-302",
+      "first_seen": "2026-11-15T10:40:00Z",
+      "metadata": {
+        "vendor": "ExampleMetrics"
+      }
+    },
+    {
+      "id": "IND-0107",
+      "type": "tracking_id",
+      "value": "TRACK-303",
+      "first_seen": "2026-11-28T02:24:00Z",
+      "metadata": {
+        "vendor": "ExampleMetrics"
+      }
+    },
+    {
+      "id": "IND-0108",
+      "type": "upi",
+      "value": "parcelpay01@upi.example",
+      "first_seen": "2026-11-15T03:13:00Z",
+      "metadata": {
+        "psp": "upi.example"
+      }
+    },
+    {
+      "id": "IND-0109",
+      "type": "upi",
+      "value": "redelivery02@upi.example",
+      "first_seen": "2026-11-21T19:04:00Z",
+      "metadata": {
+        "psp": "upi.example"
+      }
+    },
+    {
+      "id": "IND-0110",
+      "type": "upi",
+      "value": "courierfee03@upi.example",
+      "first_seen": "2026-11-24T12:50:00Z",
+      "metadata": {
+        "psp": "upi.example"
+      }
+    },
+    {
+      "id": "IND-0111",
+      "type": "upi",
+      "value": "dispatchdesk04@upi.example",
+      "first_seen": "2026-11-27T10:15:00Z",
+      "metadata": {
+        "psp": "upi.example"
+      }
+    },
+    {
+      "id": "IND-0112",
+      "type": "phone",
+      "value": "+91-0000000301",
+      "first_seen": "2026-11-20T00:26:00Z",
+      "metadata": {
+        "contact_type": "helpline"
+      }
+    },
+    {
+      "id": "IND-0113",
+      "type": "phone",
+      "value": "+91-0000000302",
+      "first_seen": "2026-11-21T05:03:00Z",
+      "metadata": {
+        "contact_type": "helpline"
+      }
+    },
+    {
+      "id": "IND-0114",
+      "type": "phone",
+      "value": "+91-0000000303",
+      "first_seen": "2026-11-15T15:51:00Z",
+      "metadata": {
+        "contact_type": "helpline"
+      }
+    },
+    {
+      "id": "IND-0115",
+      "type": "phone",
+      "value": "+91-0000000304",
+      "first_seen": "2026-11-30T05:17:00Z",
+      "metadata": {
+        "contact_type": "helpline"
+      }
+    },
+    {
+      "id": "IND-0116",
+      "type": "email",
+      "value": "dispatch@parcel-desk.example",
+      "first_seen": "2026-11-24T04:48:00Z",
+      "metadata": {
+        "contact_type": "support"
+      }
+    },
+    {
+      "id": "IND-0117",
+      "type": "email",
+      "value": "alerts@courier-help.example",
+      "first_seen": "2026-11-25T15:15:00Z",
+      "metadata": {
+        "contact_type": "support"
+      }
+    },
+    {
+      "id": "IND-0118",
+      "type": "ip",
+      "value": "203.0.113.31",
+      "first_seen": "2026-11-29T03:50:00Z",
+      "metadata": {
+        "subnet": "203.0.113.0/24"
+      }
+    },
+    {
+      "id": "IND-0119",
+      "type": "ip",
+      "value": "203.0.113.32",
+      "first_seen": "2026-11-23T23:11:00Z",
+      "metadata": {
+        "subnet": "203.0.113.0/24"
+      }
+    },
+    {
+      "id": "IND-0120",
+      "type": "ip",
+      "value": "203.0.113.33",
+      "first_seen": "2026-11-30T02:05:00Z",
+      "metadata": {
+        "subnet": "203.0.113.0/24"
+      }
+    },
+    {
+      "id": "IND-0121",
+      "type": "provider",
+      "value": "PROV-BHARATCLOUD",
+      "first_seen": null,
+      "metadata": {
+        "asn": "AS64512"
+      }
+    },
+    {
+      "id": "IND-0122",
+      "type": "provider",
+      "value": "PROV-NETCORE",
+      "first_seen": "2026-11-27T16:46:00Z",
+      "metadata": {
+        "asn": "AS64513"
+      }
+    },
+    {
+      "id": "IND-0123",
+      "type": "provider",
+      "value": "PROV-INDIACLOUD",
+      "first_seen": "2026-11-28T19:07:00Z",
+      "metadata": {
+        "asn": "AS64514"
+      }
+    },
+    {
+      "id": "IND-0124",
+      "type": "domain",
+      "value": "kiranamart-01.example",
+      "first_seen": "2026-11-29T01:44:00Z",
+      "metadata": {
+        "brand": "Kiranamart Services 1",
+        "registrar": "ExampleLocalReg"
+      }
+    },
+    {
+      "id": "IND-0125",
+      "type": "ip",
+      "value": "192.0.2.100",
+      "first_seen": "2026-11-26T21:23:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0126",
+      "type": "certificate",
+      "value": "CERT-501",
+      "first_seen": "2026-11-25T01:47:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0127",
+      "type": "email",
+      "value": "contact@kiranamart-01.example",
+      "first_seen": "2026-11-17T06:11:00Z",
+      "metadata": {
+        "contact_type": "customer_service"
+      }
+    },
+    {
+      "id": "IND-0128",
+      "type": "phone",
+      "value": "+91-0000000600",
+      "first_seen": "2026-11-21T00:31:00Z",
+      "metadata": {
+        "contact_type": "office_desk"
+      }
+    },
+    {
+      "id": "IND-0129",
+      "type": "domain",
+      "value": "citydental-02.example",
+      "first_seen": "2026-11-27T13:27:00Z",
+      "metadata": {
+        "brand": "Citydental Services 2",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0130",
+      "type": "ip",
+      "value": "192.0.2.101",
+      "first_seen": null,
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0131",
+      "type": "certificate",
+      "value": "CERT-502",
+      "first_seen": null,
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0132",
+      "type": "email",
+      "value": "contact@citydental-02.example",
+      "first_seen": "2026-11-25T07:57:00Z",
+      "metadata": {
+        "contact_type": "customer_service"
+      }
+    },
+    {
+      "id": "IND-0133",
+      "type": "phone",
+      "value": "+91-0000000601",
+      "first_seen": "2026-11-21T00:28:00Z",
+      "metadata": {
+        "contact_type": "office_desk"
+      }
+    },
+    {
+      "id": "IND-0134",
+      "type": "domain",
+      "value": "oakwoodschool-03.example",
+      "first_seen": "2026-11-19T12:02:00Z",
+      "metadata": {
+        "brand": "Oakwoodschool Services 3",
+        "registrar": "ExampleCivicDNS"
+      }
+    },
+    {
+      "id": "IND-0135",
+      "type": "ip",
+      "value": "192.0.2.102",
+      "first_seen": "2026-11-27T09:24:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0136",
+      "type": "certificate",
+      "value": "CERT-503",
+      "first_seen": "2026-11-18T09:22:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0137",
+      "type": "email",
+      "value": "contact@oakwoodschool-03.example",
+      "first_seen": "2026-11-27T22:51:00Z",
+      "metadata": {
+        "contact_type": "customer_service"
+      }
+    },
+    {
+      "id": "IND-0138",
+      "type": "phone",
+      "value": "+91-0000000602",
+      "first_seen": "2026-11-30T16:06:00Z",
+      "metadata": {
+        "contact_type": "office_desk"
+      }
+    },
+    {
+      "id": "IND-0139",
+      "type": "domain",
+      "value": "metrohardware-04.example",
+      "first_seen": "2026-11-26T09:19:00Z",
+      "metadata": {
+        "brand": "Metrohardware Services 4",
+        "registrar": "ExampleLocalReg"
+      }
+    },
+    {
+      "id": "IND-0140",
+      "type": "ip",
+      "value": "192.0.2.103",
+      "first_seen": "2026-11-24T23:04:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0141",
+      "type": "certificate",
+      "value": "CERT-504",
+      "first_seen": null,
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0142",
+      "type": "email",
+      "value": "contact@metrohardware-04.example",
+      "first_seen": null,
+      "metadata": {
+        "contact_type": "customer_service"
+      }
+    },
+    {
+      "id": "IND-0143",
+      "type": "phone",
+      "value": "+91-0000000603",
+      "first_seen": "2026-11-15T11:19:00Z",
+      "metadata": {
+        "contact_type": "office_desk"
+      }
+    },
+    {
+      "id": "IND-0144",
+      "type": "domain",
+      "value": "sharmaelectronics-05.example",
+      "first_seen": "2026-11-28T02:42:00Z",
+      "metadata": {
+        "brand": "Sharmaelectronics Services 5",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0145",
+      "type": "ip",
+      "value": "192.0.2.104",
+      "first_seen": null,
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0146",
+      "type": "certificate",
+      "value": "CERT-505",
+      "first_seen": "2026-11-25T16:57:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0147",
+      "type": "email",
+      "value": "contact@sharmaelectronics-05.example",
+      "first_seen": "2026-11-26T04:32:00Z",
+      "metadata": {
+        "contact_type": "customer_service"
+      }
+    },
+    {
+      "id": "IND-0148",
+      "type": "phone",
+      "value": "+91-0000000604",
+      "first_seen": "2026-11-22T14:01:00Z",
+      "metadata": {
+        "contact_type": "office_desk"
+      }
+    },
+    {
+      "id": "IND-0149",
+      "type": "domain",
+      "value": "freshfarmproduce-06.example",
+      "first_seen": "2026-11-22T12:07:00Z",
+      "metadata": {
+        "brand": "Freshfarmproduce Services 6",
+        "registrar": "ExampleCivicDNS"
+      }
+    },
+    {
+      "id": "IND-0150",
+      "type": "ip",
+      "value": "192.0.2.105",
+      "first_seen": "2026-11-26T06:35:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0151",
+      "type": "certificate",
+      "value": "CERT-506",
+      "first_seen": "2026-11-24T02:42:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0152",
+      "type": "email",
+      "value": "contact@freshfarmproduce-06.example",
+      "first_seen": "2026-11-17T15:18:00Z",
+      "metadata": {
+        "contact_type": "customer_service"
+      }
+    },
+    {
+      "id": "IND-0153",
+      "type": "phone",
+      "value": "+91-0000000605",
+      "first_seen": "2026-11-15T00:37:00Z",
+      "metadata": {
+        "contact_type": "office_desk"
+      }
+    },
+    {
+      "id": "IND-0154",
+      "type": "domain",
+      "value": "lotuspharmacy-07.example",
+      "first_seen": "2026-11-16T05:36:00Z",
+      "metadata": {
+        "brand": "Lotuspharmacy Services 7",
+        "registrar": "ExampleLocalReg"
+      }
+    },
+    {
+      "id": "IND-0155",
+      "type": "ip",
+      "value": "192.0.2.106",
+      "first_seen": "2026-11-23T05:34:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0156",
+      "type": "certificate",
+      "value": "CERT-507",
+      "first_seen": "2026-11-26T08:14:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0157",
+      "type": "email",
+      "value": "contact@lotuspharmacy-07.example",
+      "first_seen": "2026-11-30T21:20:00Z",
+      "metadata": {
+        "contact_type": "customer_service"
+      }
+    },
+    {
+      "id": "IND-0158",
+      "type": "phone",
+      "value": "+91-0000000606",
+      "first_seen": "2026-11-28T20:31:00Z",
+      "metadata": {
+        "contact_type": "office_desk"
+      }
+    },
+    {
+      "id": "IND-0159",
+      "type": "domain",
+      "value": "heritagebooks-08.example",
+      "first_seen": "2026-11-27T12:49:00Z",
+      "metadata": {
+        "brand": "Heritagebooks Services 8",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0160",
+      "type": "ip",
+      "value": "192.0.2.107",
+      "first_seen": null,
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0161",
+      "type": "certificate",
+      "value": "CERT-508",
+      "first_seen": "2026-11-20T02:42:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0162",
+      "type": "email",
+      "value": "contact@heritagebooks-08.example",
+      "first_seen": "2026-11-21T15:23:00Z",
+      "metadata": {
+        "contact_type": "customer_service"
+      }
+    },
+    {
+      "id": "IND-0163",
+      "type": "phone",
+      "value": "+91-0000000607",
+      "first_seen": "2026-11-25T23:30:00Z",
+      "metadata": {
+        "contact_type": "office_desk"
+      }
+    },
+    {
+      "id": "IND-0164",
+      "type": "domain",
+      "value": "kiranamart-09.example",
+      "first_seen": "2026-11-18T06:59:00Z",
+      "metadata": {
+        "brand": "Kiranamart Services 9",
+        "registrar": "ExampleCivicDNS"
+      }
+    },
+    {
+      "id": "IND-0165",
+      "type": "ip",
+      "value": "192.0.2.108",
+      "first_seen": "2026-11-28T15:20:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0166",
+      "type": "certificate",
+      "value": "CERT-509",
+      "first_seen": "2026-11-18T02:33:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0167",
+      "type": "email",
+      "value": "contact@kiranamart-09.example",
+      "first_seen": "2026-11-15T01:24:00Z",
+      "metadata": {
+        "contact_type": "customer_service"
+      }
+    },
+    {
+      "id": "IND-0168",
+      "type": "phone",
+      "value": "+91-0000000608",
+      "first_seen": "2026-11-28T04:42:00Z",
+      "metadata": {
+        "contact_type": "office_desk"
+      }
+    },
+    {
+      "id": "IND-0169",
+      "type": "domain",
+      "value": "citydental-10.example",
+      "first_seen": "2026-11-25T03:52:00Z",
+      "metadata": {
+        "brand": "Citydental Services 10",
+        "registrar": "ExampleLocalReg"
+      }
+    },
+    {
+      "id": "IND-0170",
+      "type": "ip",
+      "value": "192.0.2.109",
+      "first_seen": "2026-11-22T20:29:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0171",
+      "type": "certificate",
+      "value": "CERT-510",
+      "first_seen": "2026-11-27T08:47:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0172",
+      "type": "email",
+      "value": "contact@citydental-10.example",
+      "first_seen": "2026-11-24T08:20:00Z",
+      "metadata": {
+        "contact_type": "customer_service"
+      }
+    },
+    {
+      "id": "IND-0173",
+      "type": "phone",
+      "value": "+91-0000000609",
+      "first_seen": "2026-11-23T16:12:00Z",
+      "metadata": {
+        "contact_type": "office_desk"
+      }
+    },
+    {
+      "id": "IND-0174",
+      "type": "domain",
+      "value": "oakwoodschool-11.example",
+      "first_seen": "2026-11-15T20:13:00Z",
+      "metadata": {
+        "brand": "Oakwoodschool Services 11",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0175",
+      "type": "ip",
+      "value": "192.0.2.110",
+      "first_seen": "2026-11-28T10:19:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0176",
+      "type": "certificate",
+      "value": "CERT-511",
+      "first_seen": "2026-11-17T06:48:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0177",
+      "type": "email",
+      "value": "contact@oakwoodschool-11.example",
+      "first_seen": "2026-11-24T07:54:00Z",
+      "metadata": {
+        "contact_type": "customer_service"
+      }
+    },
+    {
+      "id": "IND-0178",
+      "type": "phone",
+      "value": "+91-0000000610",
+      "first_seen": null,
+      "metadata": {
+        "contact_type": "office_desk"
+      }
+    },
+    {
+      "id": "IND-0179",
+      "type": "domain",
+      "value": "metrohardware-12.example",
+      "first_seen": "2026-11-30T18:18:00Z",
+      "metadata": {
+        "brand": "Metrohardware Services 12",
+        "registrar": "ExampleCivicDNS"
+      }
+    },
+    {
+      "id": "IND-0180",
+      "type": "ip",
+      "value": "192.0.2.111",
+      "first_seen": "2026-11-16T19:51:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0181",
+      "type": "certificate",
+      "value": "CERT-512",
+      "first_seen": "2026-11-30T08:17:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0182",
+      "type": "email",
+      "value": "contact@metrohardware-12.example",
+      "first_seen": "2026-11-15T19:36:00Z",
+      "metadata": {
+        "contact_type": "customer_service"
+      }
+    },
+    {
+      "id": "IND-0183",
+      "type": "phone",
+      "value": "+91-0000000611",
+      "first_seen": "2026-11-21T12:56:00Z",
+      "metadata": {
+        "contact_type": "office_desk"
+      }
+    },
+    {
+      "id": "IND-0184",
+      "type": "domain",
+      "value": "sharmaelectronics-13.example",
+      "first_seen": "2026-11-17T05:45:00Z",
+      "metadata": {
+        "brand": "Sharmaelectronics Services 13",
+        "registrar": "ExampleLocalReg"
+      }
+    },
+    {
+      "id": "IND-0185",
+      "type": "ip",
+      "value": "192.0.2.112",
+      "first_seen": "2026-11-17T06:53:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0186",
+      "type": "certificate",
+      "value": "CERT-513",
+      "first_seen": "2026-11-30T19:01:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0187",
+      "type": "email",
+      "value": "contact@sharmaelectronics-13.example",
+      "first_seen": "2026-11-24T19:12:00Z",
+      "metadata": {
+        "contact_type": "customer_service"
+      }
+    },
+    {
+      "id": "IND-0188",
+      "type": "phone",
+      "value": "+91-0000000612",
+      "first_seen": "2026-11-30T12:21:00Z",
+      "metadata": {
+        "contact_type": "office_desk"
+      }
+    },
+    {
+      "id": "IND-0189",
+      "type": "domain",
+      "value": "freshfarmproduce-14.example",
+      "first_seen": "2026-11-28T20:51:00Z",
+      "metadata": {
+        "brand": "Freshfarmproduce Services 14",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0190",
+      "type": "ip",
+      "value": "192.0.2.113",
+      "first_seen": "2026-11-29T02:26:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0191",
+      "type": "certificate",
+      "value": "CERT-514",
+      "first_seen": "2026-11-26T07:47:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0192",
+      "type": "email",
+      "value": "contact@freshfarmproduce-14.example",
+      "first_seen": "2026-11-25T14:05:00Z",
+      "metadata": {
+        "contact_type": "customer_service"
+      }
+    },
+    {
+      "id": "IND-0193",
+      "type": "phone",
+      "value": "+91-0000000613",
+      "first_seen": "2026-11-16T16:20:00Z",
+      "metadata": {
+        "contact_type": "office_desk"
+      }
+    },
+    {
+      "id": "IND-0194",
+      "type": "domain",
+      "value": "lotuspharmacy-15.example",
+      "first_seen": "2026-11-21T19:22:00Z",
+      "metadata": {
+        "brand": "Lotuspharmacy Services 15",
+        "registrar": "ExampleCivicDNS"
+      }
+    },
+    {
+      "id": "IND-0195",
+      "type": "ip",
+      "value": "192.0.2.114",
+      "first_seen": "2026-11-24T15:43:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0196",
+      "type": "certificate",
+      "value": "CERT-515",
+      "first_seen": "2026-11-25T09:29:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0197",
+      "type": "email",
+      "value": "contact@lotuspharmacy-15.example",
+      "first_seen": "2026-11-23T04:02:00Z",
+      "metadata": {
+        "contact_type": "customer_service"
+      }
+    },
+    {
+      "id": "IND-0198",
+      "type": "phone",
+      "value": "+91-0000000614",
+      "first_seen": null,
+      "metadata": {
+        "contact_type": "office_desk"
+      }
+    },
+    {
+      "id": "IND-0199",
+      "type": "domain",
+      "value": "heritagebooks-16.example",
+      "first_seen": "2026-11-27T21:04:00Z",
+      "metadata": {
+        "brand": "Heritagebooks Services 16",
+        "registrar": "ExampleLocalReg"
+      }
+    },
+    {
+      "id": "IND-0200",
+      "type": "ip",
+      "value": "192.0.2.115",
+      "first_seen": "2026-11-16T02:47:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0201",
+      "type": "certificate",
+      "value": "CERT-516",
+      "first_seen": "2026-11-26T07:16:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0202",
+      "type": "email",
+      "value": "contact@heritagebooks-16.example",
+      "first_seen": "2026-11-19T07:50:00Z",
+      "metadata": {
+        "contact_type": "customer_service"
+      }
+    },
+    {
+      "id": "IND-0203",
+      "type": "phone",
+      "value": "+91-0000000615",
+      "first_seen": "2026-11-29T06:40:00Z",
+      "metadata": {
+        "contact_type": "office_desk"
+      }
+    },
+    {
+      "id": "IND-0204",
+      "type": "domain",
+      "value": "kiranamart-17.example",
+      "first_seen": "2026-11-15T18:13:00Z",
+      "metadata": {
+        "brand": "Kiranamart Services 17",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0205",
+      "type": "ip",
+      "value": "192.0.2.116",
+      "first_seen": "2026-11-17T23:46:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0206",
+      "type": "certificate",
+      "value": "CERT-517",
+      "first_seen": null,
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0207",
+      "type": "email",
+      "value": "contact@kiranamart-17.example",
+      "first_seen": "2026-11-21T04:50:00Z",
+      "metadata": {
+        "contact_type": "customer_service"
+      }
+    },
+    {
+      "id": "IND-0208",
+      "type": "phone",
+      "value": "+91-0000000616",
+      "first_seen": "2026-11-25T23:09:00Z",
+      "metadata": {
+        "contact_type": "office_desk"
+      }
+    },
+    {
+      "id": "IND-0209",
+      "type": "domain",
+      "value": "citydental-18.example",
+      "first_seen": "2026-11-22T16:59:00Z",
+      "metadata": {
+        "brand": "Citydental Services 18",
+        "registrar": "ExampleCivicDNS"
+      }
+    },
+    {
+      "id": "IND-0210",
+      "type": "ip",
+      "value": "192.0.2.117",
+      "first_seen": "2026-11-25T15:46:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0211",
+      "type": "certificate",
+      "value": "CERT-518",
+      "first_seen": "2026-11-18T04:52:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0212",
+      "type": "email",
+      "value": "contact@citydental-18.example",
+      "first_seen": "2026-11-27T16:22:00Z",
+      "metadata": {
+        "contact_type": "customer_service"
+      }
+    },
+    {
+      "id": "IND-0213",
+      "type": "phone",
+      "value": "+91-0000000617",
+      "first_seen": null,
+      "metadata": {
+        "contact_type": "office_desk"
+      }
+    },
+    {
+      "id": "IND-0214",
+      "type": "domain",
+      "value": "oakwoodschool-19.example",
+      "first_seen": "2026-11-30T07:11:00Z",
+      "metadata": {
+        "brand": "Oakwoodschool Services 19",
+        "registrar": "ExampleLocalReg"
+      }
+    },
+    {
+      "id": "IND-0215",
+      "type": "ip",
+      "value": "192.0.2.118",
+      "first_seen": "2026-11-23T16:05:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0216",
+      "type": "certificate",
+      "value": "CERT-519",
+      "first_seen": "2026-11-23T10:52:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0217",
+      "type": "email",
+      "value": "contact@oakwoodschool-19.example",
+      "first_seen": "2026-11-28T21:11:00Z",
+      "metadata": {
+        "contact_type": "customer_service"
+      }
+    },
+    {
+      "id": "IND-0218",
+      "type": "phone",
+      "value": "+91-0000000618",
+      "first_seen": "2026-11-25T13:33:00Z",
+      "metadata": {
+        "contact_type": "office_desk"
+      }
+    },
+    {
+      "id": "IND-0219",
+      "type": "domain",
+      "value": "metrohardware-20.example",
+      "first_seen": "2026-11-17T15:43:00Z",
+      "metadata": {
+        "brand": "Metrohardware Services 20",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0220",
+      "type": "ip",
+      "value": "192.0.2.119",
+      "first_seen": "2026-11-15T20:19:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0221",
+      "type": "certificate",
+      "value": "CERT-520",
+      "first_seen": "2026-11-26T05:02:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0222",
+      "type": "email",
+      "value": "contact@metrohardware-20.example",
+      "first_seen": "2026-11-30T20:22:00Z",
+      "metadata": {
+        "contact_type": "customer_service"
+      }
+    },
+    {
+      "id": "IND-0223",
+      "type": "phone",
+      "value": "+91-0000000619",
+      "first_seen": "2026-11-18T12:23:00Z",
+      "metadata": {
+        "contact_type": "office_desk"
+      }
+    },
+    {
+      "id": "IND-0224",
+      "type": "domain",
+      "value": "sharmaelectronics-21.example",
+      "first_seen": "2026-11-29T00:13:00Z",
+      "metadata": {
+        "brand": "Sharmaelectronics Services 21",
+        "registrar": "ExampleCivicDNS"
+      }
+    },
+    {
+      "id": "IND-0225",
+      "type": "ip",
+      "value": "192.0.2.120",
+      "first_seen": "2026-11-21T08:46:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0226",
+      "type": "certificate",
+      "value": "CERT-521",
+      "first_seen": null,
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0227",
+      "type": "email",
+      "value": "contact@sharmaelectronics-21.example",
+      "first_seen": "2026-11-23T08:36:00Z",
+      "metadata": {
+        "contact_type": "customer_service"
+      }
+    },
+    {
+      "id": "IND-0228",
+      "type": "phone",
+      "value": "+91-0000000620",
+      "first_seen": "2026-11-24T01:26:00Z",
+      "metadata": {
+        "contact_type": "office_desk"
+      }
+    },
+    {
+      "id": "IND-0229",
+      "type": "domain",
+      "value": "freshfarmproduce-22.example",
+      "first_seen": "2026-11-25T08:20:00Z",
+      "metadata": {
+        "brand": "Freshfarmproduce Services 22",
+        "registrar": "ExampleLocalReg"
+      }
+    },
+    {
+      "id": "IND-0230",
+      "type": "ip",
+      "value": "192.0.2.121",
+      "first_seen": null,
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0231",
+      "type": "certificate",
+      "value": "CERT-522",
+      "first_seen": "2026-11-29T13:14:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0232",
+      "type": "email",
+      "value": "contact@freshfarmproduce-22.example",
+      "first_seen": "2026-11-27T20:20:00Z",
+      "metadata": {
+        "contact_type": "customer_service"
+      }
+    },
+    {
+      "id": "IND-0233",
+      "type": "phone",
+      "value": "+91-0000000621",
+      "first_seen": "2026-11-20T07:14:00Z",
+      "metadata": {
+        "contact_type": "office_desk"
+      }
+    },
+    {
+      "id": "IND-0234",
+      "type": "domain",
+      "value": "lotuspharmacy-23.example",
+      "first_seen": "2026-11-28T13:29:00Z",
+      "metadata": {
+        "brand": "Lotuspharmacy Services 23",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0235",
+      "type": "ip",
+      "value": "192.0.2.122",
+      "first_seen": null,
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0236",
+      "type": "certificate",
+      "value": "CERT-523",
+      "first_seen": "2026-11-18T07:01:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0237",
+      "type": "email",
+      "value": "contact@lotuspharmacy-23.example",
+      "first_seen": "2026-11-23T03:38:00Z",
+      "metadata": {
+        "contact_type": "customer_service"
+      }
+    },
+    {
+      "id": "IND-0238",
+      "type": "phone",
+      "value": "+91-0000000622",
+      "first_seen": "2026-11-15T08:37:00Z",
+      "metadata": {
+        "contact_type": "office_desk"
+      }
+    },
+    {
+      "id": "IND-0239",
+      "type": "domain",
+      "value": "heritagebooks-24.example",
+      "first_seen": "2026-11-24T13:54:00Z",
+      "metadata": {
+        "brand": "Heritagebooks Services 24",
+        "registrar": "ExampleCivicDNS"
+      }
+    },
+    {
+      "id": "IND-0240",
+      "type": "ip",
+      "value": "192.0.2.123",
+      "first_seen": "2026-11-16T10:42:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0241",
+      "type": "certificate",
+      "value": "CERT-524",
+      "first_seen": "2026-11-23T05:43:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0242",
+      "type": "email",
+      "value": "contact@heritagebooks-24.example",
+      "first_seen": "2026-11-29T23:50:00Z",
+      "metadata": {
+        "contact_type": "customer_service"
+      }
+    },
+    {
+      "id": "IND-0243",
+      "type": "phone",
+      "value": "+91-0000000623",
+      "first_seen": "2026-11-15T17:00:00Z",
+      "metadata": {
+        "contact_type": "office_desk"
+      }
+    },
+    {
+      "id": "IND-0244",
+      "type": "domain",
+      "value": "kiranamart-25.example",
+      "first_seen": "2026-11-24T03:20:00Z",
+      "metadata": {
+        "brand": "Kiranamart Services 25",
+        "registrar": "ExampleLocalReg"
+      }
+    },
+    {
+      "id": "IND-0245",
+      "type": "ip",
+      "value": "192.0.2.124",
+      "first_seen": "2026-11-17T10:57:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0246",
+      "type": "certificate",
+      "value": "CERT-525",
+      "first_seen": "2026-11-25T02:14:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0247",
+      "type": "email",
+      "value": "contact@kiranamart-25.example",
+      "first_seen": "2026-11-29T04:57:00Z",
+      "metadata": {
+        "contact_type": "customer_service"
+      }
+    },
+    {
+      "id": "IND-0248",
+      "type": "phone",
+      "value": "+91-0000000624",
+      "first_seen": "2026-11-23T16:01:00Z",
+      "metadata": {
+        "contact_type": "office_desk"
+      }
+    },
+    {
+      "id": "IND-0249",
+      "type": "domain",
+      "value": "citydental-26.example",
+      "first_seen": "2026-11-26T12:05:00Z",
+      "metadata": {
+        "brand": "Citydental Services 26",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0250",
+      "type": "ip",
+      "value": "192.0.2.125",
+      "first_seen": "2026-11-17T06:09:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0251",
+      "type": "certificate",
+      "value": "CERT-526",
+      "first_seen": "2026-11-17T14:29:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0252",
+      "type": "email",
+      "value": "contact@citydental-26.example",
+      "first_seen": "2026-11-20T04:47:00Z",
+      "metadata": {
+        "contact_type": "customer_service"
+      }
+    },
+    {
+      "id": "IND-0253",
+      "type": "domain",
+      "value": "oakwoodschool-27.example",
+      "first_seen": "2026-11-17T03:55:00Z",
+      "metadata": {
+        "brand": "Oakwoodschool Services 27",
+        "registrar": "ExampleCivicDNS"
+      }
+    },
+    {
+      "id": "IND-0254",
+      "type": "ip",
+      "value": "192.0.2.126",
+      "first_seen": "2026-11-22T02:40:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0255",
+      "type": "certificate",
+      "value": "CERT-527",
+      "first_seen": "2026-11-23T12:25:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0256",
+      "type": "email",
+      "value": "contact@oakwoodschool-27.example",
+      "first_seen": null,
+      "metadata": {
+        "contact_type": "customer_service"
+      }
+    },
+    {
+      "id": "IND-0257",
+      "type": "domain",
+      "value": "metrohardware-28.example",
+      "first_seen": "2026-11-27T15:51:00Z",
+      "metadata": {
+        "brand": "Metrohardware Services 28",
+        "registrar": "ExampleLocalReg"
+      }
+    },
+    {
+      "id": "IND-0258",
+      "type": "ip",
+      "value": "192.0.2.127",
+      "first_seen": null,
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0259",
+      "type": "certificate",
+      "value": "CERT-528",
+      "first_seen": "2026-11-27T18:45:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0260",
+      "type": "email",
+      "value": "contact@metrohardware-28.example",
+      "first_seen": "2026-11-28T15:54:00Z",
+      "metadata": {
+        "contact_type": "customer_service"
+      }
+    },
+    {
+      "id": "IND-0261",
+      "type": "domain",
+      "value": "sharmaelectronics-29.example",
+      "first_seen": "2026-11-19T20:11:00Z",
+      "metadata": {
+        "brand": "Sharmaelectronics Services 29",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0262",
+      "type": "ip",
+      "value": "192.0.2.128",
+      "first_seen": "2026-11-25T23:20:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0263",
+      "type": "certificate",
+      "value": "CERT-529",
+      "first_seen": "2026-11-17T11:06:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0264",
+      "type": "email",
+      "value": "contact@sharmaelectronics-29.example",
+      "first_seen": "2026-11-27T18:21:00Z",
+      "metadata": {
+        "contact_type": "customer_service"
+      }
+    },
+    {
+      "id": "IND-0265",
+      "type": "domain",
+      "value": "freshfarmproduce-30.example",
+      "first_seen": null,
+      "metadata": {
+        "brand": "Freshfarmproduce Services 30",
+        "registrar": "ExampleCivicDNS"
+      }
+    },
+    {
+      "id": "IND-0266",
+      "type": "ip",
+      "value": "192.0.2.129",
+      "first_seen": "2026-11-30T18:43:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0267",
+      "type": "certificate",
+      "value": "CERT-530",
+      "first_seen": "2026-11-19T02:31:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0268",
+      "type": "email",
+      "value": "contact@freshfarmproduce-30.example",
+      "first_seen": "2026-11-27T21:17:00Z",
+      "metadata": {
+        "contact_type": "customer_service"
+      }
+    },
+    {
+      "id": "IND-0269",
+      "type": "domain",
+      "value": "lotuspharmacy-31.example",
+      "first_seen": "2026-11-29T09:47:00Z",
+      "metadata": {
+        "brand": "Lotuspharmacy Services 31",
+        "registrar": "ExampleLocalReg"
+      }
+    },
+    {
+      "id": "IND-0270",
+      "type": "ip",
+      "value": "192.0.2.130",
+      "first_seen": "2026-11-17T02:06:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0271",
+      "type": "certificate",
+      "value": "CERT-531",
+      "first_seen": "2026-11-19T21:29:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0272",
+      "type": "email",
+      "value": "contact@lotuspharmacy-31.example",
+      "first_seen": "2026-11-27T21:58:00Z",
+      "metadata": {
+        "contact_type": "customer_service"
+      }
+    },
+    {
+      "id": "IND-0273",
+      "type": "domain",
+      "value": "heritagebooks-32.example",
+      "first_seen": "2026-11-29T01:25:00Z",
+      "metadata": {
+        "brand": "Heritagebooks Services 32",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0274",
+      "type": "ip",
+      "value": "192.0.2.131",
+      "first_seen": null,
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0275",
+      "type": "certificate",
+      "value": "CERT-532",
+      "first_seen": null,
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0276",
+      "type": "email",
+      "value": "contact@heritagebooks-32.example",
+      "first_seen": "2026-11-17T14:09:00Z",
+      "metadata": {
+        "contact_type": "customer_service"
+      }
+    },
+    {
+      "id": "IND-0277",
+      "type": "domain",
+      "value": "kiranamart-33.example",
+      "first_seen": "2026-11-30T10:32:00Z",
+      "metadata": {
+        "brand": "Kiranamart Services 33",
+        "registrar": "ExampleCivicDNS"
+      }
+    },
+    {
+      "id": "IND-0278",
+      "type": "ip",
+      "value": "192.0.2.132",
+      "first_seen": "2026-11-26T23:46:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0279",
+      "type": "certificate",
+      "value": "CERT-533",
+      "first_seen": "2026-11-16T00:48:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0280",
+      "type": "email",
+      "value": "contact@kiranamart-33.example",
+      "first_seen": "2026-11-20T19:32:00Z",
+      "metadata": {
+        "contact_type": "customer_service"
+      }
+    },
+    {
+      "id": "IND-0281",
+      "type": "domain",
+      "value": "citydental-34.example",
+      "first_seen": null,
+      "metadata": {
+        "brand": "Citydental Services 34",
+        "registrar": "ExampleLocalReg"
+      }
+    },
+    {
+      "id": "IND-0282",
+      "type": "ip",
+      "value": "192.0.2.133",
+      "first_seen": "2026-11-18T23:57:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0283",
+      "type": "certificate",
+      "value": "CERT-534",
+      "first_seen": "2026-11-27T02:51:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0284",
+      "type": "email",
+      "value": "contact@citydental-34.example",
+      "first_seen": "2026-11-15T23:06:00Z",
+      "metadata": {
+        "contact_type": "customer_service"
+      }
+    },
+    {
+      "id": "IND-0285",
+      "type": "domain",
+      "value": "oakwoodschool-35.example",
+      "first_seen": "2026-11-22T02:58:00Z",
+      "metadata": {
+        "brand": "Oakwoodschool Services 35",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0286",
+      "type": "ip",
+      "value": "192.0.2.134",
+      "first_seen": "2026-11-28T01:09:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0287",
+      "type": "certificate",
+      "value": "CERT-535",
+      "first_seen": "2026-11-29T13:36:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0288",
+      "type": "email",
+      "value": "contact@oakwoodschool-35.example",
+      "first_seen": "2026-11-23T05:37:00Z",
+      "metadata": {
+        "contact_type": "customer_service"
+      }
+    },
+    {
+      "id": "IND-0289",
+      "type": "domain",
+      "value": "metrohardware-36.example",
+      "first_seen": "2026-11-20T12:52:00Z",
+      "metadata": {
+        "brand": "Metrohardware Services 36",
+        "registrar": "ExampleCivicDNS"
+      }
+    },
+    {
+      "id": "IND-0290",
+      "type": "ip",
+      "value": "192.0.2.135",
+      "first_seen": "2026-11-24T02:41:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0291",
+      "type": "certificate",
+      "value": "CERT-536",
+      "first_seen": "2026-11-24T00:08:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0292",
+      "type": "domain",
+      "value": "sharmaelectronics-37.example",
+      "first_seen": "2026-11-27T01:46:00Z",
+      "metadata": {
+        "brand": "Sharmaelectronics Services 37",
+        "registrar": "ExampleLocalReg"
+      }
+    },
+    {
+      "id": "IND-0293",
+      "type": "ip",
+      "value": "192.0.2.136",
+      "first_seen": "2026-11-22T22:48:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0294",
+      "type": "certificate",
+      "value": "CERT-537",
+      "first_seen": "2026-11-29T16:29:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0295",
+      "type": "domain",
+      "value": "freshfarmproduce-38.example",
+      "first_seen": "2026-11-29T21:59:00Z",
+      "metadata": {
+        "brand": "Freshfarmproduce Services 38",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0296",
+      "type": "ip",
+      "value": "192.0.2.137",
+      "first_seen": null,
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0297",
+      "type": "certificate",
+      "value": "CERT-538",
+      "first_seen": "2026-11-29T06:56:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0298",
+      "type": "domain",
+      "value": "lotuspharmacy-39.example",
+      "first_seen": "2026-11-29T05:04:00Z",
+      "metadata": {
+        "brand": "Lotuspharmacy Services 39",
+        "registrar": "ExampleCivicDNS"
+      }
+    },
+    {
+      "id": "IND-0299",
+      "type": "ip",
+      "value": "192.0.2.138",
+      "first_seen": "2026-11-29T06:32:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0300",
+      "type": "certificate",
+      "value": "CERT-539",
+      "first_seen": "2026-11-25T00:10:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0301",
+      "type": "domain",
+      "value": "heritagebooks-40.example",
+      "first_seen": null,
+      "metadata": {
+        "brand": "Heritagebooks Services 40",
+        "registrar": "ExampleLocalReg"
+      }
+    },
+    {
+      "id": "IND-0302",
+      "type": "ip",
+      "value": "192.0.2.139",
+      "first_seen": "2026-11-22T01:31:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0303",
+      "type": "certificate",
+      "value": "CERT-540",
+      "first_seen": "2026-11-15T20:32:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0304",
+      "type": "domain",
+      "value": "kiranamart-41.example",
+      "first_seen": "2026-11-26T12:55:00Z",
+      "metadata": {
+        "brand": "Kiranamart Services 41",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0305",
+      "type": "ip",
+      "value": "198.51.100.100",
+      "first_seen": "2026-11-28T04:56:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0306",
+      "type": "certificate",
+      "value": "CERT-541",
+      "first_seen": "2026-11-15T22:24:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0307",
+      "type": "domain",
+      "value": "citydental-42.example",
+      "first_seen": "2026-11-16T09:47:00Z",
+      "metadata": {
+        "brand": "Citydental Services 42",
+        "registrar": "ExampleCivicDNS"
+      }
+    },
+    {
+      "id": "IND-0308",
+      "type": "ip",
+      "value": "198.51.100.101",
+      "first_seen": "2026-11-22T19:33:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0309",
+      "type": "certificate",
+      "value": "CERT-542",
+      "first_seen": "2026-11-16T22:03:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0310",
+      "type": "domain",
+      "value": "oakwoodschool-43.example",
+      "first_seen": "2026-11-28T21:02:00Z",
+      "metadata": {
+        "brand": "Oakwoodschool Services 43",
+        "registrar": "ExampleLocalReg"
+      }
+    },
+    {
+      "id": "IND-0311",
+      "type": "ip",
+      "value": "198.51.100.102",
+      "first_seen": "2026-11-23T11:37:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0312",
+      "type": "certificate",
+      "value": "CERT-543",
+      "first_seen": "2026-11-23T19:34:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0313",
+      "type": "domain",
+      "value": "metrohardware-44.example",
+      "first_seen": "2026-11-22T12:03:00Z",
+      "metadata": {
+        "brand": "Metrohardware Services 44",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0314",
+      "type": "ip",
+      "value": "198.51.100.103",
+      "first_seen": null,
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0315",
+      "type": "certificate",
+      "value": "CERT-544",
+      "first_seen": "2026-11-21T11:10:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0316",
+      "type": "domain",
+      "value": "sharmaelectronics-45.example",
+      "first_seen": null,
+      "metadata": {
+        "brand": "Sharmaelectronics Services 45",
+        "registrar": "ExampleCivicDNS"
+      }
+    },
+    {
+      "id": "IND-0317",
+      "type": "ip",
+      "value": "198.51.100.104",
+      "first_seen": "2026-11-22T23:02:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0318",
+      "type": "certificate",
+      "value": "CERT-545",
+      "first_seen": "2026-11-29T22:17:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0319",
+      "type": "domain",
+      "value": "freshfarmproduce-46.example",
+      "first_seen": "2026-11-29T15:25:00Z",
+      "metadata": {
+        "brand": "Freshfarmproduce Services 46",
+        "registrar": "ExampleLocalReg"
+      }
+    },
+    {
+      "id": "IND-0320",
+      "type": "ip",
+      "value": "198.51.100.105",
+      "first_seen": "2026-11-17T21:47:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0321",
+      "type": "certificate",
+      "value": "CERT-546",
+      "first_seen": "2026-11-30T14:19:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0322",
+      "type": "domain",
+      "value": "lotuspharmacy-47.example",
+      "first_seen": "2026-11-19T02:26:00Z",
+      "metadata": {
+        "brand": "Lotuspharmacy Services 47",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0323",
+      "type": "ip",
+      "value": "198.51.100.106",
+      "first_seen": "2026-11-22T18:37:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0324",
+      "type": "certificate",
+      "value": "CERT-547",
+      "first_seen": "2026-11-26T01:34:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0325",
+      "type": "domain",
+      "value": "heritagebooks-48.example",
+      "first_seen": "2026-11-27T06:47:00Z",
+      "metadata": {
+        "brand": "Heritagebooks Services 48",
+        "registrar": "ExampleCivicDNS"
+      }
+    },
+    {
+      "id": "IND-0326",
+      "type": "ip",
+      "value": "198.51.100.107",
+      "first_seen": "2026-11-26T23:33:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0327",
+      "type": "certificate",
+      "value": "CERT-548",
+      "first_seen": null,
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0328",
+      "type": "domain",
+      "value": "kiranamart-49.example",
+      "first_seen": "2026-11-29T05:11:00Z",
+      "metadata": {
+        "brand": "Kiranamart Services 49",
+        "registrar": "ExampleLocalReg"
+      }
+    },
+    {
+      "id": "IND-0329",
+      "type": "ip",
+      "value": "198.51.100.108",
+      "first_seen": "2026-11-18T18:24:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0330",
+      "type": "certificate",
+      "value": "CERT-549",
+      "first_seen": "2026-11-15T23:51:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0331",
+      "type": "domain",
+      "value": "citydental-50.example",
+      "first_seen": "2026-11-20T10:37:00Z",
+      "metadata": {
+        "brand": "Citydental Services 50",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0332",
+      "type": "ip",
+      "value": "198.51.100.109",
+      "first_seen": "2026-11-25T16:08:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0333",
+      "type": "certificate",
+      "value": "CERT-550",
+      "first_seen": "2026-11-19T09:57:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0334",
+      "type": "domain",
+      "value": "oakwoodschool-51.example",
+      "first_seen": "2026-11-24T12:38:00Z",
+      "metadata": {
+        "brand": "Oakwoodschool Services 51",
+        "registrar": "ExampleCivicDNS"
+      }
+    },
+    {
+      "id": "IND-0335",
+      "type": "ip",
+      "value": "198.51.100.110",
+      "first_seen": "2026-11-19T13:03:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0336",
+      "type": "certificate",
+      "value": "CERT-551",
+      "first_seen": "2026-11-18T03:35:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0337",
+      "type": "domain",
+      "value": "metrohardware-52.example",
+      "first_seen": "2026-11-26T17:45:00Z",
+      "metadata": {
+        "brand": "Metrohardware Services 52",
+        "registrar": "ExampleLocalReg"
+      }
+    },
+    {
+      "id": "IND-0338",
+      "type": "ip",
+      "value": "198.51.100.111",
+      "first_seen": "2026-11-21T11:40:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0339",
+      "type": "certificate",
+      "value": "CERT-552",
+      "first_seen": null,
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0340",
+      "type": "domain",
+      "value": "sharmaelectronics-53.example",
+      "first_seen": "2026-11-20T01:15:00Z",
+      "metadata": {
+        "brand": "Sharmaelectronics Services 53",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0341",
+      "type": "ip",
+      "value": "198.51.100.112",
+      "first_seen": "2026-11-22T22:55:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0342",
+      "type": "certificate",
+      "value": "CERT-553",
+      "first_seen": "2026-11-24T10:35:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0343",
+      "type": "domain",
+      "value": "freshfarmproduce-54.example",
+      "first_seen": "2026-11-15T15:23:00Z",
+      "metadata": {
+        "brand": "Freshfarmproduce Services 54",
+        "registrar": "ExampleCivicDNS"
+      }
+    },
+    {
+      "id": "IND-0344",
+      "type": "ip",
+      "value": "198.51.100.113",
+      "first_seen": "2026-11-17T06:06:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0345",
+      "type": "certificate",
+      "value": "CERT-554",
+      "first_seen": "2026-11-29T18:57:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0346",
+      "type": "domain",
+      "value": "lotuspharmacy-55.example",
+      "first_seen": "2026-11-18T03:47:00Z",
+      "metadata": {
+        "brand": "Lotuspharmacy Services 55",
+        "registrar": "ExampleLocalReg"
+      }
+    },
+    {
+      "id": "IND-0347",
+      "type": "ip",
+      "value": "198.51.100.114",
+      "first_seen": "2026-11-25T16:11:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0348",
+      "type": "certificate",
+      "value": "CERT-555",
+      "first_seen": "2026-11-15T02:52:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0349",
+      "type": "domain",
+      "value": "heritagebooks-56.example",
+      "first_seen": "2026-11-21T13:20:00Z",
+      "metadata": {
+        "brand": "Heritagebooks Services 56",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0350",
+      "type": "ip",
+      "value": "198.51.100.115",
+      "first_seen": "2026-11-17T18:32:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0351",
+      "type": "certificate",
+      "value": "CERT-556",
+      "first_seen": null,
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0352",
+      "type": "domain",
+      "value": "kiranamart-57.example",
+      "first_seen": "2026-11-15T08:58:00Z",
+      "metadata": {
+        "brand": "Kiranamart Services 57",
+        "registrar": "ExampleCivicDNS"
+      }
+    },
+    {
+      "id": "IND-0353",
+      "type": "ip",
+      "value": "198.51.100.116",
+      "first_seen": "2026-11-28T02:03:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0354",
+      "type": "certificate",
+      "value": "CERT-557",
+      "first_seen": "2026-11-18T06:24:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0355",
+      "type": "domain",
+      "value": "citydental-58.example",
+      "first_seen": "2026-11-16T22:45:00Z",
+      "metadata": {
+        "brand": "Citydental Services 58",
+        "registrar": "ExampleLocalReg"
+      }
+    },
+    {
+      "id": "IND-0356",
+      "type": "ip",
+      "value": "198.51.100.117",
+      "first_seen": "2026-11-23T04:56:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0357",
+      "type": "certificate",
+      "value": "CERT-558",
+      "first_seen": null,
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0358",
+      "type": "domain",
+      "value": "oakwoodschool-59.example",
+      "first_seen": "2026-11-15T23:46:00Z",
+      "metadata": {
+        "brand": "Oakwoodschool Services 59",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0359",
+      "type": "ip",
+      "value": "198.51.100.118",
+      "first_seen": "2026-11-23T11:52:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0360",
+      "type": "certificate",
+      "value": "CERT-559",
+      "first_seen": "2026-11-15T08:52:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0361",
+      "type": "domain",
+      "value": "metrohardware-60.example",
+      "first_seen": "2026-11-23T00:24:00Z",
+      "metadata": {
+        "brand": "Metrohardware Services 60",
+        "registrar": "ExampleCivicDNS"
+      }
+    },
+    {
+      "id": "IND-0362",
+      "type": "ip",
+      "value": "198.51.100.119",
+      "first_seen": "2026-11-29T15:03:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0363",
+      "type": "certificate",
+      "value": "CERT-560",
+      "first_seen": "2026-11-30T13:55:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0364",
+      "type": "domain",
+      "value": "sharmaelectronics-61.example",
+      "first_seen": "2026-11-25T09:57:00Z",
+      "metadata": {
+        "brand": "Sharmaelectronics Services 61",
+        "registrar": "ExampleLocalReg"
+      }
+    },
+    {
+      "id": "IND-0365",
+      "type": "ip",
+      "value": "198.51.100.120",
+      "first_seen": null,
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0366",
+      "type": "certificate",
+      "value": "CERT-561",
+      "first_seen": "2026-11-19T12:56:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0367",
+      "type": "domain",
+      "value": "freshfarmproduce-62.example",
+      "first_seen": "2026-11-15T19:59:00Z",
+      "metadata": {
+        "brand": "Freshfarmproduce Services 62",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0368",
+      "type": "ip",
+      "value": "198.51.100.121",
+      "first_seen": "2026-11-19T08:22:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0369",
+      "type": "certificate",
+      "value": "CERT-562",
+      "first_seen": "2026-11-16T02:06:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0370",
+      "type": "domain",
+      "value": "lotuspharmacy-63.example",
+      "first_seen": "2026-11-23T19:09:00Z",
+      "metadata": {
+        "brand": "Lotuspharmacy Services 63",
+        "registrar": "ExampleCivicDNS"
+      }
+    },
+    {
+      "id": "IND-0371",
+      "type": "ip",
+      "value": "198.51.100.122",
+      "first_seen": "2026-11-19T06:01:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0372",
+      "type": "certificate",
+      "value": "CERT-563",
+      "first_seen": "2026-11-26T07:42:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0373",
+      "type": "domain",
+      "value": "heritagebooks-64.example",
+      "first_seen": "2026-11-19T02:33:00Z",
+      "metadata": {
+        "brand": "Heritagebooks Services 64",
+        "registrar": "ExampleLocalReg"
+      }
+    },
+    {
+      "id": "IND-0374",
+      "type": "ip",
+      "value": "198.51.100.123",
+      "first_seen": "2026-11-22T07:25:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0375",
+      "type": "certificate",
+      "value": "CERT-564",
+      "first_seen": "2026-11-22T11:05:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0376",
+      "type": "domain",
+      "value": "kiranamart-65.example",
+      "first_seen": "2026-11-25T04:11:00Z",
+      "metadata": {
+        "brand": "Kiranamart Services 65",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0377",
+      "type": "ip",
+      "value": "198.51.100.124",
+      "first_seen": null,
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0378",
+      "type": "certificate",
+      "value": "CERT-565",
+      "first_seen": "2026-11-23T00:32:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0379",
+      "type": "domain",
+      "value": "citydental-66.example",
+      "first_seen": "2026-11-23T06:24:00Z",
+      "metadata": {
+        "brand": "Citydental Services 66",
+        "registrar": "ExampleCivicDNS"
+      }
+    },
+    {
+      "id": "IND-0380",
+      "type": "ip",
+      "value": "198.51.100.125",
+      "first_seen": "2026-11-30T11:02:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0381",
+      "type": "certificate",
+      "value": "CERT-566",
+      "first_seen": "2026-11-15T17:00:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0382",
+      "type": "domain",
+      "value": "oakwoodschool-67.example",
+      "first_seen": null,
+      "metadata": {
+        "brand": "Oakwoodschool Services 67",
+        "registrar": "ExampleLocalReg"
+      }
+    },
+    {
+      "id": "IND-0383",
+      "type": "ip",
+      "value": "198.51.100.126",
+      "first_seen": "2026-11-23T08:03:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0384",
+      "type": "certificate",
+      "value": "CERT-567",
+      "first_seen": "2026-11-27T21:47:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0385",
+      "type": "domain",
+      "value": "metrohardware-68.example",
+      "first_seen": "2026-11-16T17:59:00Z",
+      "metadata": {
+        "brand": "Metrohardware Services 68",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0386",
+      "type": "ip",
+      "value": "198.51.100.127",
+      "first_seen": "2026-11-27T01:09:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0387",
+      "type": "certificate",
+      "value": "CERT-568",
+      "first_seen": "2026-11-22T03:41:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0388",
+      "type": "domain",
+      "value": "sharmaelectronics-69.example",
+      "first_seen": "2026-11-27T18:44:00Z",
+      "metadata": {
+        "brand": "Sharmaelectronics Services 69",
+        "registrar": "ExampleCivicDNS"
+      }
+    },
+    {
+      "id": "IND-0389",
+      "type": "ip",
+      "value": "198.51.100.128",
+      "first_seen": "2026-11-20T22:09:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0390",
+      "type": "certificate",
+      "value": "CERT-569",
+      "first_seen": "2026-11-19T21:11:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0391",
+      "type": "domain",
+      "value": "freshfarmproduce-70.example",
+      "first_seen": "2026-11-25T06:52:00Z",
+      "metadata": {
+        "brand": "Freshfarmproduce Services 70",
+        "registrar": "ExampleLocalReg"
+      }
+    },
+    {
+      "id": "IND-0392",
+      "type": "ip",
+      "value": "198.51.100.129",
+      "first_seen": "2026-11-25T03:05:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0393",
+      "type": "certificate",
+      "value": "CERT-570",
+      "first_seen": "2026-11-30T12:25:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0394",
+      "type": "domain",
+      "value": "lotuspharmacy-71.example",
+      "first_seen": "2026-11-18T14:01:00Z",
+      "metadata": {
+        "brand": "Lotuspharmacy Services 71",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0395",
+      "type": "ip",
+      "value": "198.51.100.130",
+      "first_seen": "2026-11-30T22:24:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0396",
+      "type": "certificate",
+      "value": "CERT-571",
+      "first_seen": "2026-11-23T05:25:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0397",
+      "type": "domain",
+      "value": "heritagebooks-72.example",
+      "first_seen": null,
+      "metadata": {
+        "brand": "Heritagebooks Services 72",
+        "registrar": "ExampleCivicDNS"
+      }
+    },
+    {
+      "id": "IND-0398",
+      "type": "ip",
+      "value": "198.51.100.131",
+      "first_seen": "2026-11-23T09:28:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0399",
+      "type": "certificate",
+      "value": "CERT-572",
+      "first_seen": "2026-11-27T13:16:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0400",
+      "type": "domain",
+      "value": "kiranamart-73.example",
+      "first_seen": "2026-11-26T23:05:00Z",
+      "metadata": {
+        "brand": "Kiranamart Services 73",
+        "registrar": "ExampleLocalReg"
+      }
+    },
+    {
+      "id": "IND-0401",
+      "type": "ip",
+      "value": "198.51.100.132",
+      "first_seen": "2026-11-24T07:36:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0402",
+      "type": "certificate",
+      "value": "CERT-573",
+      "first_seen": "2026-11-16T16:16:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0403",
+      "type": "domain",
+      "value": "citydental-74.example",
+      "first_seen": "2026-11-27T13:05:00Z",
+      "metadata": {
+        "brand": "Citydental Services 74",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0404",
+      "type": "ip",
+      "value": "198.51.100.133",
+      "first_seen": "2026-11-19T03:22:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0405",
+      "type": "certificate",
+      "value": "CERT-574",
+      "first_seen": "2026-11-17T22:28:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0406",
+      "type": "domain",
+      "value": "oakwoodschool-75.example",
+      "first_seen": "2026-11-20T03:08:00Z",
+      "metadata": {
+        "brand": "Oakwoodschool Services 75",
+        "registrar": "ExampleCivicDNS"
+      }
+    },
+    {
+      "id": "IND-0407",
+      "type": "ip",
+      "value": "198.51.100.134",
+      "first_seen": "2026-11-26T19:23:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0408",
+      "type": "certificate",
+      "value": "CERT-575",
+      "first_seen": "2026-11-16T19:04:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0409",
+      "type": "domain",
+      "value": "metrohardware-76.example",
+      "first_seen": "2026-11-17T03:01:00Z",
+      "metadata": {
+        "brand": "Metrohardware Services 76",
+        "registrar": "ExampleLocalReg"
+      }
+    },
+    {
+      "id": "IND-0410",
+      "type": "ip",
+      "value": "198.51.100.135",
+      "first_seen": "2026-11-18T20:05:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0411",
+      "type": "certificate",
+      "value": "CERT-576",
+      "first_seen": "2026-11-28T05:06:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0412",
+      "type": "domain",
+      "value": "sharmaelectronics-77.example",
+      "first_seen": "2026-11-16T20:21:00Z",
+      "metadata": {
+        "brand": "Sharmaelectronics Services 77",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0413",
+      "type": "ip",
+      "value": "198.51.100.136",
+      "first_seen": null,
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0414",
+      "type": "certificate",
+      "value": "CERT-577",
+      "first_seen": "2026-11-28T02:59:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0415",
+      "type": "domain",
+      "value": "freshfarmproduce-78.example",
+      "first_seen": "2026-11-29T06:30:00Z",
+      "metadata": {
+        "brand": "Freshfarmproduce Services 78",
+        "registrar": "ExampleCivicDNS"
+      }
+    },
+    {
+      "id": "IND-0416",
+      "type": "ip",
+      "value": "198.51.100.137",
+      "first_seen": "2026-11-29T14:34:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0417",
+      "type": "certificate",
+      "value": "CERT-578",
+      "first_seen": "2026-11-25T23:45:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0418",
+      "type": "domain",
+      "value": "lotuspharmacy-79.example",
+      "first_seen": "2026-11-24T10:59:00Z",
+      "metadata": {
+        "brand": "Lotuspharmacy Services 79",
+        "registrar": "ExampleLocalReg"
+      }
+    },
+    {
+      "id": "IND-0419",
+      "type": "ip",
+      "value": "198.51.100.138",
+      "first_seen": "2026-11-19T15:25:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0420",
+      "type": "certificate",
+      "value": "CERT-579",
+      "first_seen": "2026-11-18T06:27:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0421",
+      "type": "domain",
+      "value": "heritagebooks-80.example",
+      "first_seen": "2026-11-26T17:14:00Z",
+      "metadata": {
+        "brand": "Heritagebooks Services 80",
+        "registrar": "BharatNames-Example"
+      }
+    },
+    {
+      "id": "IND-0422",
+      "type": "ip",
+      "value": "198.51.100.139",
+      "first_seen": "2026-11-22T06:16:00Z",
+      "metadata": {
+        "subnet_type": "dedicated"
+      }
+    },
+    {
+      "id": "IND-0423",
+      "type": "certificate",
+      "value": "CERT-580",
+      "first_seen": "2026-11-17T18:54:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0424",
+      "type": "domain",
+      "value": "localbakery.example",
+      "first_seen": "2026-11-24T12:21:00Z",
+      "metadata": {
+        "brand": "Local Bakery & Cafe",
+        "registrar": "ExampleLocalReg"
+      }
+    },
+    {
+      "id": "IND-0425",
+      "type": "certificate",
+      "value": "CERT-401",
+      "first_seen": "2026-11-18T15:13:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0426",
+      "type": "domain",
+      "value": "citybookshop.example",
+      "first_seen": "2026-11-22T00:30:00Z",
+      "metadata": {
+        "brand": "City Bookshop",
+        "registrar": "ExampleLocalReg"
+      }
+    },
+    {
+      "id": "IND-0427",
+      "type": "certificate",
+      "value": "CERT-402",
+      "first_seen": "2026-11-17T01:10:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0428",
+      "type": "domain",
+      "value": "greenvalleyclinic.example",
+      "first_seen": null,
+      "metadata": {
+        "brand": "Green Valley Dental Clinic",
+        "registrar": "ExampleLocalReg"
+      }
+    },
+    {
+      "id": "IND-0429",
+      "type": "certificate",
+      "value": "CERT-403",
+      "first_seen": "2026-11-28T14:19:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0430",
+      "type": "domain",
+      "value": "sunrisecafe.example",
+      "first_seen": "2026-11-21T00:26:00Z",
+      "metadata": {
+        "brand": "Sunrise Coffee Roasters",
+        "registrar": "ExampleLocalReg"
+      }
+    },
+    {
+      "id": "IND-0431",
+      "type": "certificate",
+      "value": "CERT-404",
+      "first_seen": "2026-11-24T04:13:00Z",
+      "metadata": {
+        "issuer": "ExampleTLS-CA"
+      }
+    },
+    {
+      "id": "IND-0432",
+      "type": "tracking_id",
+      "value": "TRACK-900",
+      "first_seen": "2026-11-26T13:03:00Z",
+      "metadata": {
+        "scope": "multi_site_analytics",
+        "vendor": "PublicMetricsCDN"
       }
     }
   ]

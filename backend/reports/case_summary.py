@@ -328,9 +328,15 @@ def _normalize_naman_result(
         )
 
     relationships: List[NormalizedEvidenceRelationship] = []
+    seen_rel_ids: set[str] = set()
     boundaries: List[str] = list(data.get("warnings") or [])
 
     def _add_rel(raw_rel: Mapping[str, Any], pivot_followed: bool) -> None:
+        rel_id = str(raw_rel.get("id") or "")
+        if rel_id and rel_id in seen_rel_ids:
+            return
+        if rel_id:
+            seen_rel_ids.add(rel_id)
         raw_type = str(raw_rel.get("type") or raw_rel.get("relationship_type") or "")
         rtype = _norm_rel_type(raw_type)
         conf_lvl = _norm_confidence(raw_rel.get("confidence"))
@@ -339,19 +345,26 @@ def _normalize_naman_result(
         tgt_id = raw_rel["target"]
 
         # Reconstruct missing 1-hop weak-context node (e.g. IP or provider) from world_lookup
-        for nid, nval in ((src_id, raw_rel.get("source_value", src_id)), (tgt_id, raw_rel.get("target_value", tgt_id))):
+        for nid, nval, ntype_hint in (
+            (src_id, raw_rel.get("source_value", src_id), raw_rel.get("source_type")),
+            (tgt_id, raw_rel.get("target_value", tgt_id), raw_rel.get("target_type")),
+        ):
             if nid not in ind_map:
                 wrec = world_idx.get(nid, {})
                 inferred_cat = (
                     _norm_category(wrec.get("type") or wrec.get("category"))
                     if wrec
                     else (
-                        IndicatorCategory.IP_ADDRESS
-                        if rtype == RelationshipType.HOSTED_ON_IP
+                        _norm_category(ntype_hint)
+                        if ntype_hint
                         else (
-                            IndicatorCategory.HOSTING_PROVIDER
-                            if rtype == RelationshipType.USES_HOSTING_PROVIDER
-                            else IndicatorCategory.DOMAIN
+                            IndicatorCategory.IP_ADDRESS
+                            if rtype == RelationshipType.HOSTED_ON_IP
+                            else (
+                                IndicatorCategory.HOSTING_PROVIDER
+                                if rtype == RelationshipType.USES_HOSTING_PROVIDER
+                                else IndicatorCategory.DOMAIN
+                            )
                         )
                     )
                 )
@@ -536,8 +549,13 @@ def _normalize_generic_dict(data: Mapping[str, Any]) -> NormalizedInvestigationB
         )
 
     relationships: List[NormalizedEvidenceRelationship] = []
+    seen_rel_ids: set[str] = set()
     chain_steps: List[RelationshipChainStep] = []
     for idx, rel in enumerate(data.get("relationships", []), start=1):
+        rel_id = str(rel.get("id") or f"REL-{idx}")
+        if rel_id in seen_rel_ids:
+            continue
+        seen_rel_ids.add(rel_id)
         src_id = rel.get("source_id") or rel.get("source")
         tgt_id = rel.get("target_id") or rel.get("target")
         src_ind = ind_map.get(src_id, seed_ind)
@@ -622,7 +640,7 @@ def _normalize_generic_dict(data: Mapping[str, Any]) -> NormalizedInvestigationB
         relationships=relationships,
         graph=InvestigationGraph(nodes=graph_nodes, edges=graph_edges),
         chain_steps=chain_steps,
-        expansion_boundaries=list(data.get("expansion_boundaries") or []),
+        expansion_boundaries=list(data.get("expansion_boundaries") or data.get("warnings") or []),
     )
 
 

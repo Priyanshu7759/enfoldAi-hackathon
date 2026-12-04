@@ -1,10 +1,19 @@
+# Python
 __pycache__/
 *.py[cod]
 *$py.class
 .venv/
 venv/
 .pytest_cache/
-node_modules/
-dist/
+
+# Node / Vite
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.local
+
+# OS / IDE
 .DS_Store
-.env
+Thumbs.db
+.vscode/
+.idea/

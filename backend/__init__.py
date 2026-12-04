@@ -1,1 +1,1 @@
-"""Backend package for the Scam Intelligence & Investigation Platform."""
+"""Backend FastAPI package."""

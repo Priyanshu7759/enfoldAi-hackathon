@@ -47,7 +47,15 @@ def to_ui_case_file_dict(payload: Union[CaseFileResponse, CaseFileReport]) -> Di
             "infrastructure_categories": sorted(ov.infrastructure_categories.keys()),
             "overall_confidence": ov.overall_confidence.value,
         },
-        "executive_summary": report.executive_summary.plain_language_summary,
+        "executive_summary": " ".join(
+            part
+            for part in (
+                report.executive_summary.plain_language_summary,
+                report.executive_summary.overall_assessment,
+                report.executive_summary.key_limitation_note,
+            )
+            if part
+        ),
         "evidence_table": [
             {
                 "indicator_id": row.indicator_id,

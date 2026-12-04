@@ -1,12 +1,76 @@
-"""Pydantic models for API requests, responses, Pivot Engine outputs, and Case Files."""
+"""Unified Pydantic schemas shared by Dataset Validation, Pivot Engine (Part A), Case File Generator (Part C), and FastAPI."""
 
 from __future__ import annotations
 
 from datetime import datetime
 from enum import Enum
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Literal, Optional
 
 from pydantic import BaseModel, Field
+
+
+# ---------------------------------------------------------------------------
+# Dataset Enums & Records (used by backend/engine/graph_builder.py)
+# ---------------------------------------------------------------------------
+
+
+class IndicatorType(str, Enum):
+    DOMAIN = "domain"
+    IP = "ip"
+    UPI = "upi"
+    PHONE = "phone"
+    CERTIFICATE = "certificate"
+    TRACKING_ID = "tracking_id"
+    PHISHING_KIT = "phishing_kit"
+    EMAIL = "email"
+    PROVIDER = "provider"
+
+
+class DatasetRelationshipType(str, Enum):
+    USES_CERTIFICATE = "uses_certificate"
+    USES_PHISHING_KIT = "uses_phishing_kit"
+    CONTAINS_TRACKING_ID = "contains_tracking_id"
+    REFERENCES_UPI = "references_upi"
+    REFERENCES_PHONE = "references_phone"
+    REFERENCES_EMAIL = "references_email"
+    HOSTED_ON_IP = "hosted_on_ip"
+    HOSTED_BY_PROVIDER = "hosted_by_provider"
+    USES_HOSTING_PROVIDER = "uses_hosting_provider"
+
+
+class DatasetConfidenceLevel(str, Enum):
+    HIGH = "high"
+    MEDIUM = "medium"
+    LOW = "low"
+    VERY_LOW = "very_low"
+
+
+class IndicatorRecord(BaseModel):
+    """Single digital indicator stored in data/world.json."""
+
+    id: str = Field(..., description="Unique internal ID, e.g. IND-0001")
+    type: IndicatorType
+    value: str = Field(..., description="Fictional indicator value")
+    first_seen: Optional[str] = None
+    last_seen: Optional[str] = None
+    metadata: Dict[str, Any] = Field(default_factory=dict)
+
+
+class RelationshipRecord(BaseModel):
+    """Single relationship edge stored in data/relationships.json."""
+
+    id: str = Field(..., description="Unique relationship ID, e.g. REL-0001")
+    source: str
+    target: str
+    type: DatasetRelationshipType
+    confidence: DatasetConfidenceLevel
+    evidence: str
+    observed_at: Optional[str] = None
+
+
+# ---------------------------------------------------------------------------
+# Part C & API Normalized Enums (used by backend/reports/*)
+# ---------------------------------------------------------------------------
 
 
 class IndicatorCategory(str, Enum):
@@ -27,6 +91,12 @@ class SeedInputCategory(str, Enum):
     PHONE_NUMBER = "phone_number"
 
 
+class SeedIndicatorType(str, Enum):
+    DOMAIN = "domain"
+    UPI_ID = "upi_id"
+    PHONE = "phone"
+
+
 class ConfidenceLevel(str, Enum):
     HIGH = "High"
     MEDIUM = "Medium"
@@ -43,91 +113,59 @@ class RelationshipType(str, Enum):
     REFERENCES_PHONE = "references_phone"
     REFERENCES_EMAIL = "references_email"
     USES_HOSTING_PROVIDER = "uses_hosting_provider"
+    HOSTED_BY_PROVIDER = "hosted_by_provider"
 
 
 # ---------------------------------------------------------------------------
-# Core Dataset / Indicator / Relationship Models
-# ---------------------------------------------------------------------------
-
-
-class IndicatorRecord(BaseModel):
-    id: str = Field(..., description="Unique internal ID, e.g. IND-DOM-001")
-    category: IndicatorCategory
-    value: str = Field(..., description="Fictional indicator value")
-    first_seen: Optional[str] = Field(
-        default=None,
-        description="ISO-8601 date or timestamp observed in the synthetic dataset",
-    )
-    last_seen: Optional[str] = None
-    metadata: Dict[str, Any] = Field(default_factory=dict)
-
-
-class RelationshipRecord(BaseModel):
-    id: str = Field(..., description="Unique relationship ID, e.g. REL-001")
-    source_id: str
-    target_id: str
-    relationship_type: RelationshipType
-    confidence_score: float = Field(..., ge=0.0, le=1.0)
-    confidence_level: ConfidenceLevel
-    evidence: str = Field(..., description="Traceable technical evidence string")
-    explanation: str = Field(..., description="Plain-language explanation of the link")
-    observed_at: Optional[str] = Field(
-        default=None, description="ISO-8601 date when relationship was recorded"
-    )
-
-
-# ---------------------------------------------------------------------------
-# API Request Models
+# FastAPI Request / Lookup Models
 # ---------------------------------------------------------------------------
 
 
 class InvestigateRequest(BaseModel):
-    indicator_value: str = Field(
-        ...,
-        min_length=2,
-        max_length=255,
-        description="Seed domain, UPI ID, or phone number to investigate",
-        examples=["echallan-pay.example"],
-    )
-    indicator_category: Optional[SeedInputCategory] = Field(
+    indicator: Optional[str] = Field(
         default=None,
-        description="Optional explicit category; auto-detected if omitted",
-    )
-    max_depth: int = Field(
-        default=4,
-        ge=1,
-        le=8,
-        description="Maximum pivot hop depth for strong/medium relationships",
-    )
-    include_weak_context: bool = Field(
-        default=True,
-        description="Include 1-hop weak relationships (e.g. shared IP) as non-expanding context",
-    )
-
-
-class CaseFileGenerateRequest(BaseModel):
-    investigation_id: Optional[str] = Field(
-        default=None,
-        description="Existing investigation ID to reuse cached Pivot Engine output",
+        description="Seed domain, UPI ID, or phone number (untrusted data string)",
     )
     indicator_value: Optional[str] = Field(
         default=None,
-        description="Optional seed indicator if investigation_id is not provided",
+        description="Alias for indicator",
     )
-    indicator_category: Optional[SeedInputCategory] = None
-    investigator_note: Optional[str] = Field(
+    indicator_type: Optional[str] = Field(
         default=None,
-        max_length=500,
-        description="Optional intake note (treated strictly as untrusted descriptive data)",
+        description="Optional explicit seed type (domain, upi_id/upi, phone/phone_number)",
     )
-    include_graph_snapshot: bool = Field(
-        default=True,
-        description="Include serialized graph layout and visual legend for PDF/UI rendering",
-    )
+    max_depth: int = Field(default=4, ge=1, le=8)
+    include_weak_context: bool = Field(default=True)
+    algorithm: Literal["bfs", "dfs"] = Field(default="bfs")
+
+
+class CaseFileGenerateRequest(BaseModel):
+    investigation_id: Optional[str] = None
+    indicator_value: Optional[str] = None
+    indicator_category: Optional[SeedInputCategory] = None
+    investigator_note: Optional[str] = Field(default=None, max_length=500)
+    include_graph_snapshot: bool = True
+
+
+class HealthResponse(BaseModel):
+    status: str
+    dataset_loaded: bool
+    total_indicators: int
+    total_relationships: int
+    supported_seed_types: List[SeedIndicatorType]
+    engine_ready: bool = True
+
+
+class IndicatorSuggestion(BaseModel):
+    id: str
+    type: str
+    value: str
+    label: str
+    first_seen: Optional[str] = None
 
 
 # ---------------------------------------------------------------------------
-# Pivot Engine Response Models
+# Pivot Engine Normalized Response Models (shared with Case File Builder)
 # ---------------------------------------------------------------------------
 
 
@@ -141,10 +179,7 @@ class DiscoveredIndicator(BaseModel):
     hop_distance: int = Field(..., ge=0)
     is_seed: bool = False
     max_path_confidence: ConfidenceLevel
-    attribution_note: str = Field(
-        ...,
-        description="Distinguishes strong technical correlation from weak contextual overlap",
-    )
+    attribution_note: str = ""
 
 
 class DiscoveredRelationship(BaseModel):
@@ -160,10 +195,7 @@ class DiscoveredRelationship(BaseModel):
     confidence_level: ConfidenceLevel
     evidence: str
     explanation: str
-    pivot_followed: bool = Field(
-        ...,
-        description="True if traversal expanded past this edge; False if halted as weak context",
-    )
+    pivot_followed: bool
     observed_at: Optional[str] = None
 
 
@@ -211,10 +243,7 @@ class InvestigationResponse(BaseModel):
     relationships: List[DiscoveredRelationship]
     graph: InvestigationGraph
     summary_stats: InvestigationStats
-    expansion_boundaries: List[str] = Field(
-        default_factory=list,
-        description="Notes explaining where traversal stopped to avoid weak-link over-expansion",
-    )
+    expansion_boundaries: List[str] = Field(default_factory=list)
 
 
 # ---------------------------------------------------------------------------
@@ -254,9 +283,7 @@ class EvidenceTableRow(BaseModel):
     confidence_level: ConfidenceLevel
     confidence_score: float
     is_weak_context: bool = False
-    classification: str = Field(
-        ..., description="e.g. Strong Technical Match or Weak Contextual Overlap"
-    )
+    classification: str
 
 
 class RelationshipChainStep(BaseModel):
@@ -285,9 +312,7 @@ class InvestigationGraphSection(BaseModel):
 
 class TimelineEvent(BaseModel):
     event_date: Optional[str] = None
-    date_status: str = Field(
-        ..., description="'recorded' or 'Date not available in dataset'"
-    )
+    date_status: str
     indicator_id: str
     indicator_value: str
     event_description: str
@@ -299,7 +324,7 @@ class RecommendedActionItem(BaseModel):
     finding_basis: str
     recommended_action: str
     suggested_recipient: str
-    priority: str = Field(..., description="High, Medium, or Contextual")
+    priority: str
     supporting_indicator_ids: List[str]
 
 
@@ -333,41 +358,3 @@ class CaseFileResponse(BaseModel):
     generated_at: datetime
     export_urls: Dict[str, str]
     case_file: CaseFileReport
-
-
-# ---------------------------------------------------------------------------
-# Supporting Lookup / Health / Error Models
-# ---------------------------------------------------------------------------
-
-
-class IndicatorSearchItem(BaseModel):
-    id: str
-    category: IndicatorCategory
-    value: str
-    first_seen: Optional[str] = None
-
-
-class IndicatorSearchResponse(BaseModel):
-    query: str
-    total_matches: int
-    results: List[IndicatorSearchItem]
-
-
-class IndicatorDetailResponse(BaseModel):
-    indicator: IndicatorRecord
-    direct_relationships: List[DiscoveredRelationship]
-
-
-class HealthResponse(BaseModel):
-    status: str
-    dataset_loaded: bool
-    total_indicators: int
-    total_relationships: int
-    supported_seed_categories: List[SeedInputCategory]
-
-
-class ErrorResponse(BaseModel):
-    error_code: str
-    message: str
-    details: Optional[Dict[str, Any]] = None
-    timestamp: datetime

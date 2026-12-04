@@ -1,1 +1,1 @@
-"""Synthetic cybercrime world, campaign, and decoy generators."""
+"""Synthetic world, campaign, and decoy dataset generators."""
