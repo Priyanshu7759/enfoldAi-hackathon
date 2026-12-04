@@ -1,0 +1,344 @@
+{
+  "dataset_info": {
+    "name": "scam-intelligence-sample-world",
+    "version": "1.0.0",
+    "description": "Small fictional sample dataset demonstrating E-Challan, Bank KYC, and Courier scam indicators plus 3 decoy patterns.",
+    "safety_notice": "100% synthetic data using .example domains, RFC 5737 IPs, and non-functional placeholder IDs."
+  },
+  "indicators": [
+    {
+      "id": "IND-DOM-001",
+      "category": "domain",
+      "value": "echallan-pay.example",
+      "first_seen": "2026-11-20",
+      "last_seen": "2026-11-29",
+      "metadata": {
+        "claimed_brand": "State Traffic E-Challan Portal (Fictional)",
+        "page_title": "Online Traffic Fine Payment",
+        "registrar": "Synthetic Registrar Alpha"
+      }
+    },
+    {
+      "id": "IND-DOM-002",
+      "category": "domain",
+      "value": "parivahan-fine-pay.example",
+      "first_seen": "2026-11-22",
+      "last_seen": "2026-11-30",
+      "metadata": {
+        "claimed_brand": "National Road Challan Desk (Fictional)",
+        "page_title": "Instant E-Challan Clearance",
+        "registrar": "Synthetic Registrar Alpha"
+      }
+    },
+    {
+      "id": "IND-DOM-003",
+      "category": "domain",
+      "value": "traffic-notice-portal.example",
+      "first_seen": "2026-11-25",
+      "last_seen": "2026-11-30",
+      "metadata": {
+        "claimed_brand": "Metro Traffic Violation Cell (Fictional)",
+        "page_title": "Pending Challan Notice Verification",
+        "registrar": "Synthetic Registrar Beta"
+      }
+    },
+    {
+      "id": "IND-DOM-004",
+      "category": "domain",
+      "value": "fast-kyc-update.example",
+      "first_seen": "2026-11-18",
+      "last_seen": "2026-11-28",
+      "metadata": {
+        "claimed_brand": "Metro National Bank KYC Desk (Fictional)",
+        "page_title": "Urgent Account KYC Re-Verification",
+        "registrar": "Synthetic Registrar Beta"
+      }
+    },
+    {
+      "id": "IND-DOM-005",
+      "category": "domain",
+      "value": "bank-kyc-alert.example",
+      "first_seen": "2026-11-21",
+      "last_seen": "2026-11-29",
+      "metadata": {
+        "claimed_brand": "Metro National Bank Security (Fictional)",
+        "page_title": "Prevent Account Suspension - Update KYC",
+        "registrar": "Synthetic Registrar Beta"
+      }
+    },
+    {
+      "id": "IND-DOM-006",
+      "category": "domain",
+      "value": "express-parcel-fee.example",
+      "first_seen": "2026-11-23",
+      "last_seen": "2026-11-30",
+      "metadata": {
+        "claimed_brand": "RapidPost India Delivery (Fictional)",
+        "page_title": "Reschedule Failed Parcel Delivery",
+        "registrar": "Synthetic Registrar Gamma"
+      }
+    },
+    {
+      "id": "IND-DOM-007",
+      "category": "domain",
+      "value": "courier-redeliver.example",
+      "first_seen": "2026-11-26",
+      "last_seen": "2026-12-01",
+      "metadata": {
+        "claimed_brand": "RapidPost Express Hub (Fictional)",
+        "page_title": "Customs & Address Reconfirmation Fee",
+        "registrar": "Synthetic Registrar Gamma"
+      }
+    },
+    {
+      "id": "IND-DOM-901",
+      "category": "domain",
+      "value": "city-library-portal.example",
+      "first_seen": "2025-05-10",
+      "last_seen": "2026-12-01",
+      "metadata": {
+        "claimed_brand": "Municipal Public Library (Fictional Legitimate Site)",
+        "page_title": "Catalog and Membership Renewal",
+        "registrar": "Synthetic Civic Registrar"
+      }
+    },
+    {
+      "id": "IND-DOM-902",
+      "category": "domain",
+      "value": "local-bakery-shop.example",
+      "first_seen": "2025-08-14",
+      "last_seen": "2026-12-01",
+      "metadata": {
+        "claimed_brand": "Sunrise Artisan Bakery (Fictional Legitimate Site)",
+        "page_title": "Menu and Store Hours",
+        "registrar": "Synthetic Retail Registrar"
+      }
+    },
+    {
+      "id": "IND-DOM-903",
+      "category": "domain",
+      "value": "tech-blog-notes.example",
+      "first_seen": "2026-01-05",
+      "last_seen": "2026-12-01",
+      "metadata": {
+        "claimed_brand": "Open Source Engineering Notes (Fictional Legitimate Site)",
+        "page_title": "Weekly Systems Architecture Blog",
+        "registrar": "Synthetic Retail Registrar"
+      }
+    },
+    {
+      "id": "IND-IP-001",
+      "category": "ip_address",
+      "value": "192.0.2.10",
+      "first_seen": "2025-05-10",
+      "last_seen": "2026-12-01",
+      "metadata": {
+        "asn": "AS64496",
+        "network_type": "Shared Virtual Hosting (RFC 5737 Documentation Range)"
+      }
+    },
+    {
+      "id": "IND-IP-002",
+      "category": "ip_address",
+      "value": "198.51.100.25",
+      "first_seen": "2026-11-18",
+      "last_seen": "2026-11-30",
+      "metadata": {
+        "asn": "AS64497",
+        "network_type": "Cloud VPS Node (RFC 5737 Documentation Range)"
+      }
+    },
+    {
+      "id": "IND-IP-003",
+      "category": "ip_address",
+      "value": "203.0.113.42",
+      "first_seen": "2026-11-23",
+      "last_seen": "2026-12-01",
+      "metadata": {
+        "asn": "AS64498",
+        "network_type": "Shared Reverse Proxy (RFC 5737 Documentation Range)"
+      }
+    },
+    {
+      "id": "IND-PROV-001",
+      "category": "hosting_provider",
+      "value": "HOST-PROV-01",
+      "first_seen": "2024-01-01",
+      "last_seen": "2026-12-01",
+      "metadata": {
+        "provider_name": "CloudInfra India Synthetic Hosting Ltd.",
+        "notes": "Large multi-tenant provider serving thousands of unrelated sites"
+      }
+    },
+    {
+      "id": "IND-CERT-101",
+      "category": "ssl_certificate",
+      "value": "CERT-101",
+      "first_seen": "2026-11-19",
+      "last_seen": "2026-11-30",
+      "metadata": {
+        "sha256_fingerprint": "SYNTH-SHA256-CERT-101-0001",
+        "issuer": "Synthetic DV Authority"
+      }
+    },
+    {
+      "id": "IND-CERT-202",
+      "category": "ssl_certificate",
+      "value": "CERT-202",
+      "first_seen": "2026-11-18",
+      "last_seen": "2026-11-29",
+      "metadata": {
+        "sha256_fingerprint": "SYNTH-SHA256-CERT-202-0002",
+        "issuer": "Synthetic DV Authority"
+      }
+    },
+    {
+      "id": "IND-CERT-303",
+      "category": "ssl_certificate",
+      "value": "CERT-303",
+      "first_seen": "2026-11-23",
+      "last_seen": "2026-12-01",
+      "metadata": {
+        "sha256_fingerprint": "SYNTH-SHA256-CERT-303-0003",
+        "issuer": "Synthetic DV Authority"
+      }
+    },
+    {
+      "id": "IND-KIT-001",
+      "category": "phishing_kit",
+      "value": "KIT-ALPHA",
+      "first_seen": "2026-11-20",
+      "last_seen": "2026-11-30",
+      "metadata": {
+        "kit_hash": "SYNTH-KIT-HASH-ALPHA-991",
+        "template_family": "Challan-Form-v3"
+      }
+    },
+    {
+      "id": "IND-KIT-002",
+      "category": "phishing_kit",
+      "value": "KIT-SHARED-02",
+      "first_seen": "2026-11-15",
+      "last_seen": "2026-12-01",
+      "metadata": {
+        "kit_hash": "SYNTH-KIT-HASH-SHARED-442",
+        "template_family": "Generic-OTP-Collector-v2 (widely sold off-the-shelf kit)"
+      }
+    },
+    {
+      "id": "IND-TRK-501",
+      "category": "tracking_id",
+      "value": "TRACK-501",
+      "first_seen": "2026-11-20",
+      "last_seen": "2026-11-30",
+      "metadata": {
+        "analytics_platform": "Synthetic Tag Manager"
+      }
+    },
+    {
+      "id": "IND-TRK-602",
+      "category": "tracking_id",
+      "value": "TRACK-602",
+      "first_seen": "2026-11-18",
+      "last_seen": "2026-11-29",
+      "metadata": {
+        "analytics_platform": "Synthetic Tag Manager"
+      }
+    },
+    {
+      "id": "IND-UPI-001",
+      "category": "upi_id",
+      "value": "trafficfine@upi.example",
+      "first_seen": "2026-11-24",
+      "last_seen": "2026-11-30",
+      "metadata": {
+        "display_name": "E-Challan Dept Desk (Synthetic)",
+        "psp_handle": "@upi.example"
+      }
+    },
+    {
+      "id": "IND-UPI-002",
+      "category": "upi_id",
+      "value": "challanhelp@upi.example",
+      "first_seen": "2026-11-27",
+      "last_seen": "2026-11-30",
+      "metadata": {
+        "display_name": "Traffic Fine Collection (Synthetic)",
+        "psp_handle": "@upi.example"
+      }
+    },
+    {
+      "id": "IND-UPI-003",
+      "category": "upi_id",
+      "value": "kycverify@upi.example",
+      "first_seen": "2026-11-19",
+      "last_seen": "2026-11-29",
+      "metadata": {
+        "display_name": "KYC Fee Verification (Synthetic)",
+        "psp_handle": "@upi.example"
+      }
+    },
+    {
+      "id": "IND-UPI-004",
+      "category": "upi_id",
+      "value": "parcelpay@upi.example",
+      "first_seen": "2026-11-24",
+      "last_seen": "2026-12-01",
+      "metadata": {
+        "display_name": "Parcel Dispatch Fee (Synthetic)",
+        "psp_handle": "@upi.example"
+      }
+    },
+    {
+      "id": "IND-PHN-001",
+      "category": "phone_number",
+      "value": "+91-0000000101",
+      "first_seen": "2026-11-20",
+      "last_seen": "2026-11-30",
+      "metadata": {
+        "channel_role": "Supposed Traffic Helpline (Fictional Placeholder)"
+      }
+    },
+    {
+      "id": "IND-PHN-002",
+      "category": "phone_number",
+      "value": "+91-0000000201",
+      "first_seen": "2026-11-18",
+      "last_seen": "2026-11-29",
+      "metadata": {
+        "channel_role": "Supposed Bank KYC Support (Fictional Placeholder)"
+      }
+    },
+    {
+      "id": "IND-PHN-003",
+      "category": "phone_number",
+      "value": "+91-0000000301",
+      "first_seen": null,
+      "last_seen": null,
+      "metadata": {
+        "channel_role": "Supposed Courier Delivery Desk (Fictional Placeholder)",
+        "note": "Date intentionally unrecorded in sample dataset to test timeline handling"
+      }
+    },
+    {
+      "id": "IND-EML-001",
+      "category": "email",
+      "value": "help@echallan-pay.example",
+      "first_seen": "2026-11-20",
+      "last_seen": "2026-11-29",
+      "metadata": {
+        "role": "Portal Contact Address"
+      }
+    },
+    {
+      "id": "IND-EML-002",
+      "category": "email",
+      "value": "kyc-desk@fast-kyc-update.example",
+      "first_seen": "2026-11-18",
+      "last_seen": "2026-11-28",
+      "metadata": {
+        "role": "Portal Contact Address"
+      }
+    }
+  ]
+}

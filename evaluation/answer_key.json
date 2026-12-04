@@ -1,0 +1,58 @@
+{
+  "warning": "ISOLATED EVALUATION GROUND TRUTH ONLY. Operational investigation engine, API, and report modules MUST NEVER read or import this file.",
+  "campaigns": {
+    "Campaign_A_Fake_EChallan": {
+      "description": "Coordinated fake traffic e-challan payment scam infrastructure",
+      "indicators": [
+        "IND-DOM-001",
+        "IND-DOM-002",
+        "IND-DOM-003",
+        "IND-CERT-101",
+        "IND-KIT-001",
+        "IND-TRK-501",
+        "IND-UPI-001",
+        "IND-UPI-002",
+        "IND-PHN-001",
+        "IND-EML-001"
+      ]
+    },
+    "Campaign_B_Fake_Bank_KYC": {
+      "description": "Coordinated fake bank KYC update & account suspension scam",
+      "indicators": [
+        "IND-DOM-004",
+        "IND-DOM-005",
+        "IND-CERT-202",
+        "IND-TRK-602",
+        "IND-UPI-003",
+        "IND-PHN-002",
+        "IND-EML-002"
+      ]
+    },
+    "Campaign_C_Fake_Courier": {
+      "description": "Coordinated fake parcel redelivery fee scam",
+      "indicators": [
+        "IND-DOM-006",
+        "IND-DOM-007",
+        "IND-CERT-303",
+        "IND-UPI-004",
+        "IND-PHN-003"
+      ]
+    }
+  },
+  "decoys": {
+    "Decoy_1_Shared_Hosting_Legitimate": [
+      "IND-DOM-901",
+      "IND-IP-001"
+    ],
+    "Decoy_2_Shared_Phishing_Kit": [
+      "IND-KIT-002"
+    ],
+    "Decoy_3_Shared_Infrastructure_Provider": [
+      "IND-DOM-902",
+      "IND-DOM-903",
+      "IND-PROV-001",
+      "IND-IP-002",
+      "IND-IP-003"
+    ]
+  }
+}
