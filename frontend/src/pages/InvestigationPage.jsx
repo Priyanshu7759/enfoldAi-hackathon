@@ -1,27 +1,51 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
+  AlertCircle,
   Clock,
   FileText,
   GitBranch,
   Layers,
+  Network,
   ShieldAlert,
   Sparkles,
 } from 'lucide-react';
+import DiscoveredIndicatorsList from '../components/DiscoveredIndicatorsList';
 import EvidenceTable from '../components/EvidenceTable';
 import IndicatorInspector from '../components/IndicatorInspector';
 import InvestigationGraph from '../components/InvestigationGraph';
 import SearchBar from '../components/SearchBar';
-import { CONFIDENCE_META, INDICATOR_META } from '../utils/indicatorConfig';
+import {
+  CONFIDENCE_META,
+  INDICATOR_META,
+  formatRelationshipLabel,
+} from '../utils/indicatorConfig';
 
 export default function InvestigationPage({
   investigation,
   onInvestigate,
   onGenerateCaseFile,
   isLoading,
+  error,
 }) {
   const [selectedNode, setSelectedNode] = useState(null);
   const [selectedEdge, setSelectedEdge] = useState(null);
-  const [activeTab, setActiveTab] = useState('evidence');
+  const [activeTab, setActiveTab] = useState('indicators');
+
+  const confidenceCounts = useMemo(() => {
+    const counts = { High: 0, Medium: 0, Low: 0, 'Very Low': 0 };
+    for (const rel of investigation?.relationships || []) {
+      counts[rel.confidence_level] = (counts[rel.confidence_level] || 0) + 1;
+    }
+    return counts;
+  }, [investigation]);
+
+  const relationshipTypeCounts = useMemo(() => {
+    const counts = {};
+    for (const rel of investigation?.relationships || []) {
+      counts[rel.relationship_type] = (counts[rel.relationship_type] || 0) + 1;
+    }
+    return counts;
+  }, [investigation]);
 
   if (!investigation) {
     return (
@@ -35,6 +59,12 @@ export default function InvestigationPage({
           below to explore its connected infrastructure graph.
         </p>
         <SearchBar onInvestigate={onInvestigate} isLoading={isLoading} compact />
+        {error && (
+          <div className="rounded-xl bg-rose-500/10 border border-rose-500/30 px-4 py-3 text-xs text-rose-200 flex items-center justify-center gap-2">
+            <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+            <span>{error}</span>
+          </div>
+        )}
       </div>
     );
   }
@@ -105,6 +135,13 @@ export default function InvestigationPage({
           initialValue={seed_indicator.value}
           compact
         />
+
+        {error && (
+          <div className="rounded-xl bg-rose-500/10 border border-rose-500/30 px-4 py-2.5 text-xs text-rose-200 flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+            <span>{error}</span>
+          </div>
+        )}
       </div>
 
       {/* Summary Stats */}
@@ -135,31 +172,63 @@ export default function InvestigationPage({
         </div>
       </div>
 
-      {/* Category Chips */}
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs text-slate-400 flex items-center gap-1.5 mr-1">
-          <Layers className="w-3.5 h-3.5" />
-          Categories:
-        </span>
-        {Object.entries(summary_stats.category_counts).map(([cat, count]) => {
-          const meta = INDICATOR_META[cat] || INDICATOR_META.domain;
-          return (
+      {/* Category & Confidence / Relationship Breakdown */}
+      <div className="rounded-xl bg-slate-900/50 border border-slate-800 p-3.5 space-y-2.5">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-xs text-slate-400 flex items-center gap-1.5 mr-1">
+            <Layers className="w-3.5 h-3.5" />
+            Indicator Types:
+          </span>
+          {Object.entries(summary_stats.category_counts).map(([cat, count]) => {
+            const meta = INDICATOR_META[cat] || INDICATOR_META.domain;
+            return (
+              <span
+                key={cat}
+                className={`px-2.5 py-0.5 rounded-full text-xs font-medium border ${meta.badgeClass}`}
+              >
+                {meta.label}: {count}
+              </span>
+            );
+          })}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800/80">
+          <span className="text-xs text-slate-400 flex items-center gap-1.5 mr-1">
+            <Network className="w-3.5 h-3.5" />
+            Confidence & Relations:
+          </span>
+          {Object.entries(confidenceCounts).map(([level, count]) => {
+            if (count === 0) return null;
+            const conf = CONFIDENCE_META[level] || CONFIDENCE_META.Low;
+            return (
+              <span
+                key={level}
+                className={`px-2 py-0.5 rounded-full text-[11px] font-medium border ${conf.badgeClass}`}
+              >
+                {level}: {count}
+              </span>
+            );
+          })}
+          <span className="text-slate-700 hidden sm:inline">|</span>
+          {Object.entries(relationshipTypeCounts).map(([relType, count]) => (
             <span
-              key={cat}
-              className={`px-2.5 py-0.5 rounded-full text-xs font-medium border ${meta.badgeClass}`}
+              key={relType}
+              className="px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-[11px] text-slate-300"
             >
-              {meta.label}: {count}
+              {formatRelationshipLabel(relType)} ({count})
             </span>
-          );
-        })}
+          ))}
+        </div>
       </div>
 
-      {/* Graph + Inspector Split */}
+      {/* Interactive Graph + Inspector Split */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div className="lg:col-span-8">
           <InvestigationGraph
             graph={graph}
             relationships={relationships}
+            selectedNodeId={selectedNode?.id || null}
+            selectedEdgeId={selectedEdge?.id || null}
             onSelectNode={handleSelectNode}
             onSelectEdge={handleSelectEdge}
           />
@@ -181,9 +250,20 @@ export default function InvestigationPage({
         </div>
       </div>
 
-      {/* Evidence Ledger & Explainable Chains */}
+      {/* Discovered Indicators, Relationships & Confidence, Explainable Chains */}
       <div className="space-y-3">
-        <div className="flex items-center gap-2 border-b border-slate-800 pb-2">
+        <div className="flex flex-wrap items-center gap-2 border-b border-slate-800 pb-2">
+          <button
+            type="button"
+            onClick={() => setActiveTab('indicators')}
+            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+              activeTab === 'indicators'
+                ? 'bg-sky-500/15 text-sky-300 border border-sky-500/30'
+                : 'text-slate-400 hover:text-slate-200'
+            }`}
+          >
+            Discovered Indicators ({discovered_indicators.length})
+          </button>
           <button
             type="button"
             onClick={() => setActiveTab('evidence')}
@@ -193,7 +273,7 @@ export default function InvestigationPage({
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
-            Evidence & Relationship Table
+            Relationships & Confidence ({relationships.length})
           </button>
           <button
             type="button"
@@ -205,11 +285,24 @@ export default function InvestigationPage({
             }`}
           >
             <Sparkles className="w-3.5 h-3.5" />
-            Explainable Connection Chains ({connection_chains.length})
+            Explainable Chains ({connection_chains.length})
           </button>
         </div>
 
-        {activeTab === 'evidence' ? (
+        {activeTab === 'indicators' && (
+          <DiscoveredIndicatorsList
+            indicators={discovered_indicators}
+            selectedNodeId={selectedNode?.id || null}
+            onSelectIndicator={(ind) =>
+              handleSelectNode({
+                ...ind,
+                is_seed: ind.id === seed_indicator.id,
+              })
+            }
+          />
+        )}
+
+        {activeTab === 'evidence' && (
           <EvidenceTable
             indicators={discovered_indicators}
             relationships={relationships}
@@ -219,8 +312,11 @@ export default function InvestigationPage({
                 is_seed: ind.id === seed_indicator.id,
               })
             }
+            onSelectEdge={(rel) => handleSelectEdge(rel)}
           />
-        ) : (
+        )}
+
+        {activeTab === 'chains' && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {connection_chains.map((chain) => {
               const conf =

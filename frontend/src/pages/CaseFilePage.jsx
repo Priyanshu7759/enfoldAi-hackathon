@@ -250,6 +250,7 @@ export default function CaseFilePage({
         <InvestigationGraph
           graph={graph_snapshot}
           relationships={investigation?.relationships || []}
+          readOnly
         />
       </section>
 

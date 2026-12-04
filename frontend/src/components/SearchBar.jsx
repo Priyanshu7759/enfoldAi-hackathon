@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
-import { Globe, Phone, Search, Wallet } from 'lucide-react';
-import { detectSeedType } from '../utils/indicatorConfig';
+import React, { useEffect, useRef, useState } from 'react';
+import { Globe, Loader2, Phone, Search, Wallet } from 'lucide-react';
+import { fetchSuggestions } from '../services/api';
+import { INDICATOR_META, detectSeedType } from '../utils/indicatorConfig';
 
 const SEED_MODES = [
   { id: 'auto', label: 'Auto-Detect', icon: Search },
@@ -24,35 +25,86 @@ export default function SearchBar({
 }) {
   const [query, setQuery] = useState(initialValue);
   const [selectedType, setSelectedType] = useState('auto');
+  const [maxDepth, setMaxDepth] = useState(4);
   const [includeWeakContext, setIncludeWeakContext] = useState(true);
+  const [suggestions, setSuggestions] = useState([]);
+  const [showDropdown, setShowDropdown] = useState(false);
+  const [loadingSuggestions, setLoadingSuggestions] = useState(false);
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    setQuery(initialValue);
+  }, [initialValue]);
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (containerRef.current && !containerRef.current.contains(event.target)) {
+        setShowDropdown(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  // Query backend /api/indicators/suggestions with debounce as user types
+  useEffect(() => {
+    const trimmed = query.trim();
+    if (!trimmed || !showDropdown) {
+      setSuggestions([]);
+      return;
+    }
+
+    let cancelled = false;
+    const timer = setTimeout(async () => {
+      setLoadingSuggestions(true);
+      try {
+        const res = await fetchSuggestions(
+          trimmed,
+          selectedType === 'auto' ? null : selectedType
+        );
+        if (!cancelled) {
+          setSuggestions((res.data || []).slice(0, 8));
+        }
+      } catch {
+        if (!cancelled) setSuggestions([]);
+      } finally {
+        if (!cancelled) setLoadingSuggestions(false);
+      }
+    }, 180);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [query, selectedType, showDropdown]);
 
   const effectiveType =
     selectedType === 'auto' ? detectSeedType(query) : selectedType;
 
+  const submitValue = (indicatorValue, explicitType = null) => {
+    setShowDropdown(false);
+    onInvestigate({
+      indicator: indicatorValue,
+      indicator_type: explicitType,
+      max_depth: maxDepth,
+      include_weak_context: includeWeakContext,
+    });
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!query.trim()) return;
-    onInvestigate({
-      indicator: query.trim(),
-      indicator_type: selectedType === 'auto' ? null : selectedType,
-      max_depth: 4,
-      include_weak_context: includeWeakContext,
-    });
+    submitValue(query.trim(), selectedType === 'auto' ? null : selectedType);
   };
 
   const handleSampleClick = (sample) => {
     setQuery(sample.value);
     setSelectedType(sample.type);
-    onInvestigate({
-      indicator: sample.value,
-      indicator_type: sample.type,
-      max_depth: 4,
-      include_weak_context: includeWeakContext,
-    });
+    submitValue(sample.value, sample.type);
   };
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-3" ref={containerRef}>
       <form onSubmit={handleSubmit} className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           {SEED_MODES.map((mode) => {
@@ -75,24 +127,44 @@ export default function SearchBar({
             );
           })}
 
-          <label className="ml-auto inline-flex items-center gap-2 text-xs text-slate-400 cursor-pointer select-none">
-            <input
-              type="checkbox"
-              checked={includeWeakContext}
-              onChange={(e) => setIncludeWeakContext(e.target.checked)}
-              className="rounded border-slate-700 bg-slate-900 text-sky-500 focus:ring-sky-500"
-            />
-            Show weak hosting decoys (no pivot expansion)
-          </label>
+          <div className="ml-auto flex flex-wrap items-center gap-3">
+            <label className="inline-flex items-center gap-1.5 text-xs text-slate-400">
+              <span>Max Hops:</span>
+              <select
+                value={maxDepth}
+                onChange={(e) => setMaxDepth(Number(e.target.value))}
+                className="rounded-md bg-slate-900 border border-slate-700 text-slate-200 text-xs px-2 py-1 focus:outline-none focus:border-sky-500"
+              >
+                <option value={2}>2</option>
+                <option value={3}>3</option>
+                <option value={4}>4</option>
+                <option value={6}>6</option>
+              </select>
+            </label>
+
+            <label className="inline-flex items-center gap-2 text-xs text-slate-400 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                checked={includeWeakContext}
+                onChange={(e) => setIncludeWeakContext(e.target.checked)}
+                className="rounded border-slate-700 bg-slate-900 text-sky-500 focus:ring-sky-500"
+              />
+              Show weak hosting decoys (no pivot)
+            </label>
+          </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-2.5">
+        <div className="flex flex-col sm:flex-row gap-2.5 relative">
           <div className="relative flex-1">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onFocus={() => setShowDropdown(true)}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setShowDropdown(true);
+              }}
               placeholder="Enter suspicious domain, UPI ID, or phone (e.g. echallan-pay.example)"
               className="w-full pl-10 pr-28 py-3 rounded-xl bg-slate-950 border border-slate-700 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500"
             />
@@ -101,13 +173,63 @@ export default function SearchBar({
                 {effectiveType}
               </span>
             )}
+
+            {/* Live Backend Autocomplete Suggestions */}
+            {showDropdown && query.trim().length > 0 && (
+              <div className="absolute left-0 right-0 top-full mt-1.5 z-30 rounded-xl bg-slate-900 border border-slate-700 shadow-2xl overflow-hidden">
+                {loadingSuggestions ? (
+                  <div className="px-3.5 py-2.5 text-xs text-slate-400 flex items-center gap-2">
+                    <Loader2 className="w-3.5 h-3.5 animate-spin text-sky-400" />
+                    Searching indexed indicators...
+                  </div>
+                ) : suggestions.length > 0 ? (
+                  <div className="divide-y divide-slate-800/80 max-h-60 overflow-y-auto">
+                    {suggestions.map((item) => {
+                      const meta =
+                        INDICATOR_META[item.type] || INDICATOR_META.domain;
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => {
+                            setQuery(item.value);
+                            setSelectedType(item.type);
+                            submitValue(item.value, item.type);
+                          }}
+                          className="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 hover:bg-slate-800/80 text-left transition-colors"
+                        >
+                          <div className="flex items-center gap-2 min-w-0">
+                            <span
+                              className={`px-1.5 py-0.5 rounded text-[10px] border shrink-0 ${meta.badgeClass}`}
+                            >
+                              {meta.shortLabel}
+                            </span>
+                            <span className="font-mono text-xs text-slate-100 truncate">
+                              {item.value}
+                            </span>
+                          </div>
+                          <span className="text-[11px] text-slate-500 shrink-0">
+                            {item.id}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <div className="px-3.5 py-2.5 text-xs text-slate-500">
+                    Press Investigate to query backend for &ldquo;{query.trim()}&rdquo;
+                  </div>
+                )}
+              </div>
+            )}
           </div>
 
           <button
             type="submit"
             disabled={isLoading || !query.trim()}
-            className="px-5 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 disabled:bg-slate-800 disabled:text-slate-500 text-slate-950 font-semibold text-sm transition-colors shrink-0"
+            className="px-5 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 disabled:bg-slate-800 disabled:text-slate-500 text-slate-950 font-semibold text-sm transition-colors shrink-0 inline-flex items-center justify-center gap-2"
           >
+            {isLoading && <Loader2 className="w-4 h-4 animate-spin" />}
             {isLoading ? 'Pivoting...' : 'Investigate Indicator'}
           </button>
         </div>

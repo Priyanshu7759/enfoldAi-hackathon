@@ -6,35 +6,132 @@ import {
   getSampleWorldOverview,
   runSampleInvestigation,
 } from './sampleDataClient';
+import {
+  defaultConfidenceScore,
+  normalizeConfidenceLevel,
+  normalizeIndicatorType,
+} from '../utils/indicatorConfig';
 
-async function fetchJsonWithFallback(url, options, fallbackFn) {
+function normalizeInvestigationPayload(raw) {
+  if (!raw) return raw;
+
+  const discovered = (raw.discovered_indicators || []).map((ind) => ({
+    ...ind,
+    type: normalizeIndicatorType(ind.type || ind.category),
+    label: ind.label || ind.value,
+    hop_distance: ind.hop_distance ?? 0,
+    attribution_strength: normalizeConfidenceLevel(
+      ind.attribution_strength || ind.highest_confidence || 'High'
+    ),
+    is_contextual_only:
+      typeof ind.is_contextual_only === 'boolean'
+        ? ind.is_contextual_only
+        : ind.connection_role === 'weak_context',
+  }));
+
+  const byId = new Map(discovered.map((i) => [i.id, i]));
+
+  const relationships = (raw.relationships || []).map((rel) => {
+    const sourceId = rel.source_id || rel.source;
+    const targetId = rel.target_id || rel.target;
+    const confLevel = normalizeConfidenceLevel(
+      rel.confidence_level || rel.confidence || 'Low'
+    );
+    return {
+      ...rel,
+      source_id: sourceId,
+      target_id: targetId,
+      source_value: rel.source_value || byId.get(sourceId)?.value || sourceId,
+      target_value: rel.target_value || byId.get(targetId)?.value || targetId,
+      relationship_type: rel.relationship_type || rel.type || 'related_to',
+      confidence_level: confLevel,
+      confidence_score:
+        typeof rel.confidence_score === 'number'
+          ? rel.confidence_score
+          : defaultConfidenceScore(confLevel),
+      is_weak_context: Boolean(rel.is_weak_context),
+      evidence: rel.evidence || rel.explanation || 'Recorded in synthetic dataset.',
+    };
+  });
+
+  const graphNodes = (raw.graph?.nodes || discovered).map((node) => {
+    const full = byId.get(node.id);
+    return {
+      ...node,
+      type: normalizeIndicatorType(node.type || full?.type),
+      value: node.value || full?.value || node.label,
+      label: node.label || node.value || full?.value,
+      hop_distance: node.hop_distance ?? full?.hop_distance ?? 0,
+      attribution_strength: normalizeConfidenceLevel(
+        node.attribution_strength || node.confidence || full?.attribution_strength || 'High'
+      ),
+      is_contextual_only:
+        typeof node.is_contextual_only === 'boolean'
+          ? node.is_contextual_only
+          : Boolean(full?.is_contextual_only),
+    };
+  });
+
+  const graphEdges = (raw.graph?.edges || relationships).map((edge) => {
+    const confLevel = normalizeConfidenceLevel(
+      edge.confidence_level || edge.confidence || 'Low'
+    );
+    return {
+      ...edge,
+      source: edge.source || edge.source_id,
+      target: edge.target || edge.target_id,
+      relationship_type: edge.relationship_type || edge.type || 'related_to',
+      confidence_level: confLevel,
+      confidence_score:
+        typeof edge.confidence_score === 'number'
+          ? edge.confidence_score
+          : defaultConfidenceScore(confLevel),
+      is_weak_context: Boolean(edge.is_weak_context),
+    };
+  });
+
+  return {
+    ...raw,
+    seed_indicator: {
+      ...raw.seed_indicator,
+      type: normalizeIndicatorType(raw.seed_indicator?.type),
+    },
+    discovered_indicators: discovered,
+    relationships,
+    graph: {
+      nodes: graphNodes,
+      edges: graphEdges,
+    },
+  };
+}
+
+async function fetchJsonWithFallback(url, options, fallbackFn, transformFn = (d) => d) {
   try {
     const response = await fetch(url, options);
     if (response.ok) {
       const data = await response.json();
-      return { data, mode: 'live' };
+      return { data: transformFn(data), mode: 'live', status: response.status };
     }
-    // 501 means backend scaffold is running, endpoints not yet wired by team
-    if (response.status === 501 || response.status === 502 || response.status === 404) {
-      if (response.status === 404 && url.includes('/investigate')) {
-        const errBody = await response.json().catch(() => ({}));
-        if (errBody.detail && errBody.detail.includes('not found')) {
-          const err = new Error(errBody.detail);
-          err.status = 404;
-          throw err;
-        }
-      }
-      return { data: fallbackFn(), mode: 'sample' };
+
+    // 501 / 502 / 503 means backend proxy or endpoint is not wired yet -> local sample fallback
+    if (response.status === 501 || response.status === 502 || response.status === 503) {
+      return { data: transformFn(fallbackFn()), mode: 'sample', status: response.status };
     }
+
+    // Surface real 400 / 404 / 422 API errors directly to the UI
     const errBody = await response.json().catch(() => ({}));
-    const err = new Error(errBody.detail || `Request failed (${response.status})`);
+    const detail =
+      typeof errBody.detail === 'string'
+        ? errBody.detail
+        : errBody.detail?.message || `API request failed (${response.status})`;
+    const err = new Error(detail);
     err.status = response.status;
     throw err;
   } catch (err) {
-    if (err.status === 404 || err.status === 400) {
+    if (err.status && err.status < 500) {
       throw err;
     }
-    return { data: fallbackFn(), mode: 'sample' };
+    return { data: transformFn(fallbackFn()), mode: 'sample', status: 0 };
   }
 }
 
@@ -61,7 +158,8 @@ export async function investigateIndicator(payload) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
     },
-    () => runSampleInvestigation(payload)
+    () => runSampleInvestigation(payload),
+    normalizeInvestigationPayload
   );
 }
 

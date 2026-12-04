@@ -101,6 +101,7 @@ export default function App() {
           onInvestigate={handleInvestigate}
           onGenerateCaseFile={handleGenerateCaseFile}
           isLoading={isLoading}
+          error={error}
         />
       )}
 
